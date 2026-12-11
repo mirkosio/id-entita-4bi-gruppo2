@@ -7,7 +7,7 @@ Gruppo 2 4Bi: Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henry Bertol
 
 ## In breve
 
-| | |
+| Decisione | Descrizione |
 | --- | --- |
 | **Argomento** | L'identità digitale in Italia: SPID, CIE, CNS, i servizi che li richiedono e la sicurezza degli accessi |
 | **Target** | Chi deve usare SPID, CIE o CNS per la prima volta (adulti e anziani), con una parte utile anche a ragazzi e studenti |
