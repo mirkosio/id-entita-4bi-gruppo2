@@ -2,9 +2,9 @@
 
 > La tua identità digitale tra SPID, CIE, CNS e sicurezza online.
 
-Progetto di Educazione Civica e TPSIT · Classe 4Bi · ITI Marconi Dalmine · Gruppo 2
+Progetto di Educazione Civica e TPSIT, Classe 4Bi, ITI Marconi Dalmine, Gruppo 2
 
-Mirko Gagu · Maxim Solonaru · Mattia Riva · Marco Nania · Henry Bertoletti
+Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henry Bertoletti
 
 ## In breve
 
@@ -74,16 +74,16 @@ Tempi: 3-4 giorni. Giorno 1 decisioni e ricerca, giorno 2 contenuti e HTML, gior
 
 ## Fonti
 
-AGID · [agid.gov.it](https://www.agid.gov.it)  
-SPID · [spid.gov.it](https://www.spid.gov.it)  
-CIE · [cartaidentita.interno.gov.it](https://www.cartaidentita.interno.gov.it)  
-App IO · [io.italia.it](https://www.io.italia.it)  
-INPS · [inps.it](https://www.inps.it)  
-Salute · [salute.gov.it](https://www.salute.gov.it)  
-Garante Privacy · [garanteprivacy.it](https://www.garanteprivacy.it)  
-Polizia di Stato · [poliziadistato.it](https://www.poliziadistato.it)  
-ANPR · [anpr.interno.it](https://www.anpr.interno.it)  
-PagoPA · [pagopa.gov.it](https://www.pagopa.gov.it)
+AGID: [agid.gov.it](https://www.agid.gov.it)  
+SPID: [spid.gov.it](https://www.spid.gov.it)  
+CIE: [cartaidentita.interno.gov.it](https://www.cartaidentita.interno.gov.it)  
+App IO: [io.italia.it](https://www.io.italia.it)  
+INPS: [inps.it](https://www.inps.it)  
+Salute: [salute.gov.it](https://www.salute.gov.it)  
+Garante Privacy: [garanteprivacy.it](https://www.garanteprivacy.it)  
+Polizia di Stato: [poliziadistato.it](https://www.poliziadistato.it)  
+ANPR: [anpr.interno.it](https://www.anpr.interno.it)  
+PagoPA: [pagopa.gov.it](https://www.pagopa.gov.it)
 
 ## IA utilizzata
 
