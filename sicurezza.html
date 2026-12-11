@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proteggere l'identità digitale: password, verifica in due passaggi, phishing, crittografia e impronta digitale.">
+  <title>ID-Entità · Sicurezza</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="intestazione">
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">ID-<span>Entità</span></a>
+      <button class="bottone-menu" type="button" onclick="apriMenu()" aria-label="Apri il menu">☰ Menu</button>
+      <nav id="menu" class="navigazione">
+        <a href="index.html">Home</a>
+        <a href="strumenti.html">Strumenti</a>
+        <a href="servizi.html">Servizi</a>
+        <a href="sicurezza.html" class="attivo">Sicurezza</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="fonti.html">Fonti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenitore">
+
+    <section class="eroe">
+      <p class="etichetta">Difenditi</p>
+      <h1>Proteggere la tua identità digitale</h1>
+      <p class="sottotitolo">Gli strumenti ti danno la chiave. Sta a te non lasciarla in giro.</p>
+    </section>
+
+    <section class="sezione">
+      <h2>1. Password</h2>
+      <p>Una password è la prima porta di casa. Le regole che contano davvero:</p>
+      <ul class="lista-spaziosa">
+        <li><strong>Lunga meglio che complicata:</strong> una frase di 4-5 parole è più sicura di "P@ssw0rd!".</li>
+        <li><strong>Unica per ogni sito:</strong> se un sito viene violato, la stessa password non deve aprire anche gli altri.</li>
+        <li><strong>Mai condivisa:</strong> nemmeno con amici o parenti.</li>
+        <li><strong>Gestore di password:</strong> un'app che le ricorda e genera per te è una buona idea.</li>
+      </ul>
+      <div class="avviso">
+        <p><strong>Esempio:</strong> <code>cavallo-pomodoro-luna-7</code> è facile da ricordare e difficile da indovinare; <code>123456</code> si indovina in meno di un secondo.</p>
+      </div>
+    </section>
+
+    <section class="sezione">
+      <h2>2. Verifica in due passaggi (2FA)</h2>
+      <p>Oltre alla password, un secondo passaggio conferma che sei davvero tu. Può essere un codice generato da un'app, un'impronta digitale o una notifica sul telefono.</p>
+      <ul class="lista-spaziosa">
+        <li><strong>Meglio un'app</strong> che un SMS: gli SMS possono essere intercettati.</li>
+        <li><strong>Il codice OTP è come la chiave di casa:</strong> non si dice a nessuno, nemmeno a chi dice di essere della banca.</li>
+        <li><strong>Codici di recupero:</strong> conservali in un posto sicuro, offline.</li>
+      </ul>
+    </section>
+
+    <section class="sezione">
+      <h2>3. Phishing</h2>
+      <p>Il phishing è il tentativo di farti consegnare i tuoi dati fingendosi un ente affidabile. Arriva via email, SMS, telefonata o messaggio social.</p>
+      <div class="avviso avviso-importante">
+        <p><strong>Scenario tipico:</strong> ricevi un SMS: "INPS: il tuo SPID sarà bloccato tra 24 ore. Verifica subito qui: inps-sicurezza.example".</p>
+        <p>Sembra urgente, ma il link non è il sito ufficiale. Cliccandolo, una pagina finta ti chiederebbe password e OTP.</p>
+      </div>
+      <p>Come riconoscerlo:</p>
+      <ul class="lista-spaziosa">
+        <li>Fretta e paura: "hai 24 ore", "account bloccato".</li>
+        <li>Indirizzi strani: dominio diverso da quello ufficiale, errori di ortografia.</li>
+        <li>Richiesta di password o OTP: nessun ente serio lo fa.</li>
+      </ul>
+      <p>Cosa fare: non cliccare, cancellare il messaggio e verificare l'informazione andando direttamente sul sito ufficiale digitato a mano.</p>
+    </section>
+
+    <section class="sezione">
+      <h2>4. Crittografia, spiegata semplice</h2>
+      <p>La crittografia è la "cassaforte" che protegge i dati quando viaggiano su internet o vengono salvati.</p>
+      <details class="faq">
+        <summary>Cosa significa il lucchetto nel browser?</summary>
+        <p>Indica che la connessione al sito è cifrata (HTTPS): i dati tra te e il sito viaggiano in una forma leggibile solo da chi ha la chiave. Non garantisce che il sito sia onesto: un sito truffaldino può avere il lucchetto. Controlla sempre il dominio.</p>
+      </details>
+      <details class="faq">
+        <summary>Le password sono salvate in chiaro?</summary>
+        <p>I siti seri non salvano la password così com'è, ma un "hash": una specie di impronta matematica non reversibile. Se il sito viene violato, non dovrebbero poter leggere la tua password originale.</p>
+      </details>
+      <details class="faq">
+        <summary>Perché il codice OTP cambia ogni volta?</summary>
+        <p>Perché viene generato con un calcolo condiviso solo tra l'app (o il telefono) e il servizio. Anche se qualcuno lo vede, dopo pochi secondi non funziona più.</p>
+      </details>
+    </section>
+
+    <section class="sezione">
+      <h2>5. Impronta digitale (digital footprint)</h2>
+      <p>Ogni cosa che fai online lascia una traccia: post, commenti, "like", iscrizioni, ricerche, persino la posizione. Nel tempo queste tracce raccontano chi sei, anche quando non vuoi.</p>
+      <ul class="lista-spaziosa">
+        <li><strong>Pensa prima di pubblicare:</strong> quello che metti online può restare per sempre (screenshot compresi).</li>
+        <li><strong>Controlla la privacy:</strong> chi può vedere i tuoi profili?</li>
+        <li><strong>Cerca il tuo nome ogni tanto:</strong> scopri cosa vede un estraneo (o un datore di lavoro).</li>
+        <li><strong>Attenzione ai dati personali:</strong> indirizzo, scuola, numero di telefono non servono a tutti.</li>
+      </ul>
+      <div class="avviso avviso-ok">
+        <p><strong>Buona notizia:</strong> l'impronta digitale si può anche pulire: cancella vecchi account inutilizzati e contenuti che non ti rappresentano più.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="piede">
+    <div class="contenitore">
+      <p class="piede-titolo">ID-Entità</p>
+      <p>Progetto di Educazione Civica e TPSIT · Classe 4Bi · ITI Marconi Dalmine</p>
+      <p class="piede-gruppo">Gruppo 2: Mirko Gagu · Maxim Solonaru · Mattia Riva · Marco Nania · Henry Bertoletti</p>
+      <p class="piede-nota">Contenuti a scopo didattico: per informazioni ufficiali fai sempre riferimento ai siti istituzionali.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
