@@ -3,94 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Quiz sull'identità digitale: cinque domande su SPID, CIE, CNS, password, phishing e impronta digitale.">
   <title>ID-Entità · Quiz</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="intestazione">
-    <div class="contenitore barra">
-      <a class="logo" href="index.html">ID-<span>Entità</span></a>
-      <button class="bottone-menu" type="button" onclick="apriMenu()" aria-label="Apri il menu">☰ Menu</button>
-      <nav id="menu" class="navigazione">
-        <a href="index.html">Home</a>
-        <a href="strumenti.html">Strumenti</a>
-        <a href="servizi.html">Servizi</a>
-        <a href="sicurezza.html">Sicurezza</a>
-        <a href="quiz.html" class="attivo">Quiz</a>
-        <a href="fonti.html">Fonti</a>
-      </nav>
-    </div>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="strumenti.html">Strumenti</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="sicurezza.html">Sicurezza</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="fonti.html">Fonti</a>
+    </nav>
   </header>
 
-  <main class="contenitore">
-
-    <section class="eroe">
-      <p class="etichetta">Mettiti alla prova</p>
-      <h1>Quanto ne sai di identità digitale?</h1>
-      <p class="sottotitolo">Cinque domande, una sola risposta per ciascuna. Alla fine scopri il punteggio.</p>
-    </section>
-
-    <section class="sezione">
-
-      <fieldset class="domanda">
-        <legend>1. Qual è la password più sicura?</legend>
-        <label class="risposta"><input type="radio" name="q1" id="q1-a"> 123456</label>
-        <label class="risposta"><input type="radio" name="q1" id="q1-b"> il nome del tuo cane</label>
-        <label class="risposta"><input type="radio" name="q1" id="q1-c"> cavallo-pomodoro-luna-7</label>
-      </fieldset>
-
-      <fieldset class="domanda">
-        <legend>2. Cosa significa il lucchetto nella barra del browser?</legend>
-        <label class="risposta"><input type="radio" name="q2" id="q2-a"> che il sito è ufficiale e sicuro al 100%</label>
-        <label class="risposta"><input type="radio" name="q2" id="q2-b"> che la connessione è cifrata</label>
-        <label class="risposta"><input type="radio" name="q2" id="q2-c"> che il sito è gratuito</label>
-      </fieldset>
-
-      <fieldset class="domanda">
-        <legend>3. Ricevi un SMS: "INPS: clicca qui entro 24 ore o il tuo SPID sarà bloccato". Cosa fai?</legend>
-        <label class="risposta"><input type="radio" name="q3" id="q3-a"> clicco subito, meglio non rischiare</label>
-        <label class="risposta"><input type="radio" name="q3" id="q3-b"> non clicco e controllo sul sito ufficiale inps.it</label>
-        <label class="risposta"><input type="radio" name="q3" id="q3-c"> rispondo al messaggio per chiedere se è vero</label>
-      </fieldset>
-
-      <fieldset class="domanda">
-        <legend>4. Cos'è la CNS?</legend>
-        <label class="risposta"><input type="radio" name="q4" id="q4-a"> una tessera con chip per accedere ai servizi online</label>
-        <label class="risposta"><input type="radio" name="q4" id="q4-b"> un social network</label>
-        <label class="risposta"><input type="radio" name="q4" id="q4-c"> un antivirus</label>
-      </fieldset>
-
-      <fieldset class="domanda">
-        <legend>5. Cosa fa parte della tua "impronta digitale"?</legend>
-        <label class="risposta"><input type="radio" name="q5" id="q5-a"> solo le foto che carichi</label>
-        <label class="risposta"><input type="radio" name="q5" id="q5-b"> tutto ciò che lasci online: post, commenti, iscrizioni, ricerche</label>
-        <label class="risposta"><input type="radio" name="q5" id="q5-c"> solo il tuo numero di telefono</label>
-      </fieldset>
-
-      <div class="bottoni">
-        <button class="bottone" type="button" onclick="controllaRisposte()">Controlla le risposte</button>
-      </div>
-
-      <p id="risultato" class="risultato" aria-live="polite"></p>
-
-      <div class="avviso">
-        <p><strong>Suggerimento:</strong> se qualche domanda ti ha messo in difficoltà, rileggi le pagine <a href="strumenti.html">Strumenti</a> e <a href="sicurezza.html">Sicurezza</a> e riprova.</p>
-      </div>
-
-    </section>
-
+  <main>
+    <!-- QUIZ: domande con radio, bottone "Controlla le risposte",
+         paragrafo risultato con id="risultato" -->
   </main>
 
-  <footer class="piede">
-    <div class="contenitore">
-      <p class="piede-titolo">ID-Entità</p>
-      <p>Progetto di Educazione Civica e TPSIT · Classe 4Bi · ITI Marconi Dalmine</p>
-      <p class="piede-gruppo">Gruppo 2: Mirko Gagu · Maxim Solonaru · Mattia Riva · Marco Nania · Henry Bertoletti</p>
-      <p class="piede-nota">Contenuti a scopo didattico: per informazioni ufficiali fai sempre riferimento ai siti istituzionali.</p>
-    </div>
+  <footer>
+    <!-- Footer: gruppo 2, classe 4Bi, ITI Marconi Dalmine -->
   </footer>
 
   <script src="js/main.js"></script>

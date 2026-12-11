@@ -3,118 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SPID, CIE e CNS: cosa sono, differenze e come si ottengono.">
   <title>ID-Entità · Strumenti</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="intestazione">
-    <div class="contenitore barra">
-      <a class="logo" href="index.html">ID-<span>Entità</span></a>
-      <button class="bottone-menu" type="button" onclick="apriMenu()" aria-label="Apri il menu">☰ Menu</button>
-      <nav id="menu" class="navigazione">
-        <a href="index.html">Home</a>
-        <a href="strumenti.html" class="attivo">Strumenti</a>
-        <a href="servizi.html">Servizi</a>
-        <a href="sicurezza.html">Sicurezza</a>
-        <a href="quiz.html">Quiz</a>
-        <a href="fonti.html">Fonti</a>
-      </nav>
-    </div>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="strumenti.html">Strumenti</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="sicurezza.html">Sicurezza</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="fonti.html">Fonti</a>
+    </nav>
   </header>
 
-  <main class="contenitore">
-
-    <section class="eroe">
-      <p class="etichetta">Le chiavi d'accesso</p>
-      <h1>SPID, CIE e CNS</h1>
-      <p class="sottotitolo">Tre strumenti, un unico obiettivo: dimostrare online chi sei.</p>
-    </section>
-
-    <section class="sezione">
-      <h2>SPID: Sistema Pubblico di Identità Digitale</h2>
-      <p>SPID è l'identità digitale "smaterializzata": non è una carta fisica, ma un insieme di <strong>credenziali</strong> (username, password e un secondo fattore di sicurezza) emesse da un provider accreditato. Si riconosce dal logo ufficiale e funziona su tantissimi siti della pubblica amministrazione e non solo.</p>
-      <ul class="lista-spaziosa">
-        <li><strong>Come si ottiene:</strong> online sul sito del provider scelto (es. Poste Italiane, TIM, Lepida e altri), con documento d'identità e alcuni controlli. La registrazione è gratuita.</li>
-        <li><strong>Cosa ti serve:</strong> documento d'identità valido, tessera sanitaria, una email e un telefono.</li>
-        <li><strong>Punti di forza:</strong> non hai una carta da perdere, funziona da computer e da telefono.</li>
-        <li><strong>Attenzione:</strong> le credenziali sono personali e non vanno mai condivise con nessuno.</li>
-      </ul>
-    </section>
-
-    <section class="sezione">
-      <h2>CIE: Carta d'Identità Elettronica</h2>
-      <p>La CIE è la nuova carta d'identità, in formato tessera con <strong>chip elettronico</strong>. Viene rilasciata dal Comune e vale sia come documento fisico sia come identità digitale: grazie al chip e al PIN puoi accedere ai servizi online.</p>
-      <ul class="lista-spaziosa">
-        <li><strong>Come si ottiene:</strong> prenotando in Comune (o in alcuni uffici postali), con una foto e i dati personali.</li>
-        <li><strong>Cosa ti serve:</strong> la carta, il PIN e il PUK che ricevi alla consegna, un telefono con NFC per leggere il chip (o un lettore).</li>
-        <li><strong>Punti di forza:</strong> è anche un documento d'identità fisico, valido in tutta Europa.</li>
-        <li><strong>Attenzione:</strong> PIN e PUK vanno conservati con cura e mai condivisi.</li>
-      </ul>
-    </section>
-
-    <section class="sezione">
-      <h2>CNS: Carta Nazionale dei Servizi</h2>
-      <p>La CNS è una tessera con chip rilasciata da enti come Regioni, Camere di Commercio e ordini professionali. Storicamente è stata una delle prime forme di identità digitale e oggi viene usata soprattutto in alcuni contesti sanitari, professionali e regionali.</p>
-      <ul class="lista-spaziosa">
-        <li><strong>Come si ottiene:</strong> dall'ente che la emette (ad esempio la tua Regione o la tua Camera di Commercio).</li>
-        <li><strong>Cosa ti serve:</strong> la tessera, il PIN e un lettore di smart card oppure un'app compatibile.</li>
-        <li><strong>Punti di forza:</strong> funziona anche senza telefono o connessione mobile.</li>
-        <li><strong>Attenzione:</strong> non tutti i servizi la accettano: oggi SPID e CIE sono più diffusi.</li>
-      </ul>
-    </section>
-
-    <section class="sezione">
-      <h2>Quale scegliere?</h2>
-      <table class="tabella">
-        <thead>
-          <tr>
-            <th>Strumento</th>
-            <th>Cos'è</th>
-            <th>Come si ottiene</th>
-            <th>Cosa ti serve</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>SPID</strong></td>
-            <td>Credenziali digitali gestite da un provider</td>
-            <td>Online, dal provider scelto</td>
-            <td>Documento, tessera sanitaria, email, telefono</td>
-          </tr>
-          <tr>
-            <td><strong>CIE</strong></td>
-            <td>Carta d'identità elettronica con chip</td>
-            <td>Comune (su appuntamento)</td>
-            <td>Carta, PIN, PUK, telefono NFC o lettore</td>
-          </tr>
-          <tr>
-            <td><strong>CNS</strong></td>
-            <td>Tessera con chip emessa da enti</td>
-            <td>Regione, Camera di Commercio, ordine professionale</td>
-            <td>Tessera, PIN, lettore di smart card</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="avviso avviso-ok">
-        <p><strong>Consiglio:</strong> se devi iniziare oggi, SPID o CIE coprono la stragrande maggioranza dei servizi. La CNS resta utile in alcuni contesti specifici.</p>
-      </div>
-      <div class="avviso avviso-importante">
-        <p><strong>Attenzione alle truffe:</strong> nessun servizio ufficiale ti chiede la password o il codice OTP per telefono, via email o via SMS.</p>
-      </div>
-    </section>
-
+  <main>
+    <!-- STRUMENTI: SPID, CIE, CNS, differenze, come si ottengono, tabella comparativa -->
   </main>
 
-  <footer class="piede">
-    <div class="contenitore">
-      <p class="piede-titolo">ID-Entità</p>
-      <p>Progetto di Educazione Civica e TPSIT · Classe 4Bi · ITI Marconi Dalmine</p>
-      <p class="piede-gruppo">Gruppo 2: Mirko Gagu · Maxim Solonaru · Mattia Riva · Marco Nania · Henry Bertoletti</p>
-      <p class="piede-nota">Contenuti a scopo didattico: per informazioni ufficiali fai sempre riferimento ai siti istituzionali.</p>
-    </div>
+  <footer>
+    <!-- Footer: gruppo 2, classe 4Bi, ITI Marconi Dalmine -->
   </footer>
 
   <script src="js/main.js"></script>
