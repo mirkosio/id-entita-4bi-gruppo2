@@ -5,27 +5,25 @@
 Progetto di Educazione Civica e TPSIT\
 Gruppo 2 4Bi: Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henry Bertoletti.
 
-## In breve
+## Decisioni
 
 | Decisione | Descrizione |
 | --- | --- |
 | **Argomento** | L'identità digitale in Italia: SPID, CIE, CNS, i servizi che li richiedono e la sicurezza degli accessi |
-| **Target** | Chi deve usare SPID, CIE o CNS per la prima volta (adulti e anziani), con una parte utile anche a ragazzi e studenti |
+| **Target** | Chi deve usare SPID, CIE o CNS per la prima volta (adulti e anziani), ma utile anche a ragazzi e studenti |
 | **Messaggio chiave** | L'identità digitale è come la chiave di casa: va usata con consapevolezza e custodita con cura |
 | **Tono** | Semplice, rassicurante, con esempi concreti e niente gergo inutile |
 | **Azione finale** | Capire quale strumento serve, come proteggere i propri accessi e cosa fare davanti a un messaggio sospetto |
 
-Vantaggi e rischi devono essere entrambi presenti e corretti: il sito informa, non fa propaganda.
-
-## Le pagine
+## Pagine
 
 | File | Contenuto |
 | --- | --- |
 | `index.html` | Che cos'è l'identità digitale e da dove iniziare |
 | `strumenti.html` | SPID, CIE e CNS: cosa sono, come si ottengono, tabella comparativa |
 | `servizi.html` | INPS, app IO, Fascicolo Sanitario, Agenzia Entrate, ANPR, PagoPA e altri |
-| `sicurezza.html` | Password, verifica in due passaggi, phishing, crittografia, impronta digitale |
-| `quiz.html` | Cinque domande con punteggio finale |
+| `sicurezza.html` | Password, verifica in due passaggi, phishing, crittografia, digital footprint |
+| `quiz.html` | Domande interattive e responsive con punteggio finale |
 | `fonti.html` | Fonti istituzionali consultate |
 
 ## Struttura
@@ -91,16 +89,6 @@ OpenCode con modello SubQ Savant, per scaffolding, struttura HTML/CSS, logica de
 Prompt principali: scaffolding del sito multipagina; CSS di base con header, card, quiz e responsive; quiz in JavaScript con `getElementById`, `.checked`, if/else e `textContent`.
 
 Tutto ciò che è stato generato è stato letto, verificato e adattato dal gruppo. Ogni componente deve saper spiegare codice e scelte.
-
-## Avvio
-
-Apri `index.html` nel browser, oppure:
-
-```bash
-python3 -m http.server 8000
-```
-
-poi vai su `http://localhost:8000`.
 
 ## Prima della consegna
 
