@@ -2,9 +2,8 @@
 
 > La tua identità digitale tra SPID, CIE, CNS e sicurezza online.
 
-Progetto di Educazione Civica e TPSIT, Classe 4Bi, ITI Marconi Dalmine, Gruppo 2
-
-Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henry Bertoletti
+Progetto di Educazione Civica e TPSIT\
+Gruppo 2 4Bi: Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henry Bertoletti.
 
 ## In breve
 
