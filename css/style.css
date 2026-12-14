@@ -949,7 +949,18 @@ summary:focus-visible {
   }
 }
 
-/* 23. PICCOLE UTILITÀ */
+/* 23. PILA DI FIGURE E FOTO PICCOLA */
+.pila-figure {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.foto-piccola {
+  max-width: 320px;
+}
+
+/* 24. PICCOLE UTILITÀ */
 .mt-2 {
   margin-top: 1rem;
 }
