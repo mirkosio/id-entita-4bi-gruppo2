@@ -17,7 +17,7 @@ Gruppo 2, classe 4Bi: Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henr
 | **Tono** | Semplice e rassicurante, con esempi concreti | Chi ha paura di sbagliare rinuncia |
 | **Azione finale** | Capire quale strumento serve e che cosa fare davanti a un messaggio sospetto | Il quiz controlla proprio questo |
 
-Anche la grafica segue il target: testo grande, un carattere studiato per chi vede poco, contrasto alto e poche animazioni.
+Anche la grafica segue il target: testo grande, un carattere studiato per chi vede poco, contrasto alto e animazioni brevi, che si spengono per chi lo chiede nelle impostazioni del dispositivo. Nella home si guarda una porta dal buco della serratura, per richiamare il messaggio chiave.
 
 ## Pagine
 
@@ -32,10 +32,14 @@ Anche la grafica segue il target: testo grande, un carattere studiato per chi ve
 
 ## Funzionalità principali
 
-- **Quiz:** controlla le risposte, spiega ogni domanda e calcola il punteggio.
-- **Simulazione:** il visitatore sceglie come reagire a un SMS truffa e vede la conseguenza.
+- **Quiz:** una barra segna le risposte date, poi il sito spiega ogni domanda e calcola il punteggio.
+- **SMS truffa:** il visitatore sceglie come reagire, vede la conseguenza e scopre i tre segnali nel messaggio.
+- **Porta con due serrature:** mostra perché la password da sola non basta a un ladro.
+- **Cursore della password:** fa vedere quanto deve essere lunga, senza scriverne una vera.
+- **Messaggio cifrato:** si decifra una lettera alla volta con il cifrario di Cesare.
+- **Filtro dei servizi:** si sceglie SPID, CIE o CNS e restano in evidenza i servizi che li accettano.
+- **Schede e passi guidati:** un argomento alla volta, invece di una pagina lunga.
 - **Menu per telefono:** il pulsante con le tre linee apre e chiude il menu.
-- **Card interattive:** nella home una luce segue il mouse.
 
 Il sito non salva e non chiede dati personali.
 
@@ -45,9 +49,9 @@ HTML, CSS e JavaScript in file separati, più alcune librerie caricate da Intern
 
 | Libreria | Per che cosa la usiamo |
 | --- | --- |
-| Bootstrap 5 | Griglia, tabelle, pulsanti, domande che si aprono |
-| Bulma 1 | Menu e piè di pagina |
-| React 18 e React Bits | Le quattro card della home |
+| Bootstrap 5 e Bootstrap Icons | Griglia, schede, tabelle, pulsanti, barra del quiz, domande che si aprono, icone |
+| Bulma 1 | Menu, piè di pagina, etichette dei servizi |
+| React 18 | Cinque componenti interattivi, versioni semplificate di idee di React Bits |
 | Atkinson Hyperlegible | Carattere leggibile |
 
 ```
@@ -56,12 +60,16 @@ id-entita-4bi-gruppo2/
 |-- sicurezza.html, quiz.html, fonti.html
 |-- css/style.css
 |-- js/main.js          menu
+|-- js/reactbits.js     componenti React
+|-- js/strumenti.js     schede
+|-- js/servizi.js       filtro dei servizi
+|-- js/scenario.js      SMS truffa
+|-- js/serrature.js     porta con due serrature
 |-- js/quiz.js          quiz
-|-- js/scenario.js      simulazione
-|-- js/reactbits.js     card della home
 |-- img/
 |-- docs/traccia.md     consegna del docente
-`-- docs/guida-codice.md
+|-- docs/guida-codice.md
+`-- docs/scaletta-esposizione.md
 ```
 
 La [guida al codice](docs/guida-codice.md) spiega che cosa fanno ogni file, ogni funzione e ogni libreria. La consegna è in [docs/traccia.md](docs/traccia.md).
@@ -94,7 +102,7 @@ Argomento, target, messaggio, struttura delle pagine e librerie sono scelte del 
 
 | Strumento | Per che cosa |
 | --- | --- |
-| Claude (Claude Code) | Codice delle pagine, testi, ricerca sulle fonti ufficiali, README e guida al codice |
+| Claude (Claude Code) | Codice e grafica delle pagine, testi, scelta delle immagini, ricerca sulle fonti ufficiali, README, guida al codice e scaletta |
 | OpenCode con modello SubQ Savant | Prima struttura del sito e del README |
 
 Prompt principali:
@@ -104,6 +112,7 @@ Prompt principali:
 3. Completare il sito seguendo la traccia e il nostro brief (`CLAUDE.md`), con Bootstrap, Bulma e React Bits usati in modo semplice da spiegare.
 4. Controllare i contenuti sulle fonti ufficiali e aggiungere immagini libere, senza emoji.
 5. Scrivere una guida che spieghi a tutto il gruppo funzioni e framework.
+6. Rendere la grafica meno lineare: più immagini, più interazioni e più React Bits, con codice facile da spiegare e fonti più compatte.
 
 ## Prima della consegna
 

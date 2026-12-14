@@ -118,10 +118,11 @@ Dettagli già decisi per i contenuti:
 Il sito è completo e funzionante (14 dicembre 2026):
 - le 6 pagine HTML hanno testi, menu e footer. Menu e footer sono ripetuti in ogni pagina: una modifica va fatta in tutte e sei;
 - `css/style.css` contiene tutto il nostro stile, diviso in parti numerate;
-- `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/reactbits.js` le card della home;
-- `img/` contiene cinque immagini con licenza Creative Commons, citate in `fonti.html`;
+- `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/strumenti.js` le schede, `js/reactbits.js` i componenti React;
+- `img/` contiene quattordici immagini con licenza Creative Commons, citate in `fonti.html`;
 - `docs/traccia.md` è la consegna originale del docente;
-- `docs/guida-codice.md` spiega al gruppo funzioni e librerie. Va aggiornata insieme al codice.
+- `docs/guida-codice.md` spiega al gruppo funzioni e librerie. Va aggiornata insieme al codice;
+- `docs/scaletta-esposizione.md` divide l'esposizione tra i cinque componenti.
 
 Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova su un telefono vero, prova dell'esposizione. La lista è in fondo al `README.md`.
 
@@ -131,10 +132,11 @@ Si caricano da jsDelivr con un tag nell'HTML. Non ci sono npm, build o JSX: il s
 
 | Libreria | Versione | Solo per |
 | --- | --- | --- |
-| Bulma | 1.0.4, versione con prefisso `bulma-` | Menu e footer |
-| Bootstrap | 5.3.9 | Griglia, tabelle, pulsanti, risposte del quiz, FAQ a comparsa |
-| React | 18.3.1 | Far funzionare React Bits |
-| React Bits | `SpotlightCard`, versione semplice del 2025 | Le quattro card della home |
+| Bulma | 1.0.4, versione con prefisso `bulma-` | Menu, footer, etichette dei servizi |
+| Bootstrap | 5.3.9 | Griglia, schede, tabelle, pulsanti, barra e risposte del quiz, FAQ a comparsa |
+| Bootstrap Icons | 1.13.2 | Icone |
+| React | 18.3.1 | I componenti in `js/reactbits.js` |
+| React Bits | Versioni corte scritte da noi | `SpotlightCard`, `TiltedCard`, `Stepper`, `CursorePassword`, `DecryptedText` |
 | Atkinson Hyperlegible | 5.3.1 | Carattere del sito |
 
 Cose da ricordare:
@@ -143,7 +145,9 @@ Cose da ricordare:
 - `data-bulma-theme="light"` nel tag `html` serve: senza, in modalità scura i testi in grassetto diventano illeggibili;
 - Bulma toglie simboli e numeri dagli elenchi, `style.css` li rimette;
 - se si cambia la versione di una libreria va aggiornato anche l'attributo `integrity`, altrimenti il browser la blocca;
-- la versione attuale di `SpotlightCard` sul sito di React Bits è molto più lunga: non sostituire la nostra, che sappiamo spiegare.
+- gli originali di React Bits sono molto più lunghi: non sostituire le nostre versioni, che sappiamo spiegare;
+- ogni contenitore di React ha nell'HTML un testo di riserva, che resta visibile se React non si carica;
+- con `g-5` la pagina scorre di lato sul telefono: usare `g-4 g-lg-5`.
 
 ## Livello della classe e vincoli didattici
 
@@ -159,7 +163,7 @@ Cosa **non** hanno fatto: array, oggetti, cicli, `createElement`/`appendChild`, 
 
 Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e mai come colonna portante. Meglio evitare: array, cicli, oggetti, `localStorage`, JSON, `fetch`, moduli. Se una funzionalità li richiede, scegli una soluzione più semplice.
 
-**Framework**: il docente ha detto che si possono usare anche framework, purché il gruppo sappia spiegarli in linea generale. Il gruppo ha scelto Bootstrap, Bulma e React Bits, ognuno con un compito semplice (vedi "Librerie usate"). Non aggiungerne altri senza chiedere e non estendere React oltre le card della home. Ogni novità va spiegata in poche righe nella guida al codice: cosa fa, perché conviene e cosa dire al docente.
+**Framework**: il docente ha detto che si possono usare anche framework, purché il gruppo sappia spiegarli in linea generale. Il gruppo ha scelto Bootstrap, Bulma e React Bits, ognuno con un compito semplice (vedi "Librerie usate"). Non aggiungerne altri senza chiedere. Altri componenti ispirati a React Bits vanno bene, anche di effetto, purché il codice resti corto e facile da spiegare. Ogni novità va spiegata in poche righe nella guida al codice: cosa fa, perché conviene e cosa dire al docente.
 
 ## Convenzioni del gruppo
 
@@ -167,11 +171,11 @@ Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e m
 - Commenti brevi in italiano su ogni blocco JavaScript, così ogni componente può spiegarlo.
 - Niente separatori a pallino nei testi, nei titoli o nel footer.
 - Niente emoji nei contenuti del sito e nella documentazione.
-- Niente estetica "da AI": niente gradienti esagerati, vetro, testi generici da marketing. Stile pulito, leggibile, adatto a un pubblico ampio.
+- Niente estetica "da AI": niente gradienti esagerati, vetro, testi generici da marketing. Stile leggibile e adatto a un pubblico ampio, ma non spoglio: foto, schede e piccole interazioni al posto di lunghe colonne di testo. La forma guida è il buco della serratura.
 - Font di base grande (18px circa), buon contrasto, link chiari, `alt` per le immagini.
 - Nomi dei file in minuscolo, senza spazi.
 - Commit in italiano, brevi e descrittivi.
-- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `main.js` (menu), `quiz.js` (quiz), `scenario.js` (simulazione), `reactbits.js` (card).
+- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `main.js` (menu), `quiz.js` (quiz), `scenario.js` (simulazione), `serrature.js` (porta), `servizi.js` (filtro), `strumenti.js` (schede), `reactbits.js` (componenti React).
 
 ## Regole sui contenuti
 
@@ -222,8 +226,8 @@ Regola d'oro: pubblicare solo ciò che si è in grado di spiegare. Nessun compon
 
 Prese:
 - target: chi usa SPID, CIE o CNS per la prima volta, soprattutto adulti e anziani;
-- interattività: quiz e simulazione dell'SMS truffa;
-- librerie: Bootstrap, Bulma e React Bits;
+- interattività: quiz, SMS truffa, porta con due serrature, cursore della password, messaggio cifrato, filtro dei servizi;
+- librerie: Bootstrap, Bulma e React con componenti ispirati a React Bits;
 - la pagina servizi resta separata da strumenti;
 - il sito è pubblicato su GitHub Pages dal branch `main`: ogni push aggiorna anche https://mirkosio.github.io/id-entita-4bi-gruppo2/
 

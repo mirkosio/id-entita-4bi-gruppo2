@@ -2,11 +2,13 @@
 // Il visitatore sceglie un pulsante e legge che cosa succederebbe.
 
 let esitoScenario = document.getElementById("esito-scenario");
+let messaggio = document.getElementById("messaggio");
 
-// Scrive il testo e cambia il colore del riquadro
+// Scrive il testo, cambia il colore del riquadro e accende i tre segnali nell'SMS
 function mostraEsito(testo, classeColore) {
   esitoScenario.textContent = testo;
   esitoScenario.className = "esito " + classeColore;
+  messaggio.classList.add("svelato");
 }
 
 function sceltaLink() {

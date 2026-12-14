@@ -6,11 +6,15 @@
   --inchiostro: #1c2b33;
   --blu: #17475c;
   --blu-scuro: #0f3343;
-  --sfondo-fascia: #edf2f3;
+  --azzurro: #e4eef1;
+  --ottone: #f2b534;
+  --ottone-scuro: #8a5a06;
   --bordo: #c3ced2;
   --verde: #23633f;
+  --verde-chiaro: #e3f1e8;
   --rosso: #96351f;
-  --ottone: #b9842b;
+  --rosso-chiaro: #fbe9e4;
+  --angolo: 18px;
 }
 
 /* 2. BASE */
@@ -27,32 +31,29 @@ body {
 }
 
 h1 {
-  font-size: 2.25rem;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
   margin-bottom: 1rem;
+  text-wrap: balance;
 }
 
 h2 {
-  font-size: 1.75rem;
+  font-size: 1.9rem;
   font-weight: 700;
+  line-height: 1.2;
   margin-bottom: 1rem;
+  text-wrap: balance;
 }
 
 h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  margin-top: 1.5rem;
 }
 
 main p,
-main li,
-main dd {
-  max-width: 42rem; /* righe corte, più facili da seguire */
-}
-
 main li {
-  margin-bottom: 0.4rem;
+  max-width: 40rem; /* righe corte, più facili da seguire */
 }
 
 /* Bulma toglie simboli e numeri dagli elenchi: qui li rimettiamo */
@@ -72,54 +73,54 @@ main img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--angolo);
+}
+
+figure {
+  margin-bottom: 0;
 }
 
 figcaption,
 .nota {
+  margin-top: 0.75rem;
   font-size: 1rem;
   color: #465962;
 }
 
-figcaption {
-  margin-top: 0.5rem;
-}
-
-.nota {
-  margin-top: 1rem;
-}
-
-.introduzione {
-  font-size: 1.3rem;
-}
-
 /* Contorno ben visibile per chi naviga con la tastiera */
 a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--ottone);
-  outline-offset: 2px;
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ottone-scuro);
+  outline-offset: 3px;
 }
 
 /* 3. MENU (la struttura è di Bulma, i colori sono nostri) */
+header {
+  position: sticky; /* il menu resta in alto mentre si scorre */
+  top: 0;
+  z-index: 10;
+}
+
 .bulma-navbar {
-  background-color: var(--blu);
+  background-color: var(--blu-scuro);
   padding: 0 0.75rem;
 }
 
 .bulma-navbar .bulma-navbar-item,
 .bulma-navbar .bulma-navbar-burger {
   color: white;
-  background-color: var(--blu);
+  background-color: var(--blu-scuro);
   text-decoration: none;
 }
 
 .bulma-navbar .bulma-navbar-item:hover,
 .bulma-navbar .bulma-navbar-burger:hover {
-  background-color: var(--blu-scuro);
+  color: var(--ottone);
 }
 
 .bulma-navbar .bulma-navbar-menu {
-  background-color: var(--blu);
+  background-color: var(--blu-scuro);
 }
 
 .bulma-navbar .logo {
@@ -127,85 +128,278 @@ button:focus-visible {
   font-weight: 700;
 }
 
+.logo .bi {
+  margin-right: 0.1rem;
+  color: var(--ottone);
+}
+
 /* La pagina in cui ci troviamo */
 .bulma-navbar .bulma-navbar-item[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 8px;
+  color: var(--ottone);
+  font-weight: 700;
 }
 
 /* 4. SEZIONI */
-section {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+.sezione {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
 .fascia {
-  background-color: var(--sfondo-fascia);
+  background-color: var(--azzurro);
 }
 
-/* 5. APERTURA DELLA HOME */
+.fascia-scura {
+  color: white;
+  background-color: var(--blu-scuro);
+}
+
+.fascia-scura a:not(.btn) {
+  color: white;
+}
+
+/* Quando si arriva da un link, il titolo non finisce sotto il menu fisso */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+.tab-pane {
+  scroll-margin-top: 15rem; /* lascia visibili anche i pulsanti sopra la scheda */
+  outline: none;
+}
+
+/* 5. APERTURA DELLA HOME: la porta vista dal buco della serratura */
 .apertura {
-  padding: 0;
+  overflow: hidden;
+  color: white;
+  background-color: var(--blu);
 }
 
-.apertura img {
+.apertura p {
+  font-size: 1.3rem;
+}
+
+/* clip-path ritaglia un elemento seguendo una forma.
+   La forma #serratura è disegnata in index.html. */
+.serratura {
+  width: 270px;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  padding: 10px;
+  background-color: var(--ottone);
+  clip-path: url(#serratura);
+  animation: apri-serratura 0.9s ease-out;
+}
+
+.serratura div {
+  height: 100%;
+  overflow: hidden;
+  clip-path: url(#serratura);
+}
+
+.serratura img {
   width: 100%;
-  height: 220px;
+  height: 100%;
   object-fit: cover;
-  object-position: 80% 40%;
+  object-position: 66% 50%;
   border-radius: 0;
 }
 
-.apertura-testo {
-  padding: 2rem 0;
+@keyframes apri-serratura {
+  from {
+    transform: scale(0.55) rotate(-25deg);
+  }
+  to {
+    transform: none;
+  }
 }
 
-.apertura-testo p {
+/* 6. TESTATA delle altre pagine: titolo a sinistra, foto a destra */
+.testata {
+  color: white;
+  background-color: var(--blu);
+}
+
+.testata-testo {
+  padding: 2.5rem 1.25rem;
+}
+
+.testata-testo p {
+  margin-bottom: 0;
   font-size: 1.25rem;
 }
 
-/* 6. RIQUADRI vantaggi e rischi */
-.riquadro {
-  height: 100%;
-  padding: 1.25rem;
+.testata img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* 7. FOTO con un riquadro di testo appoggiato sopra */
+.foto {
+  width: 100%;
+  object-fit: cover;
+}
+
+.foto-larga {
+  aspect-ratio: 4 / 3;
+}
+
+.foto-alta {
+  aspect-ratio: 4 / 5;
+}
+
+.sopra-foto {
+  position: relative;
+  width: 90%;
+  margin: -4rem auto 0;
+  padding: 1.25rem 1.5rem;
+  color: var(--inchiostro);
   background-color: white;
-  border: 1px solid var(--bordo);
-  border-radius: 8px;
+  border-radius: var(--angolo);
+  box-shadow: 0 10px 30px rgba(15, 51, 67, 0.18);
 }
 
-.riquadro h3 {
-  margin-top: 0;
-}
-
-.riquadro p,
-.riquadro ul {
+.sopra-foto p {
   margin-bottom: 0;
 }
 
-.riquadro-vantaggi h3 {
+/* 8. RIQUADRI */
+.riquadro {
+  height: 100%;
+  padding: 1.5rem;
+  background-color: white;
+  border: 1px solid var(--bordo);
+  border-radius: var(--angolo);
+}
+
+.riquadro p:last-child,
+.riquadro ul:last-child {
+  margin-bottom: 0;
+}
+
+.riquadro-vantaggi {
+  background-color: var(--verde-chiaro);
+  border-color: var(--verde-chiaro);
+}
+
+.riquadro-vantaggi h3,
+.riquadro-vantaggi .bi {
   color: var(--verde);
 }
 
-.riquadro-rischi h3 {
+.riquadro-rischi {
+  background-color: var(--rosso-chiaro);
+  border-color: var(--rosso-chiaro);
+}
+
+.riquadro-rischi h3,
+.riquadro-rischi .bi {
   color: var(--rosso);
 }
 
-.passi dt {
-  font-size: 1.2rem;
+/* Elenco con un'icona al posto del pallino */
+.elenco-icone {
+  padding-left: 0;
+  list-style: none;
 }
 
-.passi dd {
-  margin-bottom: 1.25rem;
+.elenco-icone li {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
 }
 
-/* 7. CARD DI REACT BITS
-   Il mouse cambia le due variabili --mouse-x e --mouse-y (vedi js/reactbits.js)
-   e la luce disegnata da ::before segue quel punto. */
+.elenco-icone .bi {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+/* Icona dentro un cerchio giallo */
+.icona {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.5rem;
+  color: var(--blu-scuro);
+  background-color: var(--ottone);
+  border-radius: 50%;
+}
+
+/* 9. SCHEDE da scegliere (tab di Bootstrap, aspetto nostro) */
+.schede.flex-column {
+  gap: 0.75rem;
+}
+
+.schede .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--blu-scuro);
+  background-color: white;
+  border: 2px solid var(--bordo);
+  border-radius: var(--angolo);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.schede .nav-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--blu);
+}
+
+.schede .nav-link.active {
+  color: white;
+  background-color: var(--blu);
+  border-color: var(--blu);
+}
+
+.schede .bi {
+  font-size: 1.7rem;
+}
+
+.schede .nav-link.active .bi {
+  color: var(--ottone);
+}
+
+.schede small {
+  display: block;
+  font-weight: 400;
+}
+
+/* Livelli della CIE: tre gradini sempre più alti */
+.gradini {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gradino {
+  padding: 1.25rem;
+  color: white;
+  background-color: var(--blu);
+  border-radius: var(--angolo);
+}
+
+.gradino p {
+  margin-bottom: 0;
+}
+
+/* 10. COMPONENTI DI REACT BITS (vedi js/reactbits.js) */
+
+/* SpotlightCard: il mouse cambia --mouse-x e --mouse-y e la luce lo segue */
 .griglia-card {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .card-spotlight {
@@ -214,16 +408,22 @@ section {
   position: relative;
   overflow: hidden;
   display: block;
-  padding: 1.5rem;
   color: white;
   text-decoration: none;
   background-color: var(--blu);
-  border-radius: 8px;
+  border-radius: var(--angolo);
+  transition: transform 0.25s;
 }
 
-.card-spotlight h3 {
-  margin-top: 0;
-  text-decoration: underline;
+.card-spotlight img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.card-spotlight div {
+  padding: 1.25rem;
 }
 
 .card-spotlight p {
@@ -234,7 +434,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.22), transparent 70%);
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.3), transparent 60%);
   opacity: 0;
   transition: opacity 0.4s;
   pointer-events: none;
@@ -242,15 +442,395 @@ section {
 
 .card-spotlight:hover {
   color: white;
+  transform: translateY(-6px);
 }
 
 .card-spotlight:hover::before {
   opacity: 1;
 }
 
-/* 8. PULSANTI E TABELLE (base di Bootstrap, colori nostri) */
+/* TiltedCard: il mouse cambia --gira-x e --gira-y e la tessera si inclina */
+.card-inclinata {
+  --gira-x: 0deg;
+  --gira-y: 0deg;
+  transform: perspective(800px) rotateX(var(--gira-x)) rotateY(var(--gira-y));
+  transition: transform 0.15s;
+}
+
+.card-inclinata img {
+  box-shadow: 0 14px 30px rgba(15, 51, 67, 0.3);
+}
+
+/* Stepper: un passo alla volta */
+.stepper {
+  padding: 1.5rem;
+  background-color: white;
+  border: 1px solid var(--bordo);
+  border-radius: var(--angolo);
+}
+
+.stepper-numeri {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stepper-numeri button {
+  width: 3rem;
+  height: 3rem;
+  font-weight: 700;
+  color: var(--blu);
+  background-color: var(--azzurro);
+  border: 0;
+  border-radius: 50%;
+}
+
+.stepper-numeri .attivo {
+  color: var(--blu-scuro);
+  background-color: var(--ottone);
+}
+
+.stepper-testo {
+  min-height: 9rem;
+}
+
+/* Cursore della password (dall'idea di ElasticSlider) */
+.password-finta {
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+  color: white;
+  background-color: var(--blu-scuro);
+  border-radius: 10px;
+}
+
+.form-range {
+  height: 2.5rem;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background-color: #8fa3ab;
+}
+
+.form-range::-moz-range-track {
+  background-color: #8fa3ab;
+}
+
+.form-range::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.625rem;
+  background-color: var(--ottone-scuro);
+}
+
+.form-range::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--ottone-scuro);
+}
+
+.progress {
+  height: 0.9rem;
+  background-color: var(--bordo);
+}
+
+/* DecryptedText: il messaggio che si decifra */
+.testo-cifrato {
+  padding: 1.25rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.35rem;
+  color: var(--blu-scuro);
+  background-color: var(--ottone);
+  border-radius: 10px;
+}
+
+/* 11. SERVIZI: il filtro */
+.servizio {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.servizio .bulma-tags {
+  margin-top: auto; /* spinge le etichette in fondo alla scheda */
+  padding-top: 1rem;
+}
+
+.servizio .bulma-tag {
+  font-size: 1rem;
+  color: white;
+  background-color: var(--blu);
+}
+
+.servizio .bulma-tag.da-controllare {
+  height: auto;
+  padding: 0.25rem 0.75rem;
+  white-space: normal;
+  color: var(--inchiostro);
+  background-color: var(--azzurro);
+}
+
+/* js/servizi.js cambia la classe della griglia. Qui sbiadiscono
+   le schede che non accettano l'identità scelta. */
+.mostra-spid .servizio:not(.accetta-spid),
+.mostra-cie .servizio:not(.accetta-cie),
+.mostra-cns .servizio:not(.accetta-cns) {
+  opacity: 0.35;
+  transform: scale(0.96);
+}
+
+/* 12. SICUREZZA */
+.telefono {
+  max-width: 290px;
+  min-height: 430px;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+  background-color: var(--azzurro);
+  border: 10px solid var(--inchiostro);
+  border-radius: 38px;
+}
+
+.messaggio {
+  margin-bottom: 0;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 4px 18px 18px 18px;
+}
+
+/* I tre segnali si accendono dopo la risposta (vedi js/scenario.js) */
+.segnale {
+  padding: 0.1rem 0;
+  color: inherit;
+  background-color: transparent;
+  transition: background-color 0.5s;
+}
+
+.segnale sup {
+  display: none;
+  font-weight: 700;
+}
+
+.svelato .segnale {
+  background-color: var(--ottone);
+}
+
+.svelato .segnale sup {
+  display: inline;
+}
+
+.scelte {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.scelte .btn {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-size: 1.125rem;
+}
+
+.scelte .bi {
+  margin-right: 0.6rem;
+}
+
+.esito {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.esito-giusto,
+.esito-sbagliato {
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+}
+
+.esito-giusto {
+  color: var(--verde);
+  background-color: var(--verde-chiaro);
+}
+
+.esito-sbagliato {
+  color: var(--rosso);
+  background-color: var(--rosso-chiaro);
+}
+
+/* La porta con due serrature */
+.porta {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--verde-chiaro);
+  border-radius: var(--angolo);
+  transition: background-color 0.4s;
+}
+
+.porta .bi {
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--verde);
+}
+
+.porta p {
+  margin: 0.75rem auto 0;
+  font-weight: 700;
+}
+
+.porta-aperta {
+  background-color: var(--rosso-chiaro);
+}
+
+.porta-aperta .bi {
+  color: var(--rosso);
+}
+
+.form-switch .form-check-input {
+  width: 3em;
+  height: 1.5em;
+  margin-right: 0.75rem;
+}
+
+.accordion-button,
+.accordion-button:not(.collapsed) {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--blu-scuro);
+  background-color: white;
+}
+
+.accordion-header {
+  margin-bottom: 0;
+}
+
+/* Numero grande per i passi da fare in ordine */
+.numero {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ottone-scuro);
+}
+
+.passo {
+  height: 100%;
+  padding-top: 1rem;
+  border-top: 3px solid var(--ottone);
+}
+
+/* 13. QUIZ */
+.avanzamento {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 5;
+  padding: 1rem 0;
+  background-color: white;
+}
+
+.avanzamento p {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.progress-bar {
+  background-color: var(--ottone-scuro);
+}
+
+.domanda {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--azzurro);
+  border-radius: var(--angolo);
+}
+
+.domanda legend {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.form-check-input {
+  border-color: #5b6f78;
+}
+
+.form-check-input:checked {
+  background-color: var(--blu);
+  border-color: var(--blu);
+}
+
+/* Ogni risposta è un riquadro grande, facile da toccare */
+.risposta {
+  position: relative;
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+.risposta .form-check-input {
+  position: absolute;
+  top: 1.05rem;
+  left: 1rem;
+  margin: 0;
+}
+
+.risposta .form-check-label {
+  display: block;
+  padding: 0.8rem 1rem 0.8rem 3rem;
+  background-color: white;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.risposta .form-check-label:hover {
+  transform: translateX(6px);
+}
+
+.risposta .form-check-input:checked + .form-check-label {
+  border-color: var(--blu);
+}
+
+#risultato,
+.domanda .esito {
+  max-width: none;
+}
+
+#risultato:not(:empty) {
+  padding: 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+  background-color: var(--blu);
+  border-radius: var(--angolo);
+}
+
+/* 14. FONTI */
+.riquadro .h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.fonti-elenco li {
+  margin-bottom: 0.6rem;
+}
+
+.galleria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.galleria img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* 15. PULSANTI E TABELLE (base di Bootstrap, colori nostri) */
 .btn {
   margin-bottom: 0.5rem;
+  border-width: 2px;
+  border-radius: 12px;
 }
 
 .btn-primary {
@@ -266,14 +846,39 @@ section {
 }
 
 .btn-primary:hover,
-.btn-outline-primary:hover {
+.btn-outline-primary:hover,
+.btn-check:checked + .btn-outline-primary {
   color: white;
   background-color: var(--blu-scuro);
   border-color: var(--blu-scuro);
 }
 
+.btn-warning {
+  color: var(--blu-scuro);
+  background-color: var(--ottone);
+  border-color: var(--ottone);
+  font-weight: 700;
+}
+
+.btn-warning:disabled {
+  color: var(--blu-scuro);
+  background-color: white;
+  border-color: white;
+}
+
+.btn-warning:hover {
+  color: var(--blu-scuro);
+  background-color: white;
+  border-color: white;
+}
+
 .table {
   min-width: 640px; /* sul telefono la tabella scorre di lato */
+}
+
+.table th,
+.table td {
+  padding: 0.9rem 1rem;
 }
 
 .table thead th {
@@ -281,84 +886,7 @@ section {
   background-color: var(--blu);
 }
 
-/* 9. SCENARIO E QUIZ */
-.foto-verticale {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  object-position: 50% 35%;
-}
-
-.messaggio {
-  padding: 1rem 1.25rem;
-  background-color: var(--sfondo-fascia);
-  border: 1px solid var(--bordo);
-  border-radius: 8px;
-}
-
-.scelte {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.domanda {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--bordo);
-}
-
-.domanda legend {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.form-check {
-  margin-bottom: 0.5rem;
-}
-
-.form-check-input {
-  border-color: #5b6f78;
-}
-
-.form-check-input:checked {
-  background-color: var(--blu);
-  border-color: var(--blu);
-}
-
-.esito {
-  margin-top: 0.75rem;
-  margin-bottom: 0;
-  font-weight: 700;
-}
-
-.esito-giusto {
-  color: var(--verde);
-}
-
-.esito-sbagliato {
-  color: var(--rosso);
-}
-
-#risultato {
-  margin-top: 1.5rem;
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.accordion-header {
-  margin-top: 0;
-}
-
-.accordion-button,
-.accordion-button:not(.collapsed) {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--blu);
-  background-color: var(--sfondo-fascia);
-}
-
-/* 10. FOOTER */
+/* 16. FOOTER */
 .bulma-footer {
   padding: 2rem 0;
   color: white;
@@ -375,49 +903,105 @@ section {
   margin-bottom: 0;
 }
 
-/* 11. SCHERMI LARGHI: da 768px in su */
-@media (min-width: 768px) {
-  h1 {
-    font-size: 2.75rem;
-  }
-
-  /* Il testo si appoggia sopra la parte vuota della foto */
-  .apertura {
-    position: relative;
-  }
-
-  .apertura img {
-    height: 480px;
-    object-position: 50% 45%;
-  }
-
-  .apertura .container {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-  }
-
-  .apertura-testo {
-    width: 55%;
-  }
-
+/* 17. SCHERMI LARGHI */
+@media (min-width: 576px) {
   .griglia-card {
     grid-template-columns: 1fr 1fr;
   }
 
-  .foto-verticale {
-    height: 480px;
+  .galleria {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* 12. Chi ha chiesto meno animazioni al proprio dispositivo non le vede */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3.25rem;
   }
 
-  .card-spotlight::before {
-    transition: none;
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  .sezione {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .testata {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .testata-testo {
+    padding: 2rem 3rem 2rem 2rem;
+    max-width: 38rem;
+    margin-left: auto;
+  }
+
+  /* Bordo sinistro tondo, come la testa di una chiave */
+  .testata img {
+    height: 380px;
+    border-radius: 190px 0 0 190px;
+  }
+
+  .gradini {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+  }
+
+  .gradino-2 {
+    min-height: 13rem;
+  }
+
+  .gradino-3 {
+    min-height: 17rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .serratura {
+    width: 400px;
+  }
+
+  .griglia-card {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .galleria {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* 18. ANIMAZIONI LEGATE ALLO SCORRIMENTO
+   Solo per chi non ha chiesto meno movimento e solo se il browser le conosce:
+   negli altri casi gli elementi sono semplicemente fermi e visibili. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .comparsa {
+      animation: comparsa linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes comparsa {
+  from {
+    opacity: 0.2;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

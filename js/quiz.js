@@ -2,6 +2,16 @@
 
 let modulo = document.getElementById("modulo-quiz");
 let risultato = document.getElementById("risultato");
+let barra = document.getElementById("barra");
+let testoBarra = document.getElementById("testo-barra");
+
+// Conta le risposte già date e allunga la barra in alto.
+// querySelectorAll trova tutte le risposte selezionate, length dice quante sono.
+function aggiornaBarra() {
+  let date = document.querySelectorAll("#modulo-quiz input:checked").length;
+  barra.style.width = (date * 20) + "%"; // 5 domande: ognuna vale il 20%
+  testoBarra.textContent = "Risposte date: " + date + " su 5";
+}
 
 // Controlla una domanda.
 // idGiusta: id della risposta corretta
@@ -67,7 +77,10 @@ function ricomincia() {
   pulisciEsito("esito-4");
   pulisciEsito("esito-5");
   risultato.textContent = "";
+  barra.style.width = "0%";
+  testoBarra.textContent = "Risposte date: 0 su 5";
 }
 
+modulo.addEventListener("change", aggiornaBarra);
 modulo.addEventListener("submit", calcolaPunteggio);
 modulo.addEventListener("reset", ricomincia);

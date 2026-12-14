@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ID-Entità | Sicurezza</title>
   <meta name="description" content="Password, verifica in due passaggi, phishing, crittografia e impronta digitale spiegati in modo semplice.">
-  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, tabelle, pulsanti), font leggibile -->
+  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, schede, pulsanti, icone), font leggibile -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
   <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -18,7 +19,7 @@
   <header>
     <nav class="bulma-navbar" aria-label="Menu principale">
       <div class="bulma-navbar-brand">
-        <a class="bulma-navbar-item logo" href="index.html">ID-Entità</a>
+        <a class="bulma-navbar-item logo" href="index.html"><i class="bi bi-key-fill" aria-hidden="true"></i>ID-Entità</a>
         <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -40,113 +41,220 @@
   </header>
 
   <main>
-    <section class="container">
-      <h1>Custodire bene la chiave</h1>
-      <p class="introduzione">Bastano poche abitudini. La prima: fermarsi un momento prima di toccare un link.</p>
+    <section class="testata">
+      <div class="testata-testo">
+        <h1>Custodire bene la chiave</h1>
+        <p>Bastano poche abitudini. La prima: fermarsi un momento prima di toccare un link.</p>
+      </div>
+      <img src="img/lucchetto.jpg" alt="Un lucchetto chiude una vecchia porta di legno" width="1280" height="854">
     </section>
 
-    <section class="container" id="phishing">
-      <h2>Messaggi truffa: che cosa faresti?</h2>
-      <div class="row g-4">
-        <div class="col-md-5">
-          <img class="foto-verticale" src="img/messaggio-telefono.jpg" alt="Una donna in piedi vicino alla finestra legge un messaggio sul telefono" width="1280" height="1918">
-        </div>
-        <div class="col-md-7">
-          <p>Teresa riceve questo SMS. Il messaggio è inventato da noi, ma somiglia a quelli segnalati dal CERT-AGID, il gruppo di AgID che si occupa di sicurezza informatica.</p>
-          <blockquote class="messaggio">
-            <strong>Mittente: INPS</strong><br>
-            Il tuo profilo è scaduto. Aggiorna i dati entro oggi per evitare la sospensione della pensione: inps-aggiorna.example
-          </blockquote>
-          <p>Al posto di Teresa, che cosa faresti?</p>
-          <div class="scelte">
-            <button id="scelta-link" class="btn btn-outline-primary" type="button">Apro il link e aggiorno i dati</button>
-            <button id="scelta-rispondo" class="btn btn-outline-primary" type="button">Rispondo per chiedere conferma</button>
-            <button id="scelta-sito" class="btn btn-outline-primary" type="button">Apro io il sito dell'INPS</button>
+    <section class="sezione" id="phishing">
+      <div class="container">
+        <h2>Messaggi truffa: che cosa faresti?</h2>
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-4 d-none d-lg-block">
+            <img class="foto foto-alta" src="img/messaggio-telefono.jpg" alt="Una donna in piedi vicino alla finestra legge un messaggio sul telefono" width="1280" height="1918">
           </div>
-          <p id="esito-scenario" class="esito" role="status"></p>
+          <div class="col-md-6 col-lg-4">
+            <div class="telefono">
+              <!-- I tag mark si accendono dopo la risposta: lo fa js/scenario.js -->
+              <blockquote class="messaggio" id="messaggio">
+                <strong>INPS</strong><br>
+                Il tuo profilo è scaduto. <mark class="segnale">Aggiorna i dati<sup> 1</sup></mark> <mark class="segnale">entro oggi per evitare la sospensione della pensione<sup> 2</sup></mark>: <mark class="segnale">inps-aggiorna.example<sup> 3</sup></mark>
+              </blockquote>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <p>Teresa riceve questo SMS. Al posto suo, che cosa faresti?</p>
+            <div class="scelte">
+              <button id="scelta-link" class="btn btn-outline-primary" type="button"><i class="bi bi-link-45deg" aria-hidden="true"></i>Apro il link e aggiorno i dati</button>
+              <button id="scelta-rispondo" class="btn btn-outline-primary" type="button"><i class="bi bi-chat-dots" aria-hidden="true"></i>Rispondo per chiedere conferma</button>
+              <button id="scelta-sito" class="btn btn-outline-primary" type="button"><i class="bi bi-window" aria-hidden="true"></i>Apro io il sito dell'INPS</button>
+            </div>
+            <p id="esito-scenario" class="esito" role="status"></p>
+          </div>
+        </div>
+        <p class="nota">Il messaggio è inventato da noi, ma somiglia a quelli segnalati dal CERT-AGID, il gruppo di AgID che si occupa di sicurezza informatica.</p>
+
+        <h3 class="mt-5 mb-3">Tre segnali da riconoscere</h3>
+        <div class="row g-4">
+          <div class="col-md-4 comparsa">
+            <div class="riquadro">
+              <span class="icona" aria-hidden="true">1</span>
+              <h3>La richiesta di dati</h3>
+              <p>Password, codici, IBAN, foto dei documenti o un selfie.</p>
+            </div>
+          </div>
+          <div class="col-md-4 comparsa">
+            <div class="riquadro">
+              <span class="icona" aria-hidden="true">2</span>
+              <h3>Fretta o paura</h3>
+              <p>"Entro oggi", "sospensione", "conseguenze penali".</p>
+            </div>
+          </div>
+          <div class="col-md-4 comparsa">
+            <div class="riquadro">
+              <span class="icona" aria-hidden="true">3</span>
+              <h3>Un link da aprire</h3>
+              <p>Può portare a una copia del sito vero.</p>
+            </div>
+          </div>
+        </div>
+        <p class="nota">Il mittente non basta per fidarsi: un SMS può sembrare dell'INPS o della banca anche se non lo è.</p>
+      </div>
+    </section>
+
+    <section class="sezione fascia" id="password">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-6">
+            <h2>Quanto è lunga la tua password?</h2>
+            <p>Non scriverla qui: scegli solo quanti caratteri ha.</p>
+            <!-- React mette qui il cursore. Se non parte, resta il consiglio. -->
+            <div id="cursore-password">
+              <p>Falla lunga: il Garante Privacy suggerisce intorno ai 15 caratteri.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="riquadro">
+              <h3>Le altre regole</h3>
+              <ul class="elenco-icone">
+                <li><i class="bi bi-keyboard" aria-hidden="true"></i><span>Mescola maiuscole, minuscole, numeri e simboli.</span></li>
+                <li><i class="bi bi-person-x" aria-hidden="true"></i><span>Niente nomi, date di nascita o parole comuni.</span></li>
+                <li><i class="bi bi-key-fill" aria-hidden="true"></i><span>Usane una diversa per ogni account: se una viene rubata, le altre resistono.</span></li>
+                <li><i class="bi bi-wallet2" aria-hidden="true"></i><span>Non tenerla su un biglietto nel portafoglio. Può aiutarti un gestore di password.</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-      <h3>Tre segnali da riconoscere</h3>
-      <ul>
-        <li><strong>Fretta o paura:</strong> "entro oggi", "sospensione", "conseguenze penali".</li>
-        <li><strong>Un link da aprire:</strong> può portare a una copia del sito vero.</li>
-        <li><strong>La richiesta di dati:</strong> password, codici, IBAN, foto dei documenti o un selfie.</li>
-      </ul>
-      <p>Il mittente non basta per fidarsi: un SMS può sembrare dell'INPS o della banca anche se non lo è.</p>
     </section>
 
-    <section class="fascia" id="password">
+    <section class="sezione" id="due-passaggi">
       <div class="container">
-        <div class="row g-4">
+        <div class="row g-4 g-lg-5 align-items-center">
           <div class="col-md-6">
-            <h2>Password</h2>
-            <ul>
-              <li>Falla lunga: il Garante Privacy suggerisce intorno ai 15 caratteri.</li>
-              <li>Mescola maiuscole, minuscole, numeri e simboli.</li>
-              <li>Niente nomi, date di nascita o parole comuni.</li>
-              <li>Usane una diversa per ogni account: se una viene rubata, le altre resistono.</li>
-              <li>Non tenerla su un biglietto nel portafoglio. Può aiutarti un gestore di password.</li>
+            <h2>Una porta con due serrature</h2>
+            <p>È la verifica in due passaggi. Dopo la password serve qualcosa che hai solo tu: un codice temporaneo (OTP), una conferma nell'app o la carta.</p>
+            <p>Prova: che cosa succede se un ladro scopre...</p>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="ha-password" autocomplete="off">
+              <label class="form-check-label" for="ha-password">la tua password</label>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="ha-codice" autocomplete="off">
+              <label class="form-check-label" for="ha-codice">il codice temporaneo</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="porta" id="porta">
+              <i class="bi bi-door-closed-fill" id="icona-porta" aria-hidden="true"></i>
+              <p id="testo-porta" role="status">Porta chiusa: il ladro non ha nessuna delle due chiavi.</p>
+            </div>
+          </div>
+        </div>
+        <p class="nota"><strong>Il codice non si comunica a nessuno</strong>, nemmeno a chi telefona dicendo di essere la banca.</p>
+      </div>
+    </section>
+
+    <section class="sezione fascia-scura" id="crittografia">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-5">
+            <figure>
+              <img class="foto foto-larga" src="img/rotori-enigma.jpg" alt="Primo piano di tre rotori di una macchina Enigma, con le lettere dell'alfabeto" width="1280" height="1039">
+              <figcaption class="text-white">I rotori di Enigma, la macchina usata dai tedeschi nella Seconda guerra mondiale per cifrare i messaggi.</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-7">
+            <h2>Crittografia in parole semplici</h2>
+            <p>Questo messaggio è cifrato: ogni lettera è spostata di tre posti nell'alfabeto. È un metodo antico e facile da scoprire, i sistemi di oggi sono molto più robusti.</p>
+            <!-- React mette qui il messaggio che si decifra -->
+            <div id="messaggio-cifrato">
+              <p class="testo-cifrato">Fl yhgldpr dooh rwwr lq sldccd</p>
+              <p>Con la chiave giusta diventa: Ci vediamo alle otto in piazza.</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion mt-5">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-1" aria-expanded="false" aria-controls="risposta-1">Che cosa vuol dire cifrare?</button>
+            </h3>
+            <div id="risposta-1" class="accordion-collapse collapse">
+              <div class="accordion-body">Trasformare un messaggio in modo che lo legga solo chi ha la chiave giusta. Chi lo intercetta vede solo caratteri senza senso.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-2" aria-expanded="false" aria-controls="risposta-2">Se vedo il lucchetto, il sito è sicuro?</button>
+            </h3>
+            <div id="risposta-2" class="accordion-collapse collapse">
+              <div class="accordion-body">Non del tutto. Il lucchetto, o la scritta https, dice che la connessione è cifrata: nessuno legge i dati mentre viaggiano. Non dice che il proprietario del sito sia onesto. Controlla sempre anche l'indirizzo.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-3" aria-expanded="false" aria-controls="risposta-3">Un sito conosce la mia password?</button>
+            </h3>
+            <div id="risposta-3" class="accordion-collapse collapse">
+              <div class="accordion-body">Non dovrebbe. Un sito fatto bene conserva solo un hash, cioè un'impronta calcolata dalla password dalla quale non si torna indietro. Quando entri, confronta le impronte.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione" id="impronta">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-6">
+            <h2>Impronta digitale in rete</h2>
+            <p>È l'insieme delle tracce che lasci online: post, foto, commenti, iscrizioni, ricerche. Un truffatore può usarle per scrivere messaggi più credibili, per esempio citando la tua città o il nome di un parente.</p>
+            <ul class="elenco-icone">
+              <li><i class="bi bi-camera" aria-hidden="true"></i><span>Non pubblicare foto di documenti, tessere o biglietti.</span></li>
+              <li><i class="bi bi-eye-slash" aria-hidden="true"></i><span>Controlla chi può vedere i tuoi profili.</span></li>
+              <li><i class="bi bi-trash3" aria-hidden="true"></i><span>Chiudi gli account che non usi più.</span></li>
             </ul>
           </div>
-          <div class="col-md-6" id="due-passaggi">
-            <h2>Verifica in due passaggi</h2>
-            <p>È come una porta con due serrature. Dopo la password serve qualcosa che hai solo tu: un codice temporaneo (OTP), una conferma nell'app o la carta.</p>
-            <p>Chi scopre la password resta fuori, a meno che tu non gli dia anche il codice. Per questo <strong>il codice non si comunica a nessuno</strong>, nemmeno a chi telefona dicendo di essere la banca.</p>
+          <div class="col-md-6 comparsa">
+            <img class="foto foto-larga" src="img/impronta-sabbia.jpg" alt="L'impronta di una scarpa sulla sabbia" width="960" height="720">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="container" id="crittografia">
-      <h2>Crittografia in parole semplici</h2>
-      <div class="accordion">
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-1" aria-expanded="false" aria-controls="risposta-1">Che cosa vuol dire cifrare?</button>
-          </h3>
-          <div id="risposta-1" class="accordion-collapse collapse">
-            <div class="accordion-body">Trasformare un messaggio in modo che lo legga solo chi ha la chiave giusta. Chi lo intercetta vede solo caratteri senza senso.</div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-2" aria-expanded="false" aria-controls="risposta-2">Se vedo il lucchetto, il sito è sicuro?</button>
-          </h3>
-          <div id="risposta-2" class="accordion-collapse collapse">
-            <div class="accordion-body">Non del tutto. Il lucchetto, o la scritta https, dice che la connessione è cifrata: nessuno legge i dati mentre viaggiano. Non dice che il proprietario del sito sia onesto. Controlla sempre anche l'indirizzo.</div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-3" aria-expanded="false" aria-controls="risposta-3">Un sito conosce la mia password?</button>
-          </h3>
-          <div id="risposta-3" class="accordion-collapse collapse">
-            <div class="accordion-body">Non dovrebbe. Un sito fatto bene conserva solo un hash, cioè un'impronta calcolata dalla password dalla quale non si torna indietro. Quando entri, confronta le impronte.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container" id="impronta">
-      <h2>Impronta digitale in rete</h2>
-      <p>È l'insieme delle tracce che lasci online: post, foto, commenti, iscrizioni, ricerche. Un truffatore può usarle per scrivere messaggi più credibili, per esempio citando la tua città o il nome di un parente.</p>
-      <ul>
-        <li>Non pubblicare foto di documenti, tessere o biglietti.</li>
-        <li>Controlla chi può vedere i tuoi profili.</li>
-        <li>Chiudi gli account che non usi più.</li>
-      </ul>
-    </section>
-
-    <section class="fascia" id="aiuto">
+    <section class="sezione fascia" id="aiuto">
       <div class="container">
         <h2>Se pensi di essere caduto in una truffa</h2>
         <p>Può succedere a chiunque. Conta muoversi in fretta:</p>
-        <ol>
-          <li>Cambia la password e avvisa il gestore SPID, chiedendo la sospensione se serve.</li>
-          <li>Se hai dato dati bancari, chiama subito la banca.</li>
-          <li>Se hai perso la CIE, fai denuncia e chiedi il blocco al numero 800 098 558.</li>
-          <li>Segnala l'accaduto alla Polizia Postale su <a href="https://www.commissariatodips.it">commissariatodips.it</a>.</li>
-        </ol>
+        <div class="row g-4 my-3">
+          <div class="col-sm-6 col-lg-3">
+            <div class="passo">
+              <p class="numero">1</p>
+              <p>Cambia la password e avvisa il gestore SPID, chiedendo la sospensione se serve.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="passo">
+              <p class="numero">2</p>
+              <p>Se hai dato dati bancari, chiama subito la banca.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="passo">
+              <p class="numero">3</p>
+              <p>Se hai perso la CIE, fai denuncia e chiedi il blocco al numero 800 098 558.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="passo">
+              <p class="numero">4</p>
+              <p>Segnala l'accaduto alla Polizia Postale su <a href="https://www.commissariatodips.it">commissariatodips.it</a>.</p>
+            </div>
+          </div>
+        </div>
         <p>Se temi che qualcuno abbia attivato uno SPID a tuo nome, AgID indica di chiedere informazioni ai singoli gestori.</p>
         <a class="btn btn-primary btn-lg" href="quiz.html">Mettiti alla prova con il quiz</a>
       </div>
@@ -160,9 +268,14 @@
     </div>
   </footer>
 
-  <!-- Bootstrap: apre e chiude le domande sulla crittografia -->
+  <!-- Bootstrap: fa funzionare schede e domande a comparsa -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <!-- React e i nostri componenti ispirati a React Bits -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+  <script src="js/reactbits.js"></script>
   <script src="js/scenario.js"></script>
+  <script src="js/serrature.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

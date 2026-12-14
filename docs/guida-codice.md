@@ -6,16 +6,21 @@ Questa guida serve a noi del gruppo: spiega che cosa fa ogni parte del sito e co
 
 - Sono sei pagine HTML collegate da un menu.
 - Tutte usano lo stesso foglio di stile, `css/style.css`.
-- Il JavaScript è diviso in quattro file piccoli, uno per funzione.
+- Il JavaScript è diviso in sette file piccoli, uno per funzione.
 - Le librerie (Bootstrap, Bulma, React) si caricano da Internet con un link. Non c'è nulla da installare: si apre `index.html` con un doppio clic.
 - Serve la connessione. Senza Internet i testi si leggono lo stesso, ma la grafica è molto più povera.
 
 | File | Che cosa fa | Pagina |
 | --- | --- | --- |
 | `js/main.js` | Apre e chiude il menu sul telefono | Tutte |
-| `js/quiz.js` | Controlla le risposte e calcola il punteggio | Quiz |
+| `js/reactbits.js` | Contiene i cinque componenti React | Home, Strumenti, Servizi, Sicurezza |
+| `js/strumenti.js` | Apre la scheda giusta quando si arriva da un link | Strumenti |
+| `js/servizi.js` | Mette in evidenza i servizi che accettano SPID, CIE o CNS | Servizi |
 | `js/scenario.js` | Mostra la conseguenza della scelta davanti a un SMS truffa | Sicurezza |
-| `js/reactbits.js` | Crea le quattro card con la luce che segue il mouse | Home |
+| `js/serrature.js` | Apre o chiude la porta con due serrature | Sicurezza |
+| `js/quiz.js` | Allunga la barra, controlla le risposte e calcola il punteggio | Quiz |
+
+**Chi studia che cosa:** nessuno deve sapere tutto a memoria. Ognuno impara bene la parte che presenta (vedi la [scaletta](scaletta-esposizione.md)) e sa dire in una frase che cosa fanno le altre.
 
 ## Le librerie
 
@@ -29,8 +34,14 @@ Una libreria è codice già scritto da altri che riusiamo. Un framework è una l
 
 - `container`: centra il contenuto e lascia i margini ai lati.
 - `row` e `col-md-6`: la griglia. La riga è divisa in 12 parti, quindi `col-md-6` occupa metà riga. `md` vuol dire "da 768px in su": sul telefono le colonne vanno una sotto l'altra.
-- `table`, `btn`, `form-check`: tabelle, pulsanti e risposte del quiz.
-- `accordion`: le domande sulla crittografia che si aprono. Qui Bootstrap usa anche il suo JavaScript: l'attributo `data-bs-target="#risposta-1"` dice quale testo aprire.
+- `g-4`: lo spazio tra le colonne.
+- `table`, `btn`, `form-check`, `form-switch`: tabelle, pulsanti, risposte del quiz, interruttori.
+- `progress`: la barra del quiz.
+- **Schede** (`data-bs-toggle="tab"`): in Home e in Strumenti un pulsante mostra un riquadro e nasconde gli altri. `data-bs-target="#cie"` dice quale riquadro aprire.
+- **Domande a comparsa** (`accordion`): funzionano allo stesso modo, con `data-bs-target="#risposta-1"`.
+- **Bootstrap Icons:** le icone. `<i class="bi bi-phone"></i>` disegna un telefono. Sono caratteri di un font, quindi si colorano e si ingrandiscono come il testo.
+
+Schede e domande funzionano grazie al JavaScript di Bootstrap: noi scriviamo solo gli attributi nell'HTML.
 
 **Da dire al docente:** "Ci evita di riscrivere griglia e tabelle e rende il sito adatto al telefono."
 
@@ -38,7 +49,7 @@ Una libreria è codice già scritto da altri che riusiamo. Un framework è una l
 
 **Che cosa fa:** è simile a Bootstrap, ma contiene solo CSS, senza JavaScript.
 
-**Dove lo usiamo:** menu in alto (`bulma-navbar`) e piè di pagina (`bulma-footer`).
+**Dove lo usiamo:** menu in alto (`bulma-navbar`), piè di pagina (`bulma-footer`) ed etichette SPID, CIE e CNS nella pagina Servizi (`bulma-tag`).
 
 **Perché le classi iniziano con `bulma-`:** Bootstrap e Bulma hanno classi con lo stesso nome, come `container`. Usiamo la versione di Bulma con il prefisso, così non si confondono.
 
@@ -50,11 +61,21 @@ Una libreria è codice già scritto da altri che riusiamo. Un framework è una l
 
 **Che cosa fa React:** costruisce pezzi di pagina con JavaScript. Ogni pezzo si chiama componente ed è una funzione che restituisce HTML.
 
-**Che cos'è React Bits:** una raccolta di componenti React già pronti. Ne usiamo uno, `SpotlightCard`.
+**Che cos'è React Bits:** una raccolta di componenti React animati. Gli originali sono lunghi centinaia di righe. Noi abbiamo preso l'idea e scritto versioni corte, che sappiamo spiegare.
 
-**Perché conviene:** scriviamo la card una volta e la usiamo quattro volte con testi diversi.
+**Dove lo usiamo:**
 
-**Da dire al docente:** "React ci serve solo per le card della home, il resto del sito è HTML normale."
+| Componente | Che cosa fa | Pagina |
+| --- | --- | --- |
+| `SpotlightCard` | Una luce segue il mouse sulla card | Home |
+| `TiltedCard` | La carta d'identità si inclina con il mouse | Strumenti |
+| `Stepper` | Mostra una procedura un passo alla volta | Servizi |
+| `CursorePassword` | Un cursore sceglie la lunghezza della password (idea di `ElasticSlider`) | Sicurezza |
+| `DecryptedText` | Un messaggio cifrato si decifra lettera per lettera | Sicurezza |
+
+**Perché conviene:** un componente si scrive una volta e si riusa, come la card della home usata quattro volte. Inoltre React ridisegna da solo il pezzo di pagina quando un valore cambia.
+
+**Da dire al docente:** "Usiamo React solo per cinque pezzi interattivi, il resto del sito è HTML normale."
 
 ### Atkinson Hyperlegible
 
@@ -95,9 +116,14 @@ Il file `css/style.css` è diviso in parti numerate.
 
 - **Variabili:** in `:root` ci sono i colori, per esempio `--blu`. Si usano con `var(--blu)`. Cambiando il valore lì, cambia tutto il sito.
 - **Testo grande:** `font-size: 1.125rem` vale 18px, più dei 16px normali.
-- **Flexbox:** mette in fila gli elementi, per esempio i pulsanti dello scenario (`.scelte`).
-- **Grid:** dispone le quattro card in due colonne (`.griglia-card`).
-- **Position:** nella home, sugli schermi larghi, il testo è `absolute` dentro una sezione `relative`, quindi si appoggia sopra la foto.
+- **Flexbox:** mette in fila gli elementi, per esempio icona e testo negli elenchi (`.elenco-icone li`).
+- **Grid:** dispone le quattro card (`.griglia-card`) e i gradini della CIE (`.gradini`).
+- **Position:** `sticky` tiene fermo in alto il menu mentre si scorre. Lo stesso vale per la barra del quiz.
+- **`clip-path`:** ritaglia un elemento seguendo una forma. Nella home ritaglia la foto della porta a forma di serratura. La forma è un disegno SVG scritto in `index.html`: un cerchio e un trapezio. Per fare il bordo giallo la stessa forma è usata due volte, una un po' più grande dell'altra.
+- **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
+- **Margine negativo:** il riquadro di Teresa ha `margin: -4rem auto 0`, quindi sale e si appoggia sopra la foto.
+- **`@keyframes`:** descrive un'animazione, dallo stato iniziale (`from`) a quello finale (`to`). La usiamo per la serratura che si apre e per i riquadri che compaiono.
+- **`animation-timeline: view()`:** lega l'animazione allo scorrimento, così i riquadri (`.comparsa`) salgono mentre entrano nello schermo. È una novità del CSS: `@supports` controlla se il browser la conosce. Se non la conosce, i riquadri sono fermi e visibili.
 - **Media query:** `@media (min-width: 768px)` contiene le regole valide solo sugli schermi larghi. Prima si scrive lo stile per il telefono, poi si aggiungono le modifiche per il computer.
 - **`prefers-reduced-motion`:** toglie le animazioni a chi lo ha chiesto nelle impostazioni del dispositivo.
 
@@ -122,6 +148,8 @@ Il JavaScript quindi non disegna nulla: aggiunge o toglie una classe, e il CSS f
 - Scrive la spiegazione sotto la domanda, con `textContent`.
 - Restituisce `1` se è giusta e `0` se è sbagliata, con `return`.
 
+**`aggiornaBarra()`** parte a ogni risposta. `document.querySelectorAll("#modulo-quiz input:checked").length` conta le risposte selezionate. Le domande sono 5, quindi ognuna allunga la barra del 20%.
+
 **`calcolaPunteggio(evento)`** parte quando si preme "Controlla le risposte".
 
 - `evento.preventDefault()` impedisce al browser di ricaricare la pagina, che è quello che farebbe normalmente con un modulo.
@@ -138,17 +166,44 @@ Le risposte giuste si leggono nel codice, perché tutto il JavaScript arriva al 
 
 - Ci sono tre pulsanti e tre funzioni, una per scelta.
 - Ogni funzione chiama `mostraEsito(testo, classeColore)`, che scrive il testo e sceglie il colore: verde se la scelta è giusta, rosso se è rischiosa.
+- `mostraEsito` aggiunge anche la classe `svelato` al messaggio. Il CSS allora colora i tre segnali e mostra i numeri 1, 2 e 3.
 
-### `reactbits.js`: le card
+### `serrature.js`: la porta con due serrature
 
-È la parte più nuova per noi. Bastano questi quattro punti:
+- Due interruttori: il ladro ha la password, il ladro ha il codice.
+- `if (haPassword.checked && haCodice.checked)`: `&&` vuol dire "e". La porta si apre solo se sono veri tutti e due.
+- È proprio la verifica in due passaggi: una sola chiave non basta.
 
-1. **`React.createElement("h3", null, "Ciao")`** crea `<h3>Ciao</h3>`. I tre valori sono: il tag, gli attributi, il contenuto.
-2. **`SpotlightCard(dati)`** è il componente. `dati` contiene il link, il titolo e il testo della card: `dati.titolo` vuol dire "il titolo dentro dati".
-3. **`seguiMouse(evento)`** calcola dove si trova il mouse dentro la card e salva la posizione in due variabili CSS, `--mouse-x` e `--mouse-y`. Il CSS disegna una luce in quel punto.
-4. **`React.useRef`** è un segnalibro: serve a ritrovare la card nella pagina per sapere dove si trova.
+### `servizi.js`: il filtro
 
-L'ultima parte controlla se React è stato caricato. Se manca, restano visibili i link scritti nell'HTML.
+- Quattro pulsanti e quattro funzioni. Ognuna chiama `filtra(classe, testo)`.
+- `filtra` cambia la classe della griglia, per esempio in `mostra-cns`.
+- Il resto lo fa il CSS: `.mostra-cns .servizio:not(.accetta-cns)` vuol dire "le schede che non accettano la CNS", e le sbiadisce.
+
+### `strumenti.js`: arrivare alla scheda giusta
+
+- Dalla home si arriva con un indirizzo come `strumenti.html#cie`. `location.hash` contiene `#cie`.
+- `slice(1)` toglie il cancelletto e resta `cie`. Il codice cerca il pulsante `apri-cie` e chiede a Bootstrap di aprire la sua scheda.
+
+### `reactbits.js`: i componenti React
+
+È la parte più nuova per noi. Le idee da sapere sono tre:
+
+1. **Un componente è una funzione** che restituisce un pezzo di pagina. `dati` contiene i valori che gli passiamo: `dati.titolo` vuol dire "il titolo dentro dati".
+2. **`React.createElement("h3", null, "Ciao")`** crea `<h3>Ciao</h3>`. I tre valori sono: il tag, gli attributi, il contenuto.
+3. **`React.useState(1)`** è la memoria del componente. Restituisce due cose: il valore e la funzione per cambiarlo. Scriviamo `let [passo, setPasso] = React.useState(1)`. Quando chiamiamo `setPasso(2)`, React ridisegna il componente con il nuovo valore.
+
+I cinque componenti:
+
+- **`SpotlightCard`:** `seguiMouse` calcola dove si trova il mouse dentro la card e salva la posizione in due variabili CSS, `--mouse-x` e `--mouse-y`. Il CSS disegna la luce in quel punto.
+- **`TiltedCard`:** stessa tecnica. La posizione del mouse diventa un angolo, al massimo 12 gradi, e il CSS gira la tessera con `rotateX` e `rotateY`.
+- **`Stepper`:** `passo` vale da 1 a 4. Con `if` ed `else if` si sceglie il testo. "Avanti" fa `setPasso(passo + 1)`, "Indietro" fa `setPasso(passo - 1)`.
+- **`CursorePassword`:** `lunghezza` cambia quando si sposta il cursore. `"*".repeat(lunghezza)` scrive tanti asterischi quanti sono i caratteri. Nessuno scrive una password vera.
+- **`DecryptedText`:** il testo è fatto di due pezzi, l'inizio in chiaro e il resto ancora cifrato. `setInterval` ripete una funzione ogni 70 millisecondi: ogni volta c'è una lettera in chiaro in più. Alla fine `clearInterval` la ferma.
+
+**`mostra(id, componente, dati)`** cerca nella pagina il contenitore con quell'id e ci mette il componente. Se siamo in un'altra pagina il contenitore non c'è e non succede nulla. Se React non si carica, restano i testi scritti nell'HTML.
+
+Il messaggio cifrato usa il **cifrario di Cesare**: ogni lettera è spostata di tre posti, quindi A diventa D e C diventa F. È facile da scoprire, perché basta provare tutti gli spostamenti possibili.
 
 Di solito React si scrive in JSX, una sintassi che somiglia all'HTML. Il browser però non la capisce e servirebbe un programma per tradurla. Con `createElement` quel programma non serve.
 
@@ -162,6 +217,9 @@ Per confrontarli. Bulma ha solo CSS, quindi il menu lo facciamo funzionare noi. 
 
 **Che differenza c'è tra `==` e `===`?**
 `===` controlla che siano uguali sia il valore sia il tipo. `5 === "5"` è falso.
+
+**Il cursore della password è pericoloso?**
+No. Non c'è nessun campo in cui scrivere: si sceglie solo un numero da 4 a 20.
 
 **Il sito raccoglie dati?**
 No. Il quiz resta nel browser e non viene salvato né inviato. Le librerie arrivano però da un server esterno, jsDelivr, che come ogni server vede l'indirizzo IP di chi si collega.
@@ -180,3 +238,5 @@ Ognuno apre un file che non ha scritto e prova a rispondere:
 2. Come fa il quiz ad arrivare al punteggio?
 3. Come si cambia il colore blu di tutto il sito?
 4. A che cosa servono Bootstrap, Bulma e React, in una frase ciascuno?
+5. Quando si apre la porta con due serrature, e quale riga di codice lo decide?
+6. Che cosa fa `useState` nello `Stepper`?
