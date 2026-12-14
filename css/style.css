@@ -246,46 +246,6 @@ summary:focus-visible {
   font-size: 1.3rem;
 }
 
-/* Il disegno della serratura non deve occupare spazio nella pagina:
-   senza questo, un SVG inline crea una riga bianca sotto il menu. */
-.svg-forma {
-  position: absolute;
-}
-
-/* clip-path ritaglia un elemento seguendo una forma.
-   La forma #serratura è disegnata in index.html. */
-.serratura {
-  width: 270px;
-  aspect-ratio: 3 / 4;
-  margin: 0 auto;
-  padding: 10px;
-  background-color: var(--ottone);
-  clip-path: url(#serratura);
-  animation: apri-serratura 0.9s ease-out;
-}
-
-.serratura div {
-  height: 100%;
-  overflow: hidden;
-  clip-path: url(#serratura);
-}
-
-.serratura img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 66% 50%;
-}
-
-@keyframes apri-serratura {
-  from {
-    transform: scale(0.55) rotate(-25deg);
-  }
-  to {
-    transform: none;
-  }
-}
-
 /* 6. TESTATA delle altre pagine: titolo a sinistra, foto a destra */
 .testata {
   color: #fff;
@@ -305,7 +265,7 @@ summary:focus-visible {
   font-size: 1.25rem;
 }
 
-.testata img {
+.testata > img {
   width: 100%;
   height: 200px;
   object-fit: cover;
@@ -705,7 +665,7 @@ summary:focus-visible {
 /* 15. QUIZ */
 .avanzamento {
   position: sticky;
-  top: 4rem;
+  top: 4.6rem;
   z-index: 5;
   padding: 1rem 0;
   background-color: #fff;
@@ -919,7 +879,7 @@ summary:focus-visible {
   }
 
   /* Bordo sinistro tondo, come la testa di una chiave */
-  .testata img {
+  .testata > img {
     height: 380px;
     border-radius: 190px 0 0 190px;
   }
@@ -943,9 +903,6 @@ summary:focus-visible {
 }
 
 @media (min-width: 992px) {
-  .serratura {
-    width: 400px;
-  }
 
   .griglia-card {
     grid-template-columns: repeat(4, 1fr);
@@ -977,7 +934,7 @@ summary:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .testata img {
+  .testata > img {
     border-radius: 0;
   }
 }
@@ -1005,6 +962,56 @@ summary:focus-visible {
 }
 
 .galleria img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+}
+
+
+/* 24. LOGO NELL'APERTURA DELLA HOME */
+.logo-apertura img {
+  width: min(360px, 80%);
+  height: auto;
+  margin-inline: auto;
+}
+
+/* 25. LOGHI DEGLI STRUMENTI NELLA TESTATA */
+.loghi-strumenti {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+}
+
+.logo-strumento {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  color: var(--blu-scuro);
+  font-weight: 700;
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+.logo-spid {
+  width: auto;
+  height: 28px;
+}
+
+.logo-cie {
+  width: 36px;
+  height: 36px;
+}
+
+/* Un'immagine intera, senza tagli, dentro la testata */
+.foto-contenuta {
+  object-fit: contain;
+  background-color: var(--azzurro);
+}
+
+/* Quattro riquadri affiancati sugli schermi larghi */
+@media (min-width: 992px) {
+  .griglia-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
