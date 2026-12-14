@@ -1,33 +1,168 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bulma-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ID-Entità | Sicurezza</title>
+  <meta name="description" content="Password, verifica in due passaggi, phishing, crittografia e impronta digitale spiegati in modo semplice.">
+  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, tabelle, pulsanti), font leggibile -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
+  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="strumenti.html">Strumenti</a>
-      <a href="servizi.html">Servizi</a>
-      <a href="sicurezza.html">Sicurezza</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="fonti.html">Fonti</a>
+    <nav class="bulma-navbar" aria-label="Menu principale">
+      <div class="bulma-navbar-brand">
+        <a class="bulma-navbar-item logo" href="index.html">ID-Entità</a>
+        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="menu" class="bulma-navbar-menu">
+        <div class="bulma-navbar-end">
+          <a class="bulma-navbar-item" href="index.html">Home</a>
+          <a class="bulma-navbar-item" href="strumenti.html">Strumenti</a>
+          <a class="bulma-navbar-item" href="servizi.html">Servizi</a>
+          <a class="bulma-navbar-item" href="sicurezza.html" aria-current="page">Sicurezza</a>
+          <a class="bulma-navbar-item" href="quiz.html">Quiz</a>
+          <a class="bulma-navbar-item" href="fonti.html">Fonti</a>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <!-- SICUREZZA: password, verifica in due passaggi, phishing,
-         crittografia spiegata semplice, impronta digitale -->
+    <section class="container">
+      <h1>Custodire bene la chiave</h1>
+      <p class="introduzione">Bastano poche abitudini. La prima: fermarsi un momento prima di toccare un link.</p>
+    </section>
+
+    <section class="container" id="phishing">
+      <h2>Messaggi truffa: che cosa faresti?</h2>
+      <div class="row g-4">
+        <div class="col-md-5">
+          <img class="foto-verticale" src="img/messaggio-telefono.jpg" alt="Una donna in piedi vicino alla finestra legge un messaggio sul telefono" width="1280" height="1918">
+        </div>
+        <div class="col-md-7">
+          <p>Teresa riceve questo SMS. Il messaggio è inventato da noi, ma somiglia a quelli segnalati dal CERT-AGID, il gruppo di AgID che si occupa di sicurezza informatica.</p>
+          <blockquote class="messaggio">
+            <strong>Mittente: INPS</strong><br>
+            Il tuo profilo è scaduto. Aggiorna i dati entro oggi per evitare la sospensione della pensione: inps-aggiorna.example
+          </blockquote>
+          <p>Al posto di Teresa, che cosa faresti?</p>
+          <div class="scelte">
+            <button id="scelta-link" class="btn btn-outline-primary" type="button">Apro il link e aggiorno i dati</button>
+            <button id="scelta-rispondo" class="btn btn-outline-primary" type="button">Rispondo per chiedere conferma</button>
+            <button id="scelta-sito" class="btn btn-outline-primary" type="button">Apro io il sito dell'INPS</button>
+          </div>
+          <p id="esito-scenario" class="esito" role="status"></p>
+        </div>
+      </div>
+      <h3>Tre segnali da riconoscere</h3>
+      <ul>
+        <li><strong>Fretta o paura:</strong> "entro oggi", "sospensione", "conseguenze penali".</li>
+        <li><strong>Un link da aprire:</strong> può portare a una copia del sito vero.</li>
+        <li><strong>La richiesta di dati:</strong> password, codici, IBAN, foto dei documenti o un selfie.</li>
+      </ul>
+      <p>Il mittente non basta per fidarsi: un SMS può sembrare dell'INPS o della banca anche se non lo è.</p>
+    </section>
+
+    <section class="fascia" id="password">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h2>Password</h2>
+            <ul>
+              <li>Falla lunga: il Garante Privacy suggerisce intorno ai 15 caratteri.</li>
+              <li>Mescola maiuscole, minuscole, numeri e simboli.</li>
+              <li>Niente nomi, date di nascita o parole comuni.</li>
+              <li>Usane una diversa per ogni account: se una viene rubata, le altre resistono.</li>
+              <li>Non tenerla su un biglietto nel portafoglio. Può aiutarti un gestore di password.</li>
+            </ul>
+          </div>
+          <div class="col-md-6" id="due-passaggi">
+            <h2>Verifica in due passaggi</h2>
+            <p>È come una porta con due serrature. Dopo la password serve qualcosa che hai solo tu: un codice temporaneo (OTP), una conferma nell'app o la carta.</p>
+            <p>Chi scopre la password resta fuori, a meno che tu non gli dia anche il codice. Per questo <strong>il codice non si comunica a nessuno</strong>, nemmeno a chi telefona dicendo di essere la banca.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="crittografia">
+      <h2>Crittografia in parole semplici</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-1" aria-expanded="false" aria-controls="risposta-1">Che cosa vuol dire cifrare?</button>
+          </h3>
+          <div id="risposta-1" class="accordion-collapse collapse">
+            <div class="accordion-body">Trasformare un messaggio in modo che lo legga solo chi ha la chiave giusta. Chi lo intercetta vede solo caratteri senza senso.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-2" aria-expanded="false" aria-controls="risposta-2">Se vedo il lucchetto, il sito è sicuro?</button>
+          </h3>
+          <div id="risposta-2" class="accordion-collapse collapse">
+            <div class="accordion-body">Non del tutto. Il lucchetto, o la scritta https, dice che la connessione è cifrata: nessuno legge i dati mentre viaggiano. Non dice che il proprietario del sito sia onesto. Controlla sempre anche l'indirizzo.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#risposta-3" aria-expanded="false" aria-controls="risposta-3">Un sito conosce la mia password?</button>
+          </h3>
+          <div id="risposta-3" class="accordion-collapse collapse">
+            <div class="accordion-body">Non dovrebbe. Un sito fatto bene conserva solo un hash, cioè un'impronta calcolata dalla password dalla quale non si torna indietro. Quando entri, confronta le impronte.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="impronta">
+      <h2>Impronta digitale in rete</h2>
+      <p>È l'insieme delle tracce che lasci online: post, foto, commenti, iscrizioni, ricerche. Un truffatore può usarle per scrivere messaggi più credibili, per esempio citando la tua città o il nome di un parente.</p>
+      <ul>
+        <li>Non pubblicare foto di documenti, tessere o biglietti.</li>
+        <li>Controlla chi può vedere i tuoi profili.</li>
+        <li>Chiudi gli account che non usi più.</li>
+      </ul>
+    </section>
+
+    <section class="fascia" id="aiuto">
+      <div class="container">
+        <h2>Se pensi di essere caduto in una truffa</h2>
+        <p>Può succedere a chiunque. Conta muoversi in fretta:</p>
+        <ol>
+          <li>Cambia la password e avvisa il gestore SPID, chiedendo la sospensione se serve.</li>
+          <li>Se hai dato dati bancari, chiama subito la banca.</li>
+          <li>Se hai perso la CIE, fai denuncia e chiedi il blocco al numero 800 098 558.</li>
+          <li>Segnala l'accaduto alla Polizia Postale su <a href="https://www.commissariatodips.it">commissariatodips.it</a>.</li>
+        </ol>
+        <p>Se temi che qualcuno abbia attivato uno SPID a tuo nome, AgID indica di chiedere informazioni ai singoli gestori.</p>
+        <a class="btn btn-primary btn-lg" href="quiz.html">Mettiti alla prova con il quiz</a>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <!-- Footer: gruppo 2, classe 4Bi, ITI Marconi Dalmine -->
+  <footer class="bulma-footer">
+    <div class="container">
+      <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
+      <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
+    </div>
   </footer>
 
+  <!-- Bootstrap: apre e chiude le domande sulla crittografia -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/scenario.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

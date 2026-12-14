@@ -1,30 +1,211 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bulma-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ID-Entità | Strumenti</title>
+  <meta name="description" content="SPID, CIE e CNS: che cosa sono, come si ottengono e quale scegliere.">
+  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, tabelle, pulsanti), font leggibile -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
+  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="strumenti.html">Strumenti</a>
-      <a href="servizi.html">Servizi</a>
-      <a href="sicurezza.html">Sicurezza</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="fonti.html">Fonti</a>
+    <nav class="bulma-navbar" aria-label="Menu principale">
+      <div class="bulma-navbar-brand">
+        <a class="bulma-navbar-item logo" href="index.html">ID-Entità</a>
+        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="menu" class="bulma-navbar-menu">
+        <div class="bulma-navbar-end">
+          <a class="bulma-navbar-item" href="index.html">Home</a>
+          <a class="bulma-navbar-item" href="strumenti.html" aria-current="page">Strumenti</a>
+          <a class="bulma-navbar-item" href="servizi.html">Servizi</a>
+          <a class="bulma-navbar-item" href="sicurezza.html">Sicurezza</a>
+          <a class="bulma-navbar-item" href="quiz.html">Quiz</a>
+          <a class="bulma-navbar-item" href="fonti.html">Fonti</a>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <!-- STRUMENTI: SPID, CIE, CNS, differenze, come si ottengono, tabella comparativa -->
+    <section class="container">
+      <h1>SPID, CIE e CNS</h1>
+      <p class="introduzione">Sono tre chiavi diverse per porte molto simili. Non devi averle tutte: per cominciare ne basta una.</p>
+      <p>Vai a: <a href="#spid">SPID</a>, <a href="#cie">CIE</a>, <a href="#cns">CNS</a>, <a href="#confronto">tabella di confronto</a>, <a href="#novita">novità</a>.</p>
+    </section>
+
+    <section class="container" id="spid">
+      <h2>SPID</h2>
+      <p><strong>Che cos'è.</strong> Sistema Pubblico di Identità Digitale: un nome utente e una password, più un codice temporaneo quando il servizio lo richiede. Lo rilasciano gestori autorizzati e controllati da AgID, l'Agenzia per l'Italia Digitale.</p>
+      <p><strong>Come si ottiene.</strong> Scegli un gestore dal <a href="https://www.spid.gov.it/cos-e-spid/come-scegliere-tra-gli-idp/">sito ufficiale</a>, inserisci i tuoi dati e fatti riconoscere: di persona, in video, oppure con CIE, CNS o firma digitale.</p>
+      <p><strong>Che cosa serve.</strong> Un documento italiano valido, la tessera sanitaria o il codice fiscale, un indirizzo email e un cellulare. Bisogna avere 18 anni; per i minorenni lo chiedono i genitori.</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="riquadro riquadro-vantaggi">
+            <h3>Punti di forza</h3>
+            <p>Non serve avere una tessera in mano. Le credenziali di tutti i gestori hanno la stessa validità.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="riquadro riquadro-rischi">
+            <h3>Attenzione</h3>
+            <p>Usarlo per entrare nei servizi è gratuito, ma alcuni gestori chiedono soldi per il riconoscimento o un canone. Controlla i costi sul sito del gestore prima di iscriverti.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="cie">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-7">
+          <h2>CIE</h2>
+          <p><strong>Che cos'è.</strong> La Carta d'Identità Elettronica è il documento con il chip. Vale allo sportello e anche online, con il pulsante "Entra con CIE".</p>
+          <p><strong>Come si ottiene.</strong> Si chiede in Comune. Costa 16,79 euro, più gli eventuali diritti del Comune. L'identità digitale è compresa e gratuita.</p>
+        </div>
+        <div class="col-md-5">
+          <figure>
+            <img src="img/cie-facsimile.jpg" alt="Fac-simile della carta d'identità elettronica italiana, con dati inventati" width="1014" height="644">
+            <figcaption>Fac-simile ufficiale con dati inventati.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p><strong>Che cosa serve.</strong> Dipende dal livello di sicurezza che il servizio richiede:</p>
+      <ul>
+        <li>livello 1: nome utente e password;</li>
+        <li>livello 2: come sopra, più l'app CieID o un codice via SMS;</li>
+        <li>livello 3: la carta, il PIN di 8 cifre e un telefono con NFC oppure un computer con lettore.</li>
+      </ul>
+      <p>Per attivare i livelli 1 e 2 bastano il codice fiscale, il numero di serie della carta e la prima metà del PUK, se in Comune hai lasciato il tuo cellulare.</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="riquadro riquadro-vantaggi">
+            <h3>Punti di forza</h3>
+            <p>L'identità digitale è gratuita e fornita direttamente dallo Stato. Con carta e PIN offre il livello di sicurezza più alto.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="riquadro riquadro-rischi">
+            <h3>Attenzione</h3>
+            <p>La prima metà di PIN e PUK è nel foglio ricevuto in Comune, la seconda nella lettera che accompagna la carta. Conservali, ma non insieme alla carta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="cns">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-7">
+          <h2>CNS</h2>
+          <p><strong>Che cos'è.</strong> La Carta Nazionale dei Servizi è una tessera con chip che serve a farsi riconoscere online. Non ha la foto del titolare. Spesso è la tessera sanitaria, se ha il microchip.</p>
+          <p><strong>Come si ottiene.</strong> Se la tua tessera sanitaria ha il chip, va attivata agli sportelli della tua Regione, portando la tessera e un documento.</p>
+          <p><strong>Che cosa serve.</strong> Un computer, un lettore di smart card, i programmi per farlo funzionare e il PIN ritirato allo sportello.</p>
+        </div>
+        <div class="col-md-5">
+          <figure>
+            <img src="img/lettore-smart-card.jpg" alt="Un lettore di smart card bianco su una scrivania, tra una tastiera e un mouse" width="1280" height="854">
+            <figcaption>Al centro, un lettore di smart card: la tessera si inserisce in basso.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="riquadro riquadro-vantaggi">
+            <h3>Punti di forza</h3>
+            <p>Forse ce l'hai già nel portafoglio. Per entrare servono insieme la tessera e il PIN.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="riquadro riquadro-rischi">
+            <h3>Attenzione</h3>
+            <p>È la più scomoda per chi inizia: richiede un lettore e un po' di configurazione sul computer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="confronto">
+      <h2>Tabella di confronto</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th scope="col">Domanda</th>
+              <th scope="col">SPID</th>
+              <th scope="col">CIE</th>
+              <th scope="col">CNS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Che cos'è</th>
+              <td>Credenziali</td>
+              <td>Documento con chip</td>
+              <td>Tessera con chip</td>
+            </tr>
+            <tr>
+              <th scope="row">Dove si chiede</th>
+              <td>A un gestore autorizzato da AgID</td>
+              <td>In Comune</td>
+              <td>Allo sportello della Regione, per la tessera sanitaria</td>
+            </tr>
+            <tr>
+              <th scope="row">Quanto costa</th>
+              <td>Dipende dal gestore</td>
+              <td>16,79 euro più eventuali diritti</td>
+              <td>La tessera sanitaria è gratuita, il lettore si compra</td>
+            </tr>
+            <tr>
+              <th scope="row">Vale come documento</th>
+              <td>No</td>
+              <td>Sì</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Come si entra</th>
+              <td>Password e codice</td>
+              <td>Password e codice, oppure carta e PIN</td>
+              <td>Tessera, lettore e PIN</td>
+            </tr>
+            <tr>
+              <th scope="row">A chi la consigliamo</th>
+              <td>Chi usa il telefono ogni giorno</td>
+              <td>Chi vuole un solo strumento per tutto</td>
+              <td>Chi ha già il lettore</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">L'ultima riga è una nostra opinione, non un'indicazione ufficiale. Se inizi da zero, per noi la scelta più semplice è la CIE: è un documento che ti serve comunque.</p>
+    </section>
+
+    <section class="fascia" id="novita">
+      <div class="container">
+        <h2>Che cosa sta cambiando</h2>
+        <h3>Già attivo</h3>
+        <p>Dal 4 dicembre 2026 il portafoglio digitale IT-Wallet nell'app IO è aperto a tutti. Permette di avere sul telefono, per esempio, patente e tessera sanitaria. È facoltativo e per usarlo serve la CIE.</p>
+        <h3>Annunciato, ma non ancora completo</h3>
+        <p>Il pulsante "Entra con IT-Wallet" arriverà gradualmente sui siti che aderiscono. È previsto anche un servizio dell'Anagrafe nazionale per vedere tutti gli SPID attivi a proprio nome: il Garante Privacy ha dato parere favorevole. Prima di contarci, controlla se è già disponibile.</p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <!-- Footer: gruppo 2, classe 4Bi, ITI Marconi Dalmine -->
+  <footer class="bulma-footer">
+    <div class="container">
+      <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
+      <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

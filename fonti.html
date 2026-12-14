@@ -1,30 +1,111 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bulma-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ID-Entità | Fonti</title>
+  <meta name="description" content="Fonti istituzionali consultate, crediti delle immagini e librerie usate.">
+  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, tabelle, pulsanti), font leggibile -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
+  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="strumenti.html">Strumenti</a>
-      <a href="servizi.html">Servizi</a>
-      <a href="sicurezza.html">Sicurezza</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="fonti.html">Fonti</a>
+    <nav class="bulma-navbar" aria-label="Menu principale">
+      <div class="bulma-navbar-brand">
+        <a class="bulma-navbar-item logo" href="index.html">ID-Entità</a>
+        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="menu" class="bulma-navbar-menu">
+        <div class="bulma-navbar-end">
+          <a class="bulma-navbar-item" href="index.html">Home</a>
+          <a class="bulma-navbar-item" href="strumenti.html">Strumenti</a>
+          <a class="bulma-navbar-item" href="servizi.html">Servizi</a>
+          <a class="bulma-navbar-item" href="sicurezza.html">Sicurezza</a>
+          <a class="bulma-navbar-item" href="quiz.html">Quiz</a>
+          <a class="bulma-navbar-item" href="fonti.html" aria-current="page">Fonti</a>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <!-- FONTI: elenco dei siti istituzionali consultati (AGID, SPID, CIE, INPS, ...) -->
+    <section class="container">
+      <h1>Fonti e crediti</h1>
+      <p class="introduzione">Abbiamo usato siti istituzionali, consultati il 14 dicembre 2026.</p>
+
+      <h2>Strumenti</h2>
+      <ul>
+        <li><a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/">SPID, come attivarlo</a>: requisiti, documenti e riconoscimento.</li>
+        <li><a href="https://www.spid.gov.it/cos-e-spid/come-scegliere-tra-gli-idp/">SPID, scegliere il gestore</a>: modalità gratuite e a pagamento.</li>
+        <li><a href="https://www.agid.gov.it/it/piattaforme/spid">AgID, pagina su SPID</a>: ruolo dei gestori e SPID per minorenni.</li>
+        <li><a href="https://www.cartaidentita.interno.gov.it/pgic/faq/general">Ministero dell'Interno, domande frequenti sulla CIE</a>: costo, livelli di accesso, PIN, PUK e blocco.</li>
+        <li><a href="https://www.agid.gov.it/it/piattaforme/carta-nazionale-servizi">AgID, Carta Nazionale dei Servizi</a>: che cos'è la CNS.</li>
+        <li><a href="https://sistemats1.sanita.finanze.it/portale/it/modalita-di-accesso-con-ts_cns">Sistema Tessera Sanitaria</a>: come si attiva la tessera sanitaria come CNS.</li>
+      </ul>
+
+      <h2>Servizi</h2>
+      <ul>
+        <li><a href="https://www.inps.it/it/it/assistenza/le-credenziali-per-accedere-ai-servizi.html">INPS, credenziali di accesso</a>: strumenti accettati e delega.</li>
+        <li><a href="https://ioapp.it">App IO</a>: accesso con SPID o CIE.</li>
+        <li><a href="https://www.fascicolosanitario.gov.it">Fascicolo Sanitario Elettronico</a>: che cosa contiene e ruolo delle Regioni.</li>
+        <li><a href="https://www.agenziaentrate.gov.it/portale/area-riservata">Agenzia delle Entrate, area riservata</a>: servizi e accessi.</li>
+        <li><a href="https://www.anagrafenazionale.interno.it/servizi-al-cittadino/">ANPR, servizi al cittadino</a>: certificati, residenza e accessi.</li>
+        <li><a href="https://unica.istruzione.gov.it">Unica, Ministero dell'Istruzione e del Merito</a>: accessi per studenti e famiglie.</li>
+        <li><a href="https://www.pagopa.gov.it">pagoPA</a>: che cosa si può pagare.</li>
+      </ul>
+
+      <h2>Sicurezza e novità</h2>
+      <ul>
+        <li><a href="https://www.garanteprivacy.it/temi/cybersecurity/password">Garante Privacy, password</a>: consigli su lunghezza e conservazione.</li>
+        <li><a href="https://www.garanteprivacy.it/temi/cybersecurity/smishing">Garante Privacy, smishing</a>: come riconoscere gli SMS truffa.</li>
+        <li><a href="https://cert-agid.gov.it/news/smishing-a-tema-inps-come-comportarsi-in-caso-di-furto-dei-dati/">CERT-AGID, falsi SMS a nome INPS</a>: il caso reale da cui nasce il nostro scenario.</li>
+        <li><a href="https://www.agid.gov.it/it/notizie/identita-digitale-attenzione-alle-truffe">AgID, attenzione alle truffe</a>: SPID attivati a nome di altri.</li>
+        <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10324489">Garante Privacy, newsletter del 27 novembre 2026</a>: il futuro controllo degli SPID nell'Anagrafe.</li>
+        <li><a href="https://innovazione.gov.it/notizie/articoli/it-wallet-su-io-il-portafoglio-pubblico-digitale-e-disponibile-per-tutti/">Dipartimento per la trasformazione digitale</a>: apertura di IT-Wallet, 4 dicembre 2026.</li>
+        <li><a href="https://www.commissariatodips.it">Commissariato di PS online</a>: segnalazioni alla Polizia Postale.</li>
+      </ul>
+
+      <h2>Fatti, opinioni e novità</h2>
+      <p>Costi, requisiti e accessi sono <strong>fatti</strong> presi dalle fonti qui sopra. I consigli su quale strumento scegliere sono <strong>nostre opinioni</strong> e lo scriviamo accanto al testo. I servizi annunciati ma non ancora completi sono in una parte separata della pagina <a href="strumenti.html#novita">Strumenti</a>. Teresa e il suo SMS sono inventati.</p>
+
+      <h2>Immagini</h2>
+      <p>Tutte da Wikimedia Commons, ridotte di dimensione.</p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_the_key_with_house_keychain.jpg">Chiave con portachiavi</a>: Shixart1985, licenza CC BY 2.0.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:CIE_(fronte).jpg">Fac-simile della CIE</a>: Ministero dell'Interno e Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Computer_keyboard,_smart_card_reader,_and_mouse_on_a_wooden_desk.jpg">Lettore di smart card</a>: Shixart1985, licenza CC BY 2.0.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Elderly_woman_with_curly_blonde_hair_putting_her_glasses_on_and_smiling_while_looking_at_the_laptop_screen.jpg">Donna al computer</a>: Shixart1985, licenza CC BY 2.0.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Elderly_woman_standing_next_to_a_window_and_looking_at_her_phone.jpg">Donna al telefono</a>: Shixart1985, licenza CC BY 2.0.</li>
+      </ul>
+      <p>Testi delle licenze: <a href="https://creativecommons.org/licenses/by/2.0/deed.it">CC BY 2.0</a> e <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</p>
+
+      <h2>Librerie</h2>
+      <ul>
+        <li><a href="https://getbootstrap.com">Bootstrap 5</a>: griglia, tabelle, pulsanti e domande a comparsa.</li>
+        <li><a href="https://bulma.io">Bulma 1</a>: menu e piè di pagina.</li>
+        <li><a href="https://react.dev">React 18</a>: necessario per React Bits.</li>
+        <li><a href="https://reactbits.dev">React Bits</a>: card della pagina iniziale.</li>
+        <li><a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a>: carattere pensato per chi vede poco.</li>
+      </ul>
+    </section>
   </main>
 
-  <footer>
-    <!-- Footer: gruppo 2, classe 4Bi, ITI Marconi Dalmine -->
+  <footer class="bulma-footer">
+    <div class="container">
+      <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
+      <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

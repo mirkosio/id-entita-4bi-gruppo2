@@ -1,31 +1,145 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bulma-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ID-Entità | Servizi</title>
+  <meta name="description" content="Quali servizi pubblici si usano con SPID, CIE o CNS e che cosa permettono di fare.">
+  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, tabelle, pulsanti), font leggibile -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
+  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="strumenti.html">Strumenti</a>
-      <a href="servizi.html">Servizi</a>
-      <a href="sicurezza.html">Sicurezza</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="fonti.html">Fonti</a>
+    <nav class="bulma-navbar" aria-label="Menu principale">
+      <div class="bulma-navbar-brand">
+        <a class="bulma-navbar-item logo" href="index.html">ID-Entità</a>
+        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="menu" class="bulma-navbar-menu">
+        <div class="bulma-navbar-end">
+          <a class="bulma-navbar-item" href="index.html">Home</a>
+          <a class="bulma-navbar-item" href="strumenti.html">Strumenti</a>
+          <a class="bulma-navbar-item" href="servizi.html" aria-current="page">Servizi</a>
+          <a class="bulma-navbar-item" href="sicurezza.html">Sicurezza</a>
+          <a class="bulma-navbar-item" href="quiz.html">Quiz</a>
+          <a class="bulma-navbar-item" href="fonti.html">Fonti</a>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <!-- SERVIZI: INPS, app IO, Fascicolo Sanitario Elettronico, Agenzia Entrate,
-         ANPR, PagoPA, banche, scuola... e quale identità accettano -->
+    <section class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-7">
+          <h1>Che cosa puoi fare da casa</h1>
+          <p class="introduzione">Con una sola identità digitale entri in molti servizi. Ecco quelli che servono più spesso.</p>
+        </div>
+        <div class="col-md-5">
+          <img src="img/servizi-online.jpg" alt="Una donna sorride mentre usa il computer portatile in salotto" width="1280" height="854">
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Servizi e accessi accettati</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th scope="col">Servizio</th>
+              <th scope="col">Che cosa permette di fare</th>
+              <th scope="col">Come si entra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://www.inps.it">INPS</a></th>
+              <td>Vedere pensione e contributi, presentare domande, controllare una pratica</td>
+              <td>SPID, CIE, CNS</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://ioapp.it">App IO</a></th>
+              <td>Ricevere messaggi dagli enti, pagare avvisi, avere documenti sul telefono</td>
+              <td>SPID, CIE</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.fascicolosanitario.gov.it">Fascicolo Sanitario Elettronico</a></th>
+              <td>Consultare referti e documenti sanitari</td>
+              <td>Dipende dalla Regione: controlla sul portale</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.agenziaentrate.gov.it">Agenzia delle Entrate</a></th>
+              <td>Dichiarazione precompilata, cassetto fiscale, certificati</td>
+              <td>SPID, CIE, CNS</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.anagrafenazionale.interno.it">ANPR, l'Anagrafe nazionale</a></th>
+              <td>Scaricare certificati, comunicare un cambio di residenza, correggere i propri dati</td>
+              <td>SPID, CIE, CNS</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://unica.istruzione.gov.it">Scuola, piattaforma Unica</a></th>
+              <td>Servizi del Ministero dell'Istruzione per studenti e famiglie</td>
+              <td>SPID, CIE, CNS</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.pagopa.gov.it">pagoPA</a></th>
+              <td>Pagare tributi, imposte e rette scegliendo il metodo che preferisci</td>
+              <td>Dipende da dove scegli di pagare</td>
+            </tr>
+            <tr>
+              <th scope="row">Comune</th>
+              <td>Servizi diversi da un Comune all'altro</td>
+              <td>Controlla sul sito del tuo Comune</td>
+            </tr>
+            <tr>
+              <th scope="row">Banca</th>
+              <td>Conto, bonifici, carte</td>
+              <td>Di solito con le credenziali della banca</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Accessi controllati sui siti ufficiali il 14 dicembre 2026. Possono cambiare: fa sempre fede il sito del servizio.</p>
+    </section>
+
+    <section class="fascia" id="delega">
+      <div class="container">
+        <h2>Aiutare una persona cara nel modo giusto</h2>
+        <p>Capita che un figlio usi la password del genitore "per fare prima". È rischioso: le credenziali sono personali e chi le conosce può agire al posto del titolare.</p>
+        <p>L'INPS offre la <strong>delega dell'identità digitale</strong>: il genitore autorizza una persona di fiducia, che entra con le proprie credenziali. La delega si può registrare e revocare online dall'area MyINPS.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Come entrare senza sbagliare</h2>
+      <ol>
+        <li>Scrivi tu l'indirizzo del sito oppure apri l'app ufficiale. Non partire da un link ricevuto.</li>
+        <li>Cerca "Entra con SPID" o "Entra con CIE".</li>
+        <li>Completa l'accesso con il codice o con l'app.</li>
+        <li>Quando hai finito premi "Esci", soprattutto se il computer non è tuo.</li>
+      </ol>
+      <a class="btn btn-primary btn-lg" href="sicurezza.html">Come proteggere gli accessi</a>
+    </section>
   </main>
 
-  <footer>
-    <!-- Footer: gruppo 2, classe 4Bi, ITI Marconi Dalmine -->
+  <footer class="bulma-footer">
+    <div class="container">
+      <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
+      <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>
