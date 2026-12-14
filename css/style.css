@@ -132,10 +132,18 @@ summary:focus-visible {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   color: #fff;
   font-size: 1.35rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.logo img {
+  width: 44px;
+  height: 44px;
 }
 
 .logo:hover {
