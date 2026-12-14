@@ -136,7 +136,7 @@ Si caricano da jsDelivr con un tag nell'HTML. Non ci sono npm, build o JSX: il s
 | Bootstrap | 5.3.9 | Griglia, schede, tabelle, pulsanti, barra e risposte del quiz, FAQ a comparsa |
 | Bootstrap Icons | 1.13.2 | Icone |
 | React | 18.3.1 | I componenti in `js/reactbits.js` |
-| React Bits | Versioni corte scritte da noi | `SpotlightCard`, `TiltedCard`, `Stepper`, `CursorePassword`, `DecryptedText` |
+| React Bits | Versioni corte scritte da noi | `CardSezione`, `Stepper`, `CursorePassword`, `DecryptedText` |
 | Atkinson Hyperlegible | 5.3.1 | Carattere del sito |
 
 Cose da ricordare:

@@ -11,19 +11,10 @@
 //    e la funzione per cambiarlo. Quando il valore cambia, React ridisegna da solo.
 
 
-// 1. SPOTLIGHT CARD: la luce segue il mouse (pagina Home)
-function SpotlightCard(dati) {
-
-  // Calcola dove si trova il mouse dentro la card e lo comunica al CSS
-  function seguiMouse(evento) {
-    let card = evento.currentTarget;
-    let bordi = card.getBoundingClientRect();
-    card.style.setProperty("--mouse-x", (evento.clientX - bordi.left) + "px");
-    card.style.setProperty("--mouse-y", (evento.clientY - bordi.top) + "px");
-  }
-
+// 1. CARD DI SEZIONE: una card con foto, titolo e testo (pagina Home)
+function CardSezione(dati) {
   return React.createElement("a",
-    { href: dati.link, className: "card-spotlight", onMouseMove: seguiMouse },
+    { href: dati.link, className: "card-spotlight" },
     React.createElement("img", { src: dati.foto, alt: "" }),
     React.createElement("div", null,
       React.createElement("h3", null, dati.titolo),
@@ -35,25 +26,25 @@ function SpotlightCard(dati) {
 // Usa quattro volte lo stesso componente con foto e testi diversi
 function CardSezioni() {
   return React.createElement("div", { className: "griglia-card" },
-    React.createElement(SpotlightCard, {
+    React.createElement(CardSezione, {
       link: "strumenti.html",
       foto: "img/chiavi-in-mano.jpg",
       titolo: "Strumenti",
       testo: "SPID, CIE e CNS: come si ottengono e quale scegliere."
     }),
-    React.createElement(SpotlightCard, {
+    React.createElement(CardSezione, {
       link: "servizi.html",
       foto: "img/servizi-online.jpg",
       titolo: "Servizi",
       testo: "INPS, app IO, scuola: che cosa puoi fare da casa."
     }),
-    React.createElement(SpotlightCard, {
+    React.createElement(CardSezione, {
       link: "sicurezza.html",
       foto: "img/lucchetto.jpg",
       titolo: "Sicurezza",
       testo: "Password, codici e messaggi truffa: come difendersi."
     }),
-    React.createElement(SpotlightCard, {
+    React.createElement(CardSezione, {
       link: "quiz.html",
       foto: "img/teresa-esulta.jpg",
       titolo: "Quiz",
@@ -63,17 +54,7 @@ function CardSezioni() {
 }
 
 
-// 2. TILTED CARD: la tessera si inclina al passaggio del mouse (pagina Strumenti)
-// L'inclinazione è solo CSS (:hover in style.css): React deve solo mostrare la foto.
-function TiltedCard(dati) {
-  return React.createElement("div",
-    { className: "card-inclinata" },
-    React.createElement("img", { src: dati.foto, alt: dati.descrizione })
-  );
-}
-
-
-// 3. STEPPER: una procedura spiegata un passo alla volta (pagina Servizi)
+// 2. STEPPER: una procedura spiegata un passo alla volta (pagina Servizi)
 function Stepper() {
   let [passo, setPasso] = React.useState(1);
 
@@ -126,7 +107,7 @@ function Stepper() {
 }
 
 
-// 4. CURSORE DELLA PASSWORD, dall'idea di ElasticSlider (pagina Sicurezza)
+// 3. CURSORE DELLA PASSWORD, dall'idea di ElasticSlider (pagina Sicurezza)
 // Non si scrive nessuna password vera: si sceglie solo quanti caratteri deve avere.
 function CursorePassword() {
   let [lunghezza, setLunghezza] = React.useState(6);
@@ -157,7 +138,7 @@ function CursorePassword() {
 }
 
 
-// 5. DECRYPTED TEXT: il messaggio si decifra con un clic (pagina Sicurezza)
+// 4. DECRYPTED TEXT: il messaggio si decifra con un clic (pagina Sicurezza)
 // "cifrato" è "chiaro" con ogni lettera spostata di tre posti nell'alfabeto.
 function DecryptedText(dati) {
   let [inChiaro, setInChiaro] = React.useState(false);
@@ -200,10 +181,6 @@ function mostra(id, componente, dati) {
 }
 
 mostra("card-sezioni", CardSezioni);
-mostra("tessera-cie", TiltedCard, {
-  foto: "img/cie-facsimile.jpg",
-  descrizione: "Fac-simile della carta d'identità elettronica italiana, con dati inventati"
-});
 mostra("passi-accesso", Stepper);
 mostra("cursore-password", CursorePassword);
 mostra("messaggio-cifrato", DecryptedText, {

@@ -395,7 +395,7 @@ header {
 
 /* 10. COMPONENTI DI REACT BITS (vedi js/reactbits.js) */
 
-/* SpotlightCard: il mouse cambia --mouse-x e --mouse-y e la luce lo segue */
+/* CardSezione: card con foto, titolo e testo */
 .griglia-card {
   display: grid;
   grid-template-columns: 1fr;
@@ -403,8 +403,6 @@ header {
 }
 
 .card-spotlight {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
   position: relative;
   overflow: hidden;
   display: block;
@@ -430,26 +428,12 @@ header {
   margin-bottom: 0;
 }
 
-.card-spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.3), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s;
-  pointer-events: none;
-}
-
 .card-spotlight:hover {
   color: white;
   transform: translateY(-6px);
 }
 
-.card-spotlight:hover::before {
-  opacity: 1;
-}
-
-/* TiltedCard: al passaggio del mouse la tessera si inclina (solo CSS) */
+/* Tessera CIE: si inclina al passaggio del mouse (solo CSS) */
 .card-inclinata {
   transition: transform 0.3s;
 }
@@ -972,30 +956,6 @@ header {
 
   .galleria {
     grid-template-columns: repeat(7, 1fr);
-  }
-}
-
-/* 18. ANIMAZIONI LEGATE ALLO SCORRIMENTO
-   Solo per chi non ha chiesto meno movimento e solo se il browser le conosce:
-   negli altri casi gli elementi sono semplicemente fermi e visibili. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .comparsa {
-      animation: comparsa linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
-@keyframes comparsa {
-  from {
-    opacity: 0.2;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 

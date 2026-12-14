@@ -13,7 +13,7 @@ Questa guida serve a noi del gruppo: spiega che cosa fa ogni parte del sito e co
 | File | Che cosa fa | Pagina |
 | --- | --- | --- |
 | `js/main.js` | Apre e chiude il menu sul telefono | Tutte |
-| `js/reactbits.js` | Contiene i cinque componenti React | Home, Strumenti, Servizi, Sicurezza |
+| `js/reactbits.js` | Contiene i quattro componenti React | Home, Servizi, Sicurezza |
 | `js/strumenti.js` | Apre la scheda giusta quando si arriva da un link | Strumenti |
 | `js/servizi.js` | Mette in evidenza i servizi che accettano SPID, CIE o CNS | Servizi |
 | `js/scenario.js` | Mostra la conseguenza della scelta davanti a un SMS truffa | Sicurezza |
@@ -67,15 +67,14 @@ Schede e domande funzionano grazie al JavaScript di Bootstrap: noi scriviamo sol
 
 | Componente | Che cosa fa | Pagina |
 | --- | --- | --- |
-| `SpotlightCard` | Una luce segue il mouse sulla card | Home |
-| `TiltedCard` | La carta d'identità si inclina con il mouse | Strumenti |
+| `CardSezione` | Una card con foto, titolo e testo | Home |
 | `Stepper` | Mostra una procedura un passo alla volta | Servizi |
 | `CursorePassword` | Un cursore sceglie la lunghezza della password (idea di `ElasticSlider`) | Sicurezza |
 | `DecryptedText` | Un messaggio cifrato si decifra lettera per lettera | Sicurezza |
 
 **Perché conviene:** un componente si scrive una volta e si riusa, come la card della home usata quattro volte. Inoltre React ridisegna da solo il pezzo di pagina quando un valore cambia.
 
-**Da dire al docente:** "Usiamo React solo per cinque pezzi interattivi, il resto del sito è HTML normale."
+**Da dire al docente:** "Usiamo React solo per quattro pezzi interattivi, il resto del sito è HTML normale."
 
 ### Atkinson Hyperlegible
 
@@ -123,7 +122,6 @@ Il file `css/style.css` è diviso in parti numerate.
 - **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
 - **Margine negativo:** il riquadro di Teresa ha `margin: -4rem auto 0`, quindi sale e si appoggia sopra la foto.
 - **`@keyframes`:** descrive un'animazione, dallo stato iniziale (`from`) a quello finale (`to`). La usiamo per la serratura che si apre e per i riquadri che compaiono.
-- **`animation-timeline: view()`:** lega l'animazione allo scorrimento, così i riquadri (`.comparsa`) salgono mentre entrano nello schermo. È una novità del CSS: `@supports` controlla se il browser la conosce. Se non la conosce, i riquadri sono fermi e visibili.
 - **Media query:** `@media (min-width: 768px)` contiene le regole valide solo sugli schermi larghi. Prima si scrive lo stile per il telefono, poi si aggiungono le modifiche per il computer.
 - **`prefers-reduced-motion`:** toglie le animazioni a chi lo ha chiesto nelle impostazioni del dispositivo.
 
@@ -193,10 +191,9 @@ Le risposte giuste si leggono nel codice, perché tutto il JavaScript arriva al 
 2. **`React.createElement("h3", null, "Ciao")`** crea `<h3>Ciao</h3>`. I tre valori sono: il tag, gli attributi, il contenuto.
 3. **`React.useState(1)`** è la memoria del componente. Restituisce due cose: il valore e la funzione per cambiarlo. Scriviamo `let [passo, setPasso] = React.useState(1)`. Quando chiamiamo `setPasso(2)`, React ridisegna il componente con il nuovo valore.
 
-I cinque componenti:
+I quattro componenti:
 
-- **`SpotlightCard`:** `seguiMouse` calcola dove si trova il mouse dentro la card e salva la posizione in due variabili CSS, `--mouse-x` e `--mouse-y`. Il CSS disegna la luce in quel punto.
-- **`TiltedCard`:** React mostra solo la foto. L'inclinazione è tutta CSS: al passaggio del mouse la tessera ruota con `rotateX` e `rotateY`.
+- **`CardSezione`:** riceve i dati di una card (link, foto, titolo, testo) e restituisce un link con dentro l'immagine e il testo. È usato quattro volte con dati diversi.
 - **`Stepper`:** `passo` vale da 1 a 4. Con `if` ed `else if` si sceglie il testo. "Avanti" fa `setPasso(passo + 1)`, "Indietro" fa `setPasso(passo - 1)`.
 - **`CursorePassword`:** `lunghezza` cambia quando si sposta il cursore. `"*".repeat(lunghezza)` scrive tanti asterischi quanti sono i caratteri. Nessuno scrive una password vera.
 - **`DecryptedText`:** `inChiaro` è una memoria che vale `true` o `false`. Il pulsante la cambia: se è vera si legge il messaggio in chiaro, altrimenti quello cifrato. Un `if/else` sceglie testo ed etichetta.

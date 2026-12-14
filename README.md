@@ -51,7 +51,7 @@ HTML, CSS e JavaScript in file separati, più alcune librerie caricate da Intern
 | --- | --- |
 | Bootstrap 5 e Bootstrap Icons | Griglia, schede, tabelle, pulsanti, barra del quiz, domande che si aprono, icone |
 | Bulma 1 | Menu, piè di pagina, etichette dei servizi |
-| React 18 | Cinque componenti interattivi, versioni semplificate di idee di React Bits |
+| React 18 | Quattro componenti interattivi, versioni semplificate di idee di React Bits |
 | Atkinson Hyperlegible | Carattere leggibile |
 
 ```
