@@ -238,6 +238,12 @@ summary:focus-visible {
   font-size: 1.3rem;
 }
 
+/* Il disegno della serratura non deve occupare spazio nella pagina:
+   senza questo, un SVG inline crea una riga bianca sotto il menu. */
+.svg-forma {
+  position: absolute;
+}
+
 /* clip-path ritaglia un elemento seguendo una forma.
    La forma #serratura è disegnata in index.html. */
 .serratura {
