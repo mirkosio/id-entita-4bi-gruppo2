@@ -36,10 +36,10 @@ Anche la grafica segue il target: testo grande, un carattere studiato per chi ve
 - **SMS truffa:** il visitatore sceglie come reagire, vede la conseguenza e scopre i tre segnali nel messaggio.
 - **Porta con due serrature:** mostra perché la password da sola non basta a un ladro.
 - **Cursore della password:** fa vedere quanto deve essere lunga, senza scriverne una vera.
-- **Messaggio cifrato:** si decifra una lettera alla volta con il cifrario di Cesare.
+- **Messaggio cifrato:** un clic passa dal testo cifrato a quello in chiaro, con il cifrario di Cesare.
 - **Filtro dei servizi:** si sceglie SPID, CIE o CNS e restano in evidenza i servizi che li accettano.
 - **Domande che si aprono:** un argomento alla volta, invece di una pagina lunga.
-- **Menu per telefono:** il pulsante con le tre linee apre e chiude il menu.
+- **Menu per telefono:** il pulsante Menu apre e chiude il menu sugli schermi stretti.
 
 Il sito non salva e non chiede dati personali.
 
