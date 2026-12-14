@@ -119,7 +119,7 @@ Il sito è completo e funzionante (14 dicembre 2026):
 - le 6 pagine HTML hanno testi, menu e footer. Menu e footer sono ripetuti in ogni pagina: una modifica va fatta in tutte e sei;
 - `css/style.css` contiene tutto il nostro stile, diviso in parti numerate;
 - `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/sicurezza.js` la password e il messaggio cifrato;
-- `img/` contiene quattordici immagini con licenza Creative Commons, citate in `fonti.html`;
+- `img/` contiene otto foto con licenza Creative Commons (citate in `fonti.html`), il logo e un'illustrazione del quiz;
 - `docs/traccia.md` è la consegna originale del docente;
 - `docs/guida-codice.md` spiega al gruppo funzioni e scelte. Va aggiornata insieme al codice;
 - `docs/scaletta-esposizione.md` divide l'esposizione tra i cinque componenti.
