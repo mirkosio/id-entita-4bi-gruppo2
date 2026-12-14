@@ -20,4 +20,7 @@ function apriChiudiMenu() {
   }
 }
 
-bottoneMenu.addEventListener("click", apriChiudiMenu);
+// Controlliamo che il menu esista nella pagina prima di usarlo
+if (bottoneMenu && menu) {
+  bottoneMenu.addEventListener("click", apriChiudiMenu);
+}
