@@ -9,9 +9,9 @@ function apriScheda() {
   let pulsante = document.getElementById("apri-" + nome);
 
   if (pulsante) {
-    bootstrap.Tab.getOrCreateInstance(pulsante).show();
-    // "instant" porta subito al punto giusto, senza far scorrere la pagina
-    document.getElementById("schede-strumenti").scrollIntoView({ behavior: "instant" });
+    // .click() fa partire il clic come se l'avessi premuto tu:
+    // Bootstrap apre la scheda collegata al pulsante.
+    pulsante.click();
   }
 }
 

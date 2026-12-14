@@ -63,27 +63,11 @@ function CardSezioni() {
 }
 
 
-// 2. TILTED CARD: la tessera si inclina seguendo il mouse (pagina Strumenti)
+// 2. TILTED CARD: la tessera si inclina al passaggio del mouse (pagina Strumenti)
+// L'inclinazione è solo CSS (:hover in style.css): React deve solo mostrare la foto.
 function TiltedCard(dati) {
-
-  // x e y vanno da -0.5 (un bordo) a 0.5 (il bordo opposto): al centro valgono 0
-  function inclina(evento) {
-    let card = evento.currentTarget;
-    let bordi = card.getBoundingClientRect();
-    let x = (evento.clientX - bordi.left) / bordi.width - 0.5;
-    let y = (evento.clientY - bordi.top) / bordi.height - 0.5;
-    card.style.setProperty("--gira-y", (x * 24) + "deg");
-    card.style.setProperty("--gira-x", (y * -24) + "deg");
-  }
-
-  // Quando il mouse esce, la tessera torna dritta
-  function raddrizza(evento) {
-    evento.currentTarget.style.setProperty("--gira-x", "0deg");
-    evento.currentTarget.style.setProperty("--gira-y", "0deg");
-  }
-
   return React.createElement("div",
-    { className: "card-inclinata", onMouseMove: inclina, onMouseLeave: raddrizza },
+    { className: "card-inclinata" },
     React.createElement("img", { src: dati.foto, alt: dati.descrizione })
   );
 }
@@ -173,43 +157,33 @@ function CursorePassword() {
 }
 
 
-// 5. DECRYPTED TEXT: il messaggio si decifra una lettera alla volta (pagina Sicurezza)
+// 5. DECRYPTED TEXT: il messaggio si decifra con un clic (pagina Sicurezza)
 // "cifrato" è "chiaro" con ogni lettera spostata di tre posti nell'alfabeto.
 function DecryptedText(dati) {
-  let [lettere, setLettere] = React.useState(0); // quante lettere sono già in chiaro
-  let totale = dati.chiaro.length;
+  let [inChiaro, setInChiaro] = React.useState(false);
 
-  // setInterval ripete la funzione ogni 70 millisecondi, finché non la fermiamo
-  function decifra() {
-    let fatte = 0;
-    let timer = setInterval(function () {
-      fatte = fatte + 1;
-      setLettere(fatte);
-      if (fatte === totale) {
-        clearInterval(timer);
-      }
-    }, 70);
+  let testo = dati.cifrato;
+  let etichetta = "Usa la chiave";
+
+  // Se inChiaro è vero mostro il messaggio leggibile, altrimenti quello cifrato
+  if (inChiaro) {
+    testo = dati.chiaro;
+    etichetta = "Cifra di nuovo";
   }
 
-  function cifra() {
-    setLettere(0);
-  }
-
-  // La prima parte del messaggio è in chiaro, il resto è ancora cifrato
-  let testo = dati.chiaro.slice(0, lettere) + dati.cifrato.slice(lettere);
-
-  let pulsante;
-  if (lettere === totale) {
-    pulsante = React.createElement("button",
-      { type: "button", className: "btn btn-outline-primary btn-lg", onClick: cifra }, "Cifra di nuovo");
-  } else {
-    pulsante = React.createElement("button",
-      { type: "button", className: "btn btn-warning btn-lg", onClick: decifra, disabled: lettere > 0 }, "Usa la chiave");
+  function cambia() {
+    if (inChiaro) {
+      setInChiaro(false);
+    } else {
+      setInChiaro(true);
+    }
   }
 
   return React.createElement("div", null,
     React.createElement("p", { className: "testo-cifrato" }, testo),
-    pulsante
+    React.createElement("button",
+      { type: "button", className: "btn btn-warning btn-lg", onClick: cambia },
+      etichetta)
   );
 }
 

@@ -183,7 +183,7 @@ Le risposte giuste si leggono nel codice, perché tutto il JavaScript arriva al 
 ### `strumenti.js`: arrivare alla scheda giusta
 
 - Dalla home si arriva con un indirizzo come `strumenti.html#cie`. `location.hash` contiene `#cie`.
-- `slice(1)` toglie il cancelletto e resta `cie`. Il codice cerca il pulsante `apri-cie` e chiede a Bootstrap di aprire la sua scheda.
+- `slice(1)` toglie il cancelletto e resta `cie`. Il codice cerca il pulsante `apri-cie` e lo fa cliccare con `.click()`: è Bootstrap ad aprire la scheda, come se avessi cliccato tu.
 
 ### `reactbits.js`: i componenti React
 
@@ -196,10 +196,10 @@ Le risposte giuste si leggono nel codice, perché tutto il JavaScript arriva al 
 I cinque componenti:
 
 - **`SpotlightCard`:** `seguiMouse` calcola dove si trova il mouse dentro la card e salva la posizione in due variabili CSS, `--mouse-x` e `--mouse-y`. Il CSS disegna la luce in quel punto.
-- **`TiltedCard`:** stessa tecnica. La posizione del mouse diventa un angolo, al massimo 12 gradi, e il CSS gira la tessera con `rotateX` e `rotateY`.
+- **`TiltedCard`:** React mostra solo la foto. L'inclinazione è tutta CSS: al passaggio del mouse la tessera ruota con `rotateX` e `rotateY`.
 - **`Stepper`:** `passo` vale da 1 a 4. Con `if` ed `else if` si sceglie il testo. "Avanti" fa `setPasso(passo + 1)`, "Indietro" fa `setPasso(passo - 1)`.
 - **`CursorePassword`:** `lunghezza` cambia quando si sposta il cursore. `"*".repeat(lunghezza)` scrive tanti asterischi quanti sono i caratteri. Nessuno scrive una password vera.
-- **`DecryptedText`:** il testo è fatto di due pezzi, l'inizio in chiaro e il resto ancora cifrato. `setInterval` ripete una funzione ogni 70 millisecondi: ogni volta c'è una lettera in chiaro in più. Alla fine `clearInterval` la ferma.
+- **`DecryptedText`:** `inChiaro` è una memoria che vale `true` o `false`. Il pulsante la cambia: se è vera si legge il messaggio in chiaro, altrimenti quello cifrato. Un `if/else` sceglie testo ed etichetta.
 
 **`mostra(id, componente, dati)`** cerca nella pagina il contenitore con quell'id e ci mette il componente. Se siamo in un'altra pagina il contenitore non c'è e non succede nulla. Se React non si carica, restano i testi scritti nell'HTML.
 

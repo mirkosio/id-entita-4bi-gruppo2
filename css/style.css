@@ -449,12 +449,13 @@ header {
   opacity: 1;
 }
 
-/* TiltedCard: il mouse cambia --gira-x e --gira-y e la tessera si inclina */
+/* TiltedCard: al passaggio del mouse la tessera si inclina (solo CSS) */
 .card-inclinata {
-  --gira-x: 0deg;
-  --gira-y: 0deg;
-  transform: perspective(800px) rotateX(var(--gira-x)) rotateY(var(--gira-y));
-  transition: transform 0.15s;
+  transition: transform 0.3s;
+}
+
+.card-inclinata:hover {
+  transform: perspective(800px) rotateX(-4deg) rotateY(8deg);
 }
 
 .card-inclinata img {
