@@ -823,11 +823,12 @@ summary:focus-visible {
 
 /* La tessera CIE si inclina al passaggio del mouse (solo CSS) */
 .card-inclinata {
-  transition: box-shadow 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
   box-shadow: 0 10px 26px rgba(15, 51, 67, 0.28);
 }
 
 .card-inclinata:hover {
+  transform: perspective(800px) rotateX(-4deg) rotateY(8deg);
   box-shadow: 0 16px 36px rgba(15, 51, 67, 0.38);
 }
 
