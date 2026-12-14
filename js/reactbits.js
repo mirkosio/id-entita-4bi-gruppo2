@@ -150,7 +150,7 @@ function CursorePassword() {
   let messaggio;
   let colore;
   if (lunghezza >= 15) {
-    messaggio = "Bene: intorno ai 15 caratteri è la lunghezza suggerita dal Garante Privacy.";
+    messaggio = "Bene: il Garante Privacy consiglia almeno 8 caratteri, meglio intorno ai 15.";
     colore = "esito esito-giusto";
   } else if (lunghezza >= 10) {
     messaggio = "Meglio, ma allungala ancora un po'.";
