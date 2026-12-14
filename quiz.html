@@ -1,44 +1,30 @@
 <!DOCTYPE html>
-<html lang="it" data-bulma-theme="light">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <title>ID-Entità | Quiz</title>
   <meta name="description" content="Cinque domande per controllare che cosa ricordi sull'identità digitale.">
-  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, schede, pulsanti, icone), font leggibile -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <nav class="bulma-navbar" aria-label="Menu principale">
-      <div class="bulma-navbar-brand">
-        <a class="bulma-navbar-item logo" href="index.html"><i class="bi bi-key-fill" aria-hidden="true"></i>ID-Entità</a>
-        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-      <div id="menu" class="bulma-navbar-menu">
-        <div class="bulma-navbar-end">
-          <a class="bulma-navbar-item" href="index.html">Home</a>
-          <a class="bulma-navbar-item" href="strumenti.html">Strumenti</a>
-          <a class="bulma-navbar-item" href="servizi.html">Servizi</a>
-          <a class="bulma-navbar-item" href="sicurezza.html">Sicurezza</a>
-          <a class="bulma-navbar-item" href="quiz.html" aria-current="page">Quiz</a>
-          <a class="bulma-navbar-item" href="fonti.html">Fonti</a>
-        </div>
-      </div>
-    </nav>
+  <header class="intestazione">
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">ID-Entità</a>
+      <button id="bottone-menu" class="bottone-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="navigazione" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="strumenti.html">Strumenti</a>
+        <a href="servizi.html">Servizi</a>
+        <a href="sicurezza.html">Sicurezza</a>
+        <a href="quiz.html" class="attivo">Quiz</a>
+        <a href="fonti.html">Fonti</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -47,113 +33,71 @@
         <h1>Quanto conosci la tua chiave digitale?</h1>
         <p>Cinque domande, una sola risposta giusta per ciascuna. Non salviamo nulla: puoi riprovare quante volte vuoi.</p>
       </div>
-      <img src="img/teresa-esulta.jpg" alt="Una donna anziana al telefono esulta con un braccio alzato, con il computer sulle gambe" width="1280" height="854" decoding="async">
+      <img src="img/teresa-esulta.jpg" alt="Una donna anziana al telefono esulta con un braccio alzato, con il computer sulle gambe" width="1280" height="854">
     </section>
 
     <section class="sezione">
-      <div class="container">
-        <div class="row justify-content-center">
-        <div class="col-lg-9">
-          <!-- Barra di Bootstrap: js/quiz.js la allunga a ogni risposta -->
-          <div class="avanzamento">
-            <p id="testo-barra">Risposte date: 0 su 5</p>
-            <div class="progress" aria-hidden="true">
-              <div class="progress-bar" id="barra" style="width: 0%"></div>
-            </div>
+      <div class="contenitore">
+
+        <div class="avanzamento">
+          <p id="testo-barra">Risposte date: 0 su 5</p>
+          <div class="barra-sfondo" aria-hidden="true">
+            <div class="barra" id="barra"></div>
           </div>
-          <form id="modulo-quiz">
-            <fieldset class="domanda">
-              <legend>1. Quale password è più sicura per la tua email?</legend>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-1" id="d1-a" required>
-                <label class="form-check-label" for="d1-a">Il nome e l'anno di nascita, così la ricordo</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-1" id="d1-b" required>
-                <label class="form-check-label" for="d1-b">Una complicata, uguale per tutti gli account</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-1" id="d1-c" required> <!-- risposta corretta -->
-                <label class="form-check-label" for="d1-c">Una lunga, diversa da quelle degli altri account</label>
-              </div>
-              <p id="esito-1" class="esito"></p>
-            </fieldset>
-            <fieldset class="domanda">
-              <legend>2. Il lucchetto nel browser che cosa garantisce?</legend>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-2" id="d2-a" required>
-                <label class="form-check-label" for="d2-a">Che il sito è onesto</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-2" id="d2-b" required> <!-- risposta corretta -->
-                <label class="form-check-label" for="d2-b">Che la connessione è cifrata</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-2" id="d2-c" required>
-                <label class="form-check-label" for="d2-c">Che il computer non ha virus</label>
-              </div>
-              <p id="esito-2" class="esito"></p>
-            </fieldset>
-            <fieldset class="domanda">
-              <legend>3. Un SMS dice che la pensione sarà sospesa se non apri un link. Che cosa fai?</legend>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-3" id="d3-a" required> <!-- risposta corretta -->
-                <label class="form-check-label" for="d3-a">Apro io il sito o l'app ufficiale e controllo lì</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-3" id="d3-b" required>
-                <label class="form-check-label" for="d3-b">Apro il link, ma scrivo solo il codice fiscale</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-3" id="d3-c" required>
-                <label class="form-check-label" for="d3-c">Rispondo al messaggio per chiedere conferma</label>
-              </div>
-              <p id="esito-3" class="esito"></p>
-            </fieldset>
-            <fieldset class="domanda">
-              <legend>4. Che cos'è la CNS?</legend>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-4" id="d4-a" required>
-                <label class="form-check-label" for="d4-a">Un'app per il telefono</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-4" id="d4-b" required> <!-- risposta corretta -->
-                <label class="form-check-label" for="d4-b">Una tessera con chip, da usare con lettore e PIN</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-4" id="d4-c" required>
-                <label class="form-check-label" for="d4-c">Un altro nome dello SPID</label>
-              </div>
-              <p id="esito-4" class="esito"></p>
-            </fieldset>
-            <fieldset class="domanda">
-              <legend>5. Che cos'è l'impronta digitale in rete?</legend>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-5" id="d5-a" required>
-                <label class="form-check-label" for="d5-a">Il dito usato per sbloccare il telefono</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-5" id="d5-b" required>
-                <label class="form-check-label" for="d5-b">Il nome utente dello SPID</label>
-              </div>
-              <div class="form-check risposta">
-                <input class="form-check-input" type="radio" name="domanda-5" id="d5-c" required> <!-- risposta corretta -->
-                <label class="form-check-label" for="d5-c">L'insieme delle tracce che lascio online</label>
-              </div>
-              <p id="esito-5" class="esito"></p>
-            </fieldset>
-            <button class="btn btn-primary btn-lg" type="submit">Controlla le risposte</button>
-            <button class="btn btn-outline-primary btn-lg" type="reset">Ricomincia</button>
-          </form>
-          <p id="risultato" class="mt-4" role="status" tabindex="-1"></p>
         </div>
-        </div>
+
+        <form id="modulo-quiz">
+          <fieldset class="domanda">
+            <legend>1. Quale password è più sicura per la tua email?</legend>
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-a" required> Il nome e l'anno di nascita, così la ricordo</label>
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-b"> Una complicata, uguale per tutti gli account</label>
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-c"> Una lunga, diversa da quelle degli altri account</label> <!-- risposta corretta -->
+            <p id="esito-1" class="esito"></p>
+          </fieldset>
+
+          <fieldset class="domanda">
+            <legend>2. Il lucchetto nel browser che cosa garantisce?</legend>
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-a" required> Che il sito è onesto</label>
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-b"> Che la connessione è cifrata</label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-c"> Che il computer non ha virus</label>
+            <p id="esito-2" class="esito"></p>
+          </fieldset>
+
+          <fieldset class="domanda">
+            <legend>3. Un SMS dice che la pensione sarà sospesa se non apri un link. Che cosa fai?</legend>
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-a" required> Apro io il sito o l'app ufficiale e controllo lì</label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-b"> Apro il link, ma scrivo solo il codice fiscale</label>
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-c"> Rispondo al messaggio per chiedere conferma</label>
+            <p id="esito-3" class="esito"></p>
+          </fieldset>
+
+          <fieldset class="domanda">
+            <legend>4. Che cos'è la CNS?</legend>
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-a" required> Un'app per il telefono</label>
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-b"> Una tessera con chip, da usare con lettore e PIN</label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-c"> Un altro nome dello SPID</label>
+            <p id="esito-4" class="esito"></p>
+          </fieldset>
+
+          <fieldset class="domanda">
+            <legend>5. Che cos'è l'impronta digitale in rete?</legend>
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-a" required> Il dito usato per sbloccare il telefono</label>
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-b"> Il nome utente dello SPID</label>
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-c"> L'insieme delle tracce che lascio online</label> <!-- risposta corretta -->
+            <p id="esito-5" class="esito"></p>
+          </fieldset>
+
+          <button class="bottone" type="submit">Controlla le risposte</button>
+          <button class="bottone bottone-contorno" type="reset">Ricomincia</button>
+        </form>
+
+        <p id="risultato" class="esito" role="status" tabindex="-1"></p>
       </div>
     </section>
   </main>
 
-  <footer class="bulma-footer">
-    <div class="container">
+  <footer class="piede">
+    <div class="contenitore">
       <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
       <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
     </div>

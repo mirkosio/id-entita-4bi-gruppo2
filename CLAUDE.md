@@ -11,7 +11,7 @@ Brief completo del progetto ID-Entità, scritto per Claude Code.
 | --- | --- |
 | Nome del sito | ID-Entità |
 | Sottotitolo | La tua identità digitale tra SPID, CIE, CNS e sicurezza online |
-| Tipo | Sito statico multipagina in HTML, CSS e JavaScript, con librerie caricate da CDN |
+| Tipo | Sito statico multipagina in HTML, CSS e JavaScript puri |
 | Lingua | Italiano (interfaccia, testi, commenti del codice, nomi delle variabili) |
 | Scuola | ITI Marconi, Dalmine (BG) |
 | Classe | 4Bi |
@@ -105,7 +105,7 @@ Trasversale: collaborazione, contributo individuale, uso consapevole e dichiarat
 | `servizi.html` | INPS, app IO, Fascicolo Sanitario Elettronico, Agenzia delle Entrate, ANPR, PagoPA, scuola, Comune, banche e quale identità accettano |
 | `sicurezza.html` | Simulazione di un SMS truffa, password, verifica in due passaggi, crittografia con FAQ, impronta digitale, cosa fare dopo una truffa |
 | `quiz.html` | Cinque domande a risposta singola, punteggio finale e messaggio in base al risultato |
-| `fonti.html` | Fonti istituzionali consultate, nota su fatti e opinioni, crediti di immagini e librerie |
+| `fonti.html` | Fonti istituzionali consultate, nota su fatti e opinioni, crediti di immagini e tecnologie |
 
 Dettagli già decisi per i contenuti:
 - Nella pagina strumenti, per ogni strumento: cos'è, come si ottiene, cosa serve, punti di forza, attenzione.
@@ -118,36 +118,24 @@ Dettagli già decisi per i contenuti:
 Il sito è completo e funzionante (14 dicembre 2026):
 - le 6 pagine HTML hanno testi, menu e footer. Menu e footer sono ripetuti in ogni pagina: una modifica va fatta in tutte e sei;
 - `css/style.css` contiene tutto il nostro stile, diviso in parti numerate;
-- `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/strumenti.js` le schede, `js/reactbits.js` i componenti React;
+- `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/sicurezza.js` la password e il messaggio cifrato;
 - `img/` contiene quattordici immagini con licenza Creative Commons, citate in `fonti.html`;
 - `docs/traccia.md` è la consegna originale del docente;
-- `docs/guida-codice.md` spiega al gruppo funzioni e librerie. Va aggiornata insieme al codice;
+- `docs/guida-codice.md` spiega al gruppo funzioni e scelte. Va aggiornata insieme al codice;
 - `docs/scaletta-esposizione.md` divide l'esposizione tra i cinque componenti.
 
 Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova su un telefono vero, prova dell'esposizione. La lista è in fondo al `README.md`.
 
-## Librerie usate
+## Tecnologie usate
 
-Si caricano da jsDelivr con un tag nell'HTML. Non ci sono npm, build o JSX: il sito si apre con un doppio clic su `index.html`, con la connessione attiva.
+Nessun framework e nessuna libreria: il sito è fatto con HTML, CSS e JavaScript puri, in file separati. Si apre con un doppio clic su `index.html`, senza installare nulla.
 
-| Libreria | Versione | Solo per |
-| --- | --- | --- |
-| Bulma | 1.0.4, versione con prefisso `bulma-` | Menu, footer, etichette dei servizi |
-| Bootstrap | 5.3.9 | Griglia, schede, tabelle, pulsanti, barra e risposte del quiz, FAQ a comparsa |
-| Bootstrap Icons | 1.13.2 | Icone |
-| React | 18.3.1 | I componenti in `js/reactbits.js` |
-| React Bits | Versioni corte scritte da noi | `CardSezione`, `Stepper`, `CursorePassword`, `DecryptedText` |
-| Atkinson Hyperlegible | 5.3.1 | Carattere del sito |
+L'unica risorsa esterna è il carattere Atkinson Hyperlegible, caricato da jsDelivr con un tag `<link>`; se non si carica, il sito usa Verdana.
 
 Cose da ricordare:
-- l'ordine nell'HTML è Bulma, Bootstrap, `style.css`: il nostro stile deve restare ultimo;
-- le classi di Bulma hanno il prefisso `bulma-` perché altrimenti si confondono con quelle di Bootstrap;
-- `data-bulma-theme="light"` nel tag `html` serve: senza, in modalità scura i testi in grassetto diventano illeggibili;
-- Bulma toglie simboli e numeri dagli elenchi, `style.css` li rimette;
-- se si cambia la versione di una libreria va aggiornato anche l'attributo `integrity`, altrimenti il browser la blocca;
-- gli originali di React Bits sono molto più lunghi: non sostituire le nostre versioni, che sappiamo spiegare;
-- ogni contenitore di React ha nell'HTML un testo di riserva, che resta visibile se React non si carica;
-- con `g-5` la pagina scorre di lato sul telefono: usare `g-4 g-lg-5`.
+- il nostro stile sta tutto in `css/style.css`;
+- il JavaScript è diviso per funzione: `main.js` (menu), `quiz.js`, `scenario.js`, `serrature.js`, `servizi.js`, `sicurezza.js`;
+- non aggiungere framework o librerie senza chiedere al gruppo.
 
 ## Livello della classe e vincoli didattici
 
@@ -163,7 +151,7 @@ Cosa **non** hanno fatto: array, oggetti, cicli, `createElement`/`appendChild`, 
 
 Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e mai come colonna portante. Meglio evitare: array, cicli, oggetti, `localStorage`, JSON, `fetch`, moduli. Se una funzionalità li richiede, scegli una soluzione più semplice.
 
-**Framework**: il docente ha detto che si possono usare anche framework, purché il gruppo sappia spiegarli in linea generale. Il gruppo ha scelto Bootstrap, Bulma e React Bits, ognuno con un compito semplice (vedi "Librerie usate"). Non aggiungerne altri senza chiedere. Altri componenti ispirati a React Bits vanno bene, anche di effetto, purché il codice resti corto e facile da spiegare. Ogni novità va spiegata in poche righe nella guida al codice: cosa fa, perché conviene e cosa dire al docente.
+**Framework**: il docente ha detto che si possono usare anche framework, purché il gruppo sappia spiegarli in linea generale. Il gruppo ha però scelto HTML, CSS e JavaScript puri, per poter spiegare tutto con le proprie competenze. Non aggiungere framework o librerie senza chiedere.
 
 ## Convenzioni del gruppo
 
@@ -175,7 +163,7 @@ Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e m
 - Font di base grande (18px circa), buon contrasto, link chiari, `alt` per le immagini.
 - Nomi dei file in minuscolo, senza spazi.
 - Commit in italiano, brevi e descrittivi.
-- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `main.js` (menu), `quiz.js` (quiz), `scenario.js` (simulazione), `serrature.js` (porta), `servizi.js` (filtro), `strumenti.js` (schede), `reactbits.js` (componenti React).
+- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `main.js` (menu), `quiz.js` (quiz), `scenario.js` (simulazione), `serrature.js` (porta), `servizi.js` (filtro), `sicurezza.js` (password e messaggio cifrato).
 
 ## Regole sui contenuti
 
@@ -227,7 +215,7 @@ Regola d'oro: pubblicare solo ciò che si è in grado di spiegare. Nessun compon
 Prese:
 - target: chi usa SPID, CIE o CNS per la prima volta, soprattutto adulti e anziani;
 - interattività: quiz, SMS truffa, porta con due serrature, cursore della password, messaggio cifrato, filtro dei servizi;
-- librerie: Bootstrap, Bulma e React con componenti ispirati a React Bits;
+- tecnologie: HTML, CSS e JavaScript puri, senza framework;
 - la pagina servizi resta separata da strumenti;
 - il sito è pubblicato su GitHub Pages dal branch `main`: ogni push aggiorna anche https://mirkosio.github.io/id-entita-4bi-gruppo2/
 

@@ -1,190 +1,166 @@
 <!DOCTYPE html>
-<html lang="it" data-bulma-theme="light">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <title>ID-Entità | Fonti</title>
-  <meta name="description" content="Fonti istituzionali consultate, crediti delle immagini e librerie usate.">
-  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, schede, pulsanti, icone), font leggibile -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <meta name="description" content="Fonti istituzionali consultate, crediti delle immagini e tecnologie usate.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <nav class="bulma-navbar" aria-label="Menu principale">
-      <div class="bulma-navbar-brand">
-        <a class="bulma-navbar-item logo" href="index.html"><i class="bi bi-key-fill" aria-hidden="true"></i>ID-Entità</a>
-        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-      <div id="menu" class="bulma-navbar-menu">
-        <div class="bulma-navbar-end">
-          <a class="bulma-navbar-item" href="index.html">Home</a>
-          <a class="bulma-navbar-item" href="strumenti.html">Strumenti</a>
-          <a class="bulma-navbar-item" href="servizi.html">Servizi</a>
-          <a class="bulma-navbar-item" href="sicurezza.html">Sicurezza</a>
-          <a class="bulma-navbar-item" href="quiz.html">Quiz</a>
-          <a class="bulma-navbar-item" href="fonti.html" aria-current="page">Fonti</a>
-        </div>
-      </div>
-    </nav>
+  <header class="intestazione">
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">ID-Entità</a>
+      <button id="bottone-menu" class="bottone-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="navigazione" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="strumenti.html">Strumenti</a>
+        <a href="servizi.html">Servizi</a>
+        <a href="sicurezza.html">Sicurezza</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="fonti.html" class="attivo">Fonti</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="sezione">
-      <div class="container">
+      <div class="contenitore">
         <h1>Fonti e crediti</h1>
         <p>Abbiamo usato siti istituzionali, consultati il 14 dicembre 2026.</p>
-        <div class="row g-4 mt-1">
-          <div class="col-lg-4">
-            <div class="riquadro">
-              <span class="icona"><i class="bi bi-key-fill" aria-hidden="true"></i></span>
-              <h2 class="h3">Strumenti</h2>
-              <ul class="fonti-elenco">
-                <li>SPID: <a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/">attivazione</a>, <a href="https://www.spid.gov.it/cos-e-spid/come-scegliere-tra-gli-idp/">gestori e costi</a></li>
-                <li>AgID: <a href="https://www.agid.gov.it/it/piattaforme/spid">SPID</a>, <a href="https://www.agid.gov.it/it/piattaforme/carta-nazionale-servizi">CNS</a></li>
-                <li>Ministero dell'Interno: <a href="https://www.cartaidentita.interno.gov.it/pgic/faq/general">domande sulla CIE</a></li>
-                <li>Sistema TS: <a href="https://sistemats1.sanita.finanze.it/portale/it/modalita-di-accesso-con-ts_cns">tessera sanitaria come CNS</a></li>
-              </ul>
-            </div>
+        <div class="griglia mt-2">
+          <div class="riquadro">
+            <h2 class="h3">Strumenti</h2>
+            <ul class="elenco-spaziato">
+              <li>SPID: <a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/">attivazione</a>, <a href="https://www.spid.gov.it/cos-e-spid/come-scegliere-tra-gli-idp/">gestori e costi</a></li>
+              <li>AgID: <a href="https://www.agid.gov.it/it/piattaforme/spid">SPID</a>, <a href="https://www.agid.gov.it/it/piattaforme/carta-nazionale-servizi">CNS</a></li>
+              <li>Ministero dell'Interno: <a href="https://www.cartaidentita.interno.gov.it/pgic/faq/general">domande sulla CIE</a></li>
+              <li>Sistema TS: <a href="https://sistemats1.sanita.finanze.it/portale/it/modalita-di-accesso-con-ts_cns">tessera sanitaria come CNS</a></li>
+            </ul>
           </div>
-          <div class="col-lg-4">
-            <div class="riquadro">
-              <span class="icona"><i class="bi bi-window" aria-hidden="true"></i></span>
-              <h2 class="h3">Servizi</h2>
-              <ul class="fonti-elenco">
-                <li>INPS: <a href="https://www.inps.it/it/it/assistenza/le-credenziali-per-accedere-ai-servizi.html">credenziali e delega</a></li>
-                <li>Agenzia delle Entrate: <a href="https://www.agenziaentrate.gov.it/portale/area-riservata">area riservata</a></li>
-                <li>ANPR: <a href="https://www.anagrafenazionale.interno.it/servizi-al-cittadino/">servizi al cittadino</a></li>
-                <li>Siti ufficiali di <a href="https://ioapp.it">app IO</a>, <a href="https://www.fascicolosanitario.gov.it">Fascicolo Sanitario</a>, <a href="https://unica.istruzione.gov.it">Unica</a> e <a href="https://www.pagopa.gov.it">pagoPA</a></li>
-              </ul>
-            </div>
+          <div class="riquadro">
+            <h2 class="h3">Servizi</h2>
+            <ul class="elenco-spaziato">
+              <li>INPS: <a href="https://www.inps.it/it/it/assistenza/le-credenziali-per-accedere-ai-servizi.html">credenziali e delega</a></li>
+              <li>Agenzia delle Entrate: <a href="https://www.agenziaentrate.gov.it/portale/area-riservata">area riservata</a></li>
+              <li>ANPR: <a href="https://www.anagrafenazionale.interno.it/servizi-al-cittadino/">servizi al cittadino</a></li>
+              <li>Siti ufficiali di <a href="https://ioapp.it">app IO</a>, <a href="https://www.fascicolosanitario.gov.it">Fascicolo Sanitario</a>, <a href="https://unica.istruzione.gov.it">Unica</a> e <a href="https://www.pagopa.gov.it">pagoPA</a></li>
+            </ul>
           </div>
-          <div class="col-lg-4">
-            <div class="riquadro">
-              <span class="icona"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
-              <h2 class="h3">Sicurezza e novità</h2>
-              <ul class="fonti-elenco">
-                <li>Garante Privacy: <a href="https://www.garanteprivacy.it/temi/cybersecurity/password">password</a>, <a href="https://www.garanteprivacy.it/temi/cybersecurity/smishing">SMS truffa</a>, <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10324489">controllo degli SPID</a></li>
-                <li>AgID: <a href="https://cert-agid.gov.it/news/smishing-a-tema-inps-come-comportarsi-in-caso-di-furto-dei-dati/">falsi SMS INPS</a>, <a href="https://www.agid.gov.it/it/notizie/identita-digitale-attenzione-alle-truffe">truffe con SPID</a></li>
-                <li>Trasformazione digitale: <a href="https://innovazione.gov.it/notizie/articoli/it-wallet-su-io-il-portafoglio-pubblico-digitale-e-disponibile-per-tutti/">IT-Wallet</a></li>
-                <li>Polizia Postale: <a href="https://www.commissariatodips.it">segnalazioni</a></li>
-              </ul>
-            </div>
+          <div class="riquadro">
+            <h2 class="h3">Sicurezza e novità</h2>
+            <ul class="elenco-spaziato">
+              <li>Garante Privacy: <a href="https://www.garanteprivacy.it/temi/cybersecurity/password">password</a>, <a href="https://www.garanteprivacy.it/temi/cybersecurity/smishing">SMS truffa</a>, <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10324489">controllo degli SPID</a></li>
+              <li>AgID: <a href="https://cert-agid.gov.it/news/smishing-a-tema-inps-come-comportarsi-in-caso-di-furto-dei-dati/">falsi SMS INPS</a>, <a href="https://www.agid.gov.it/it/notizie/identita-digitale-attenzione-alle-truffe">truffe con SPID</a></li>
+              <li>Trasformazione digitale: <a href="https://innovazione.gov.it/notizie/articoli/it-wallet-su-io-il-portafoglio-pubblico-digitale-e-disponibile-per-tutti/">IT-Wallet</a></li>
+              <li>Polizia Postale: <a href="https://www.commissariatodips.it">segnalazioni</a></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <section class="sezione fascia">
-      <div class="container">
+      <div class="contenitore">
         <h2>Fatti, opinioni e novità</h2>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="passo">
-              <h3>Fatti</h3>
-              <p>Costi, requisiti e accessi sono presi dalle fonti qui sopra.</p>
-            </div>
+        <div class="griglia">
+          <div class="passo">
+            <h3>Fatti</h3>
+            <p>Costi, requisiti e accessi sono presi dalle fonti qui sopra.</p>
           </div>
-          <div class="col-md-4">
-            <div class="passo">
-              <h3>Opinioni</h3>
-              <p>I consigli su quale strumento scegliere sono nostri, e lo scriviamo accanto al testo.</p>
-            </div>
+          <div class="passo">
+            <h3>Opinioni</h3>
+            <p>I consigli su quale strumento scegliere sono nostri, e lo scriviamo accanto al testo.</p>
           </div>
-          <div class="col-md-4">
-            <div class="passo">
-              <h3>Novità</h3>
-              <p>I servizi annunciati ma non completi sono in una parte separata della pagina <a href="strumenti.html#novita">Strumenti</a>.</p>
-            </div>
+          <div class="passo">
+            <h3>Novità</h3>
+            <p>I servizi annunciati ma non completi sono in una parte separata della pagina <a href="strumenti.html#novita">Strumenti</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="sezione">
-      <div class="container">
+      <div class="contenitore">
         <h2>Immagini</h2>
         <p>Vengono da Wikimedia Commons: le abbiamo ridotte e in parte ritagliate. Teresa e il suo SMS sono inventati; le persone nelle foto non hanno legami con il progetto.</p>
-        <div class="galleria">
+        <div class="griglia galleria">
           <figure>
-            <img src="img/porta-serratura.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/porta-serratura.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Hickmany_Kentucky_Keyhole_door_1.jpg">Porta con serratura</a><br>Richard, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/teresa-cucina.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/teresa-cucina.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Elderly_woman_multitasking_on_the_phone_while_managing_tasks_on_her_laptop.jpg">Donna in cucina</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/chiavi-in-mano.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/chiavi-in-mano.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:A_hand_holds_a_set_of_keys.jpg">Chiavi in mano</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/telefono-mano.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/telefono-mano.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Close_up_of_woman_using_mobile_smart_phone_and_sending_messages.jpg">Telefono e computer</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/anziana-computer.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/anziana-computer.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Senior_woman_using_laptop_at_home.jpg">Anziana al computer</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/chiave-di-casa.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/chiave-di-casa.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_the_key_with_house_keychain.jpg">Chiave nella serratura</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/cie-facsimile.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/cie-facsimile.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:CIE_(fronte).jpg">Fac-simile della CIE</a><br>Ministero, CC BY 4.0</figcaption>
           </figure>
           <figure>
-            <img src="img/lettore-smart-card.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/lettore-smart-card.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Computer_keyboard,_smart_card_reader,_and_mouse_on_a_wooden_desk.jpg">Lettore di smart card</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/servizi-online.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/servizi-online.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Elderly_woman_with_curly_blonde_hair_putting_her_glasses_on_and_smiling_while_looking_at_the_laptop_screen.jpg">Donna al computer</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/lucchetto.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/lucchetto.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Metal_plate_and_a_padlock_on_a_wooden_door.jpg">Lucchetto</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/messaggio-telefono.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/messaggio-telefono.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Elderly_woman_standing_next_to_a_window_and_looking_at_her_phone.jpg">Donna al telefono</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
           <figure>
-            <img src="img/rotori-enigma.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/rotori-enigma.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Enigma_rotors_with_alphabet_rings.jpg">Rotori di Enigma</a><br>TedColes, CC0</figcaption>
           </figure>
           <figure>
-            <img src="img/impronta-sabbia.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/impronta-sabbia.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Footprints-1170438,_Dingle_Peninsula,_Co._Kerry,_Ireland.jpg">Impronta sulla sabbia</a><br>Maoileann, CC BY-SA 4.0</figcaption>
           </figure>
           <figure>
-            <img src="img/teresa-esulta.jpg" alt="" loading="lazy" decoding="async">
+            <img class="foto" src="img/teresa-esulta.jpg" alt="" loading="lazy" decoding="async">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Elderly_woman_with_a_laptop_on_her_lap_talking_on_the_phone_and_celebrating.jpg">Donna che esulta</a><br>Shixart1985, CC BY 2.0</figcaption>
           </figure>
         </div>
         <p class="nota">Licenze: <a href="https://creativecommons.org/licenses/by/2.0/deed.it">CC BY 2.0</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it">CC0</a>. "Ministero" sta per Ministero dell'Interno e Istituto Poligrafico e Zecca dello Stato.</p>
+      </div>
+    </section>
 
-        <h2 class="mt-5">Librerie</h2>
-        <p><a href="https://getbootstrap.com">Bootstrap 5</a> con <a href="https://icons.getbootstrap.com">Bootstrap Icons</a>, <a href="https://bulma.io">Bulma 1</a>, <a href="https://react.dev">React 18</a>, componenti ispirati a <a href="https://reactbits.dev">React Bits</a> e carattere <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a>, pensato per chi vede poco.</p>
+    <section class="sezione fascia">
+      <div class="contenitore">
+        <h2>Tecnologie usate</h2>
+        <p>Il sito è fatto solo con <strong>HTML, CSS e JavaScript</strong>, scritti in file separati: nessun framework e nessuna libreria. Non c'è niente da installare: si apre <code>index.html</code> con un doppio clic.</p>
+        <p>L'unica risorsa esterna è il carattere <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a>, creato dal Braille Institute per chi vede poco. Se non si carica, il sito usa Verdana.</p>
       </div>
     </section>
   </main>
 
-  <footer class="bulma-footer">
-    <div class="container">
+  <footer class="piede">
+    <div class="contenitore">
       <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
       <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
     </div>

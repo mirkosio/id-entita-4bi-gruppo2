@@ -1,67 +1,55 @@
 <!DOCTYPE html>
-<html lang="it" data-bulma-theme="light">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <title>ID-Entità | Home</title>
   <meta name="description" content="Che cos'è l'identità digitale, a cosa serve e da dove iniziare con SPID, CIE e CNS.">
-  <!-- Librerie: Bulma (menu e footer), Bootstrap (griglia, schede, pulsanti, icone), font leggibile -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/versions/bulma-prefixed.min.css" integrity="sha384-xvR0ws0X19wub/+hrugJB9WkwTHbfcokikYshafO6obOEwBHQAZgAFTvwecxY4vg" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css" integrity="sha384-A+n77MhaWgh9YA2DMgsXAYDBUBWJd2iJAA3Jj1QNPvQIxjBxezYlSipvXNAn3KhV" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css" integrity="sha384-K036pRPA9gPhlcQuEOf4DEL4lZKnGwEcIq9/XXPVhO8LnEEJtqYDQY0LhVYGXu7A" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-  <!-- Il nostro stile, per ultimo: così vince sulle librerie -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <nav class="bulma-navbar" aria-label="Menu principale">
-      <div class="bulma-navbar-brand">
-        <a class="bulma-navbar-item logo" href="index.html"><i class="bi bi-key-fill" aria-hidden="true"></i>ID-Entità</a>
-        <button id="bottone-menu" class="bulma-navbar-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-      <div id="menu" class="bulma-navbar-menu">
-        <div class="bulma-navbar-end">
-          <a class="bulma-navbar-item" href="index.html" aria-current="page">Home</a>
-          <a class="bulma-navbar-item" href="strumenti.html">Strumenti</a>
-          <a class="bulma-navbar-item" href="servizi.html">Servizi</a>
-          <a class="bulma-navbar-item" href="sicurezza.html">Sicurezza</a>
-          <a class="bulma-navbar-item" href="quiz.html">Quiz</a>
-          <a class="bulma-navbar-item" href="fonti.html">Fonti</a>
-        </div>
-      </div>
-    </nav>
+  <header class="intestazione">
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">ID-Entità</a>
+      <button id="bottone-menu" class="bottone-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="navigazione" aria-label="Menu principale">
+        <a href="index.html" class="attivo">Home</a>
+        <a href="strumenti.html">Strumenti</a>
+        <a href="servizi.html">Servizi</a>
+        <a href="sicurezza.html">Sicurezza</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="fonti.html">Fonti</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <!-- La forma del buco della serratura, usata da clip-path nel CSS -->
-    <svg width="0" height="0" class="position-absolute" aria-hidden="true">
+    <svg width="0" height="0" aria-hidden="true">
       <clipPath id="serratura" clipPathUnits="objectBoundingBox">
         <path d="M 0.36 0.612 A 0.42 0.315 0 1 1 0.64 0.612 L 0.82 1 L 0.18 1 Z"></path>
       </clipPath>
     </svg>
 
     <section class="apertura">
-      <div class="container py-5">
-        <div class="row g-4 g-lg-5 align-items-center">
-          <div class="col-lg-7">
+      <div class="contenitore sezione">
+        <div class="due-colonne">
+          <div>
             <h1>La tua identità digitale è come la chiave di casa</h1>
             <p>Apre molte porte, quindi va usata con consapevolezza e custodita con cura. Qui trovi come averla, dove usarla e come proteggerla.</p>
-            <a class="btn btn-warning btn-lg me-2" href="#inizia">Da dove iniziare</a>
-            <a class="btn btn-outline-light btn-lg" href="quiz.html">Fai il quiz</a>
+            <div class="fila-bottoni">
+              <a class="bottone bottone-ottone" href="#inizia">Da dove iniziare</a>
+              <a class="bottone bottone-chiaro" href="quiz.html">Fai il quiz</a>
+            </div>
           </div>
-          <div class="col-lg-5">
+          <div>
             <div class="serratura">
               <div>
-                <img src="img/porta-serratura.jpg" alt="Il buco della serratura di un'antica porta" width="1280" height="960" decoding="async">
+                <img src="img/porta-serratura.jpg" alt="Il buco della serratura di un'antica porta" width="1280" height="960">
               </div>
             </div>
           </div>
@@ -70,20 +58,20 @@
     </section>
 
     <section class="sezione">
-      <div class="container">
-        <div class="row g-4 g-lg-5 align-items-center">
-          <div class="col-lg-6">
+      <div class="contenitore">
+        <div class="due-colonne">
+          <div>
             <h2>Che cos'è l'identità digitale</h2>
             <p>Allo sportello mostri la carta d'identità e l'impiegato controlla che sia tu. Su Internet nessuno ti vede in faccia: l'identità digitale serve a dimostrare a un sito che sei davvero tu.</p>
             <p>In Italia gli strumenti principali sono tre:</p>
-            <ul class="elenco-icone">
-              <li><i class="bi bi-phone" aria-hidden="true"></i><span><a href="strumenti.html#spid"><strong>SPID</strong></a>, un nome utente con password e codice</span></li>
-              <li><i class="bi bi-person-vcard" aria-hidden="true"></i><span><a href="strumenti.html#cie"><strong>CIE</strong></a>, la carta d'identità elettronica</span></li>
-              <li><i class="bi bi-credit-card-2-front" aria-hidden="true"></i><span><a href="strumenti.html#cns"><strong>CNS</strong></a>, spesso la tessera sanitaria con il chip</span></li>
+            <ul class="elenco-spaziato">
+              <li><a href="strumenti.html#spid"><strong>SPID</strong></a>, un nome utente con password e codice</li>
+              <li><a href="strumenti.html#cie"><strong>CIE</strong></a>, la carta d'identità elettronica</li>
+              <li><a href="strumenti.html#cns"><strong>CNS</strong></a>, spesso la tessera sanitaria con il chip</li>
             </ul>
           </div>
-          <div class="col-lg-6 comparsa">
-            <img class="foto foto-larga" src="img/teresa-cucina.jpg" alt="Una donna anziana in cucina, al telefono davanti al computer portatile" width="1280" height="852" decoding="async" loading="lazy">
+          <div>
+            <img class="foto foto-larga" src="img/teresa-cucina.jpg" alt="Una donna anziana in cucina, al telefono davanti al computer portatile" width="1280" height="852">
             <div class="sopra-foto">
               <h3>Teresa, 71 anni</h3>
               <p>Prima prendeva l'autobus e faceva la fila. Ora entra nel sito dell'INPS con la sua CIE e legge il cedolino della pensione dal tavolo della cucina.</p>
@@ -95,30 +83,26 @@
     </section>
 
     <section class="sezione fascia">
-      <div class="container">
+      <div class="contenitore">
         <h2>Vantaggi e rischi</h2>
-        <div class="row g-4">
-          <div class="col-md-6 comparsa">
-            <div class="riquadro riquadro-vantaggi">
-              <h3>Vantaggi</h3>
-              <ul class="elenco-icone">
-                <li><i class="bi bi-house-check" aria-hidden="true"></i><span>Eviti file e spostamenti: molti servizi si usano da casa.</span></li>
-                <li><i class="bi bi-key-fill" aria-hidden="true"></i><span>Usi lo stesso accesso per tanti enti diversi.</span></li>
-                <li><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Oltre alla password c'è un secondo controllo, come un codice sul telefono.</span></li>
-                <li><i class="bi bi-people" aria-hidden="true"></i><span>Per l'INPS puoi delegare una persona di fiducia, senza darle la tua password.</span></li>
-              </ul>
-            </div>
+        <div class="griglia">
+          <div class="riquadro riquadro-vantaggi">
+            <h3>Vantaggi</h3>
+            <ul class="elenco-spaziato">
+              <li>Eviti file e spostamenti: molti servizi si usano da casa.</li>
+              <li>Usi lo stesso accesso per tanti enti diversi.</li>
+              <li>Oltre alla password c'è un secondo controllo, come un codice sul telefono.</li>
+              <li>Per l'INPS puoi delegare una persona di fiducia, senza darle la tua password.</li>
+            </ul>
           </div>
-          <div class="col-md-6 comparsa">
-            <div class="riquadro riquadro-rischi">
-              <h3>Rischi</h3>
-              <ul class="elenco-icone">
-                <li><i class="bi bi-envelope-exclamation" aria-hidden="true"></i><span>Messaggi falsi provano a rubarti documenti, password e codici.</span></li>
-                <li><i class="bi bi-bank" aria-hidden="true"></i><span>Chi entra al posto tuo può cambiare l'IBAN di stipendio o pensione.</span></li>
-                <li><i class="bi bi-cash-coin" aria-hidden="true"></i><span>Alcuni gestori SPID fanno pagare il riconoscimento o un canone.</span></li>
-                <li><i class="bi bi-person-x" aria-hidden="true"></i><span>Chi non ha uno smartphone o ha poca pratica rischia di restare escluso.</span></li>
-              </ul>
-            </div>
+          <div class="riquadro riquadro-rischi">
+            <h3>Rischi</h3>
+            <ul class="elenco-spaziato">
+              <li>Messaggi falsi provano a rubarti documenti, password e codici.</li>
+              <li>Chi entra al posto tuo può cambiare l'IBAN di stipendio o pensione.</li>
+              <li>Alcuni gestori SPID fanno pagare il riconoscimento o un canone.</li>
+              <li>Chi non ha uno smartphone o ha poca pratica rischia di restare escluso.</li>
+            </ul>
           </div>
         </div>
         <p class="nota">Secondo noi i rischi non sono un motivo per rinunciare, ma per imparare a usarla bene.</p>
@@ -126,85 +110,92 @@
     </section>
 
     <section class="sezione" id="inizia">
-      <div class="container">
+      <div class="contenitore">
         <h2>Da dove iniziare</h2>
         <p>Scegli la situazione più vicina alla tua.</p>
-        <!-- Schede di Bootstrap: il pulsante apre il riquadro indicato in data-bs-target -->
-        <div class="row g-4">
-          <div class="col-lg-5">
-            <div class="nav flex-column schede" role="tablist" aria-orientation="vertical">
-              <button class="nav-link active" id="scelta-1" data-bs-toggle="tab" data-bs-target="#risposta-1" type="button" role="tab" aria-controls="risposta-1" aria-selected="true"><i class="bi bi-person-vcard" aria-hidden="true"></i><span>Ho già la carta d'identità elettronica</span></button>
-              <button class="nav-link" id="scelta-2" data-bs-toggle="tab" data-bs-target="#risposta-2" type="button" role="tab" aria-controls="risposta-2" aria-selected="false" tabindex="-1"><i class="bi bi-file-earmark-person" aria-hidden="true"></i><span>Non ho la CIE, ma ho un documento valido</span></button>
-              <button class="nav-link" id="scelta-3" data-bs-toggle="tab" data-bs-target="#risposta-3" type="button" role="tab" aria-controls="risposta-3" aria-selected="false" tabindex="-1"><i class="bi bi-people" aria-hidden="true"></i><span>Aiuto un genitore o un nonno</span></button>
+
+        <details class="faq">
+          <summary>Ho già la carta d'identità elettronica</summary>
+          <div class="due-colonne mt-2">
+            <img class="foto foto-larga" src="img/chiavi-in-mano.jpg" alt="Una mano aperta con due chiavi e un portachiavi a forma di casa" width="960" height="1438">
+            <div>
+              <h3>La chiave è già in tasca</h3>
+              <p>Hai già anche un'identità digitale gratuita: devi solo attivarla.</p>
+              <a class="bottone" href="strumenti.html#cie">Come attivare la CIE</a>
             </div>
           </div>
-          <div class="col-lg-7">
-            <div class="tab-content">
-              <div class="tab-pane fade show active" id="risposta-1" role="tabpanel" aria-labelledby="scelta-1" tabindex="0">
-                <div class="row g-4 align-items-center">
-                  <div class="col-sm-6"><img class="foto foto-alta" src="img/chiavi-in-mano.jpg" alt="Una mano aperta con due chiavi e un portachiavi a forma di casa" width="960" height="1438" decoding="async" loading="lazy"></div>
-                  <div class="col-sm-6">
-                    <h3>La chiave è già in tasca</h3>
-                    <p>Hai già anche un'identità digitale gratuita: devi solo attivarla.</p>
-                    <a class="btn btn-primary btn-lg" href="strumenti.html#cie">Come attivare la CIE</a>
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane fade" id="risposta-2" role="tabpanel" aria-labelledby="scelta-2" tabindex="0">
-                <div class="row g-4 align-items-center">
-                  <div class="col-sm-6"><img class="foto foto-alta" src="img/telefono-mano.jpg" alt="Una persona usa il telefono accanto a un computer portatile" width="960" height="1438" decoding="async" loading="lazy"></div>
-                  <div class="col-sm-6">
-                    <h3>Puoi scegliere</h3>
-                    <p>Puoi chiedere la CIE in Comune oppure attivare SPID con un gestore autorizzato.</p>
-                    <a class="btn btn-primary btn-lg" href="strumenti.html#spid">Come attivare SPID</a>
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane fade" id="risposta-3" role="tabpanel" aria-labelledby="scelta-3" tabindex="0">
-                <div class="row g-4 align-items-center">
-                  <div class="col-sm-6"><img class="foto foto-alta" src="img/anziana-computer.jpg" alt="Una signora anziana usa il computer portatile in cucina" width="1280" height="852" decoding="async" loading="lazy"></div>
-                  <div class="col-sm-6">
-                    <h3>Ognuno con la sua chiave</h3>
-                    <p>Non farti dare la sua password. Per i servizi INPS esiste la delega ufficiale.</p>
-                    <a class="btn btn-primary btn-lg" href="servizi.html#delega">Come funziona la delega</a>
-                  </div>
-                </div>
-              </div>
+        </details>
+
+        <details class="faq">
+          <summary>Non ho la CIE, ma ho un documento valido</summary>
+          <div class="due-colonne mt-2">
+            <img class="foto foto-larga" src="img/telefono-mano.jpg" alt="Una persona usa il telefono accanto a un computer portatile" width="960" height="1438">
+            <div>
+              <h3>Puoi scegliere</h3>
+              <p>Puoi chiedere la CIE in Comune oppure attivare SPID con un gestore autorizzato.</p>
+              <a class="bottone" href="strumenti.html#spid">Come attivare SPID</a>
             </div>
           </div>
-        </div>
+        </details>
+
+        <details class="faq">
+          <summary>Aiuto un genitore o un nonno</summary>
+          <div class="due-colonne mt-2">
+            <img class="foto foto-larga" src="img/anziana-computer.jpg" alt="Una signora anziana usa il computer portatile in cucina" width="1280" height="852">
+            <div>
+              <h3>Ognuno con la sua chiave</h3>
+              <p>Non farti dare la sua password. Per i servizi INPS esiste la delega ufficiale.</p>
+              <a class="bottone" href="servizi.html#delega">Come funziona la delega</a>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="sezione fascia">
-      <div class="container">
+      <div class="contenitore">
         <h2>Esplora il sito</h2>
-        <!-- React mette qui le quattro card. Se non parte, restano questi link. -->
-        <div id="card-sezioni">
-          <ul>
-            <li><a href="strumenti.html">Strumenti: SPID, CIE e CNS a confronto</a></li>
-            <li><a href="servizi.html">Servizi: che cosa puoi fare da casa</a></li>
-            <li><a href="sicurezza.html">Sicurezza: come difendersi dalle truffe</a></li>
-            <li><a href="quiz.html">Quiz: cinque domande</a></li>
-          </ul>
+        <div class="griglia-card">
+          <a class="card" href="strumenti.html">
+            <img src="img/chiavi-in-mano.jpg" alt="" width="960" height="1438">
+            <div>
+              <h3>Strumenti</h3>
+              <p>SPID, CIE e CNS: come si ottengono e quale scegliere.</p>
+            </div>
+          </a>
+          <a class="card" href="servizi.html">
+            <img src="img/servizi-online.jpg" alt="" width="1280" height="854">
+            <div>
+              <h3>Servizi</h3>
+              <p>INPS, app IO, scuola: che cosa puoi fare da casa.</p>
+            </div>
+          </a>
+          <a class="card" href="sicurezza.html">
+            <img src="img/lucchetto.jpg" alt="" width="1280" height="854">
+            <div>
+              <h3>Sicurezza</h3>
+              <p>Password, codici e messaggi truffa: come difendersi.</p>
+            </div>
+          </a>
+          <a class="card" href="quiz.html">
+            <img src="img/teresa-esulta.jpg" alt="" width="1280" height="854">
+            <div>
+              <h3>Quiz</h3>
+              <p>Cinque domande per vedere che cosa ti ricordi.</p>
+            </div>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bulma-footer">
-    <div class="container">
+  <footer class="piede">
+    <div class="contenitore">
       <p><strong>ID-Entità</strong>, progetto di Educazione Civica e TPSIT del Gruppo 2, classe 4Bi, ITI Marconi di Dalmine.</p>
       <p>Sito scolastico: non è un sito ufficiale e non chiede dati personali. <a href="fonti.html">Fonti e crediti delle immagini</a></p>
     </div>
   </footer>
 
-  <!-- Bootstrap: fa funzionare schede e domande a comparsa -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-  <!-- React e i nostri componenti ispirati a React Bits -->
-  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
-  <script src="js/reactbits.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

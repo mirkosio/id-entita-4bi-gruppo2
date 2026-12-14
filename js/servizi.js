@@ -5,7 +5,7 @@ let griglia = document.getElementById("griglia-servizi");
 let testoFiltro = document.getElementById("testo-filtro");
 
 function filtra(classe, testo) {
-  griglia.className = "row g-4 " + classe;
+  griglia.className = "griglia " + classe;
   testoFiltro.textContent = testo;
 }
 

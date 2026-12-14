@@ -1,5 +1,5 @@
-/* ID-Entità: il nostro stile.
-   Viene caricato dopo Bulma e Bootstrap, quindi queste regole hanno l'ultima parola. */
+/* ID-Entità: stile del sito.
+   Nessun framework: solo CSS nostro, organizzato in parti numerate. */
 
 /* 1. VARIABILI: i colori del sito, da cambiare solo qui */
 :root {
@@ -18,131 +18,149 @@
 }
 
 /* 2. BASE */
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
   font-size: 1.125rem; /* 18px: testo grande per chi legge con fatica */
   line-height: 1.6;
   color: var(--inchiostro);
-  background-color: white;
+  background-color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  line-height: 1.15;
+  color: var(--blu-scuro);
 }
 
 h1 {
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: clamp(2rem, 5vw, 3.2rem);
   margin-bottom: 1rem;
-  text-wrap: balance;
 }
 
 h2 {
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   margin-bottom: 1rem;
-  text-wrap: balance;
 }
 
 h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
 }
 
-main p,
-main li {
-  max-width: 40rem; /* righe corte, più facili da seguire */
+p {
+  max-width: 65ch;
 }
 
-/* Bulma toglie simboli e numeri dagli elenchi: qui li rimettiamo */
-main ul {
-  list-style: disc;
-}
-
-main ol {
-  list-style: decimal;
-}
-
-main a {
+a {
   color: var(--blu);
 }
 
-main img {
+img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--angolo);
 }
 
 figure {
-  margin-bottom: 0;
+  margin: 0;
 }
 
-figcaption,
-.nota {
-  margin-top: 0.75rem;
+figcaption {
+  margin-top: 0.6rem;
   font-size: 1rem;
   color: #465962;
+}
+
+.contenitore {
+  width: min(1120px, 92%);
+  margin-inline: auto;
 }
 
 /* Contorno ben visibile per chi naviga con la tastiera */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--ottone-scuro);
   outline-offset: 3px;
 }
 
-/* 3. MENU (la struttura è di Bulma, i colori sono nostri) */
-header {
-  position: sticky; /* il menu resta in alto mentre si scorre */
+/* 3. MENU */
+.intestazione {
+  position: sticky;
   top: 0;
   z-index: 10;
+  background-color: var(--blu-scuro);
 }
 
-.bulma-navbar {
-  background-color: var(--blu-scuro);
-  padding: 0 0.75rem;
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  flex-wrap: wrap;
 }
 
-.bulma-navbar .bulma-navbar-item,
-.bulma-navbar .bulma-navbar-burger {
-  color: white;
-  background-color: var(--blu-scuro);
+.logo {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
-.bulma-navbar .bulma-navbar-item:hover,
-.bulma-navbar .bulma-navbar-burger:hover {
+.logo:hover {
   color: var(--ottone);
 }
 
-.bulma-navbar .bulma-navbar-menu {
-  background-color: var(--blu-scuro);
+.navigazione {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
 }
 
-.bulma-navbar .logo {
-  font-size: 1.35rem;
+.navigazione a {
+  padding: 0.3rem 0;
+  color: #fff;
   font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
 
-.logo .bi {
-  margin-right: 0.1rem;
+.navigazione a:hover,
+.navigazione a.attivo {
   color: var(--ottone);
+  border-color: var(--ottone);
 }
 
-/* La pagina in cui ci troviamo */
-.bulma-navbar .bulma-navbar-item[aria-current="page"] {
-  color: var(--ottone);
+.bottone-menu {
+  display: none;
+  padding: 0.4rem 0.8rem;
+  color: #fff;
+  font-size: 1rem;
   font-weight: 700;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-/* 4. SEZIONI */
+/* 4. SEZIONI E IMPAGINAZIONE */
 .sezione {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding: 3rem 0;
 }
 
 .fascia {
@@ -150,29 +168,53 @@ header {
 }
 
 .fascia-scura {
-  color: white;
+  color: #fff;
   background-color: var(--blu-scuro);
 }
 
-.fascia-scura a:not(.btn) {
-  color: white;
+.fascia-scura h2,
+.fascia-scura h3 {
+  color: #fff;
 }
 
-/* Quando si arriva da un link, il titolo non finisce sotto il menu fisso */
+.fascia-scura a {
+  color: #fff;
+}
+
+.fascia-scura figcaption {
+  color: #d9e2ec;
+}
+
 [id] {
   scroll-margin-top: 5rem;
 }
 
-.tab-pane {
-  scroll-margin-top: 15rem; /* lascia visibili anche i pulsanti sopra la scheda */
-  outline: none;
+.griglia {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+.due-colonne {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nota {
+  font-size: 1rem;
+  color: #465962;
 }
 
 /* 5. APERTURA DELLA HOME: la porta vista dal buco della serratura */
 .apertura {
   overflow: hidden;
-  color: white;
+  color: #fff;
   background-color: var(--blu);
+}
+
+.apertura h1 {
+  color: #fff;
 }
 
 .apertura p {
@@ -202,7 +244,6 @@ header {
   height: 100%;
   object-fit: cover;
   object-position: 66% 50%;
-  border-radius: 0;
 }
 
 @keyframes apri-serratura {
@@ -216,8 +257,12 @@ header {
 
 /* 6. TESTATA delle altre pagine: titolo a sinistra, foto a destra */
 .testata {
-  color: white;
+  color: #fff;
   background-color: var(--blu);
+}
+
+.testata h1 {
+  color: #fff;
 }
 
 .testata-testo {
@@ -233,13 +278,13 @@ header {
   width: 100%;
   height: 200px;
   object-fit: cover;
-  border-radius: 0;
 }
 
-/* 7. FOTO con un riquadro di testo appoggiato sopra */
+/* 7. FOTO */
 .foto {
   width: 100%;
   object-fit: cover;
+  border-radius: var(--angolo);
 }
 
 .foto-larga {
@@ -255,8 +300,7 @@ header {
   width: 90%;
   margin: -4rem auto 0;
   padding: 1.25rem 1.5rem;
-  color: var(--inchiostro);
-  background-color: white;
+  background-color: #fff;
   border-radius: var(--angolo);
   box-shadow: 0 10px 30px rgba(15, 51, 67, 0.18);
 }
@@ -265,11 +309,11 @@ header {
   margin-bottom: 0;
 }
 
-/* 8. RIQUADRI */
+/* 8. RIQUADRI E CARD */
 .riquadro {
   height: 100%;
   padding: 1.5rem;
-  background-color: white;
+  background-color: #fff;
   border: 1px solid var(--bordo);
   border-radius: var(--angolo);
 }
@@ -284,8 +328,7 @@ header {
   border-color: var(--verde-chiaro);
 }
 
-.riquadro-vantaggi h3,
-.riquadro-vantaggi .bi {
+.riquadro-vantaggi h3 {
   color: var(--verde);
 }
 
@@ -294,270 +337,201 @@ header {
   border-color: var(--rosso-chiaro);
 }
 
-.riquadro-rischi h3,
-.riquadro-rischi .bi {
+.riquadro-rischi h3 {
   color: var(--rosso);
 }
 
-/* Elenco con un'icona al posto del pallino */
-.elenco-icone {
-  padding-left: 0;
-  list-style: none;
+.elenco-spaziato li {
+  margin-bottom: 0.6rem;
 }
 
-.elenco-icone li {
-  display: flex;
-  gap: 0.9rem;
-  margin-bottom: 0.9rem;
+.etichetta {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background-color: var(--blu);
+  border-radius: 999px;
 }
 
-.elenco-icone .bi {
-  flex-shrink: 0;
-  font-size: 1.4rem;
-  line-height: 1.3;
+.etichetta-chiara {
+  color: var(--inchiostro);
+  background-color: var(--azzurro);
 }
 
-/* Icona dentro un cerchio giallo */
+/* Icona dentro un cerchio giallo, usata per i numeri */
 .icona {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
   width: 3.25rem;
   height: 3.25rem;
   margin-bottom: 0.9rem;
   font-size: 1.5rem;
+  font-weight: 700;
   color: var(--blu-scuro);
   background-color: var(--ottone);
   border-radius: 50%;
 }
 
-/* 9. SCHEDE da scegliere (tab di Bootstrap, aspetto nostro) */
-.schede.flex-column {
-  gap: 0.75rem;
-}
-
-.schede .nav-link {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  padding: 1rem 1.25rem;
-  text-align: left;
+/* 9. BOTTONI */
+.bottone {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--blu-scuro);
-  background-color: white;
-  border: 2px solid var(--bordo);
-  border-radius: var(--angolo);
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.schede .nav-link:hover {
-  transform: translateY(-3px);
-  border-color: var(--blu);
-}
-
-.schede .nav-link.active {
-  color: white;
-  background-color: var(--blu);
-  border-color: var(--blu);
-}
-
-.schede .bi {
-  font-size: 1.7rem;
-}
-
-.schede .nav-link.active .bi {
-  color: var(--ottone);
-}
-
-.schede small {
-  display: block;
-  font-weight: 400;
-}
-
-/* Livelli della CIE: tre gradini sempre più alti */
-.gradini {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.gradino {
-  padding: 1.25rem;
-  color: white;
-  background-color: var(--blu);
-  border-radius: var(--angolo);
-}
-
-.gradino p {
-  margin-bottom: 0;
-}
-
-/* 10. COMPONENTI DI REACT BITS (vedi js/reactbits.js) */
-
-/* CardSezione: card con foto, titolo e testo */
-.griglia-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-.card-spotlight {
-  position: relative;
-  overflow: hidden;
-  display: block;
-  color: white;
   text-decoration: none;
   background-color: var(--blu);
-  border-radius: var(--angolo);
-  transition: transform 0.25s;
+  border: 2px solid var(--blu);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.card-spotlight img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 0;
-}
-
-.card-spotlight div {
-  padding: 1.25rem;
-}
-
-.card-spotlight p {
-  margin-bottom: 0;
-}
-
-.card-spotlight:hover {
-  color: white;
-  transform: translateY(-6px);
-}
-
-/* Tessera CIE: si inclina al passaggio del mouse (solo CSS) */
-.card-inclinata {
-  transition: transform 0.3s;
-}
-
-.card-inclinata:hover {
-  transform: perspective(800px) rotateX(-4deg) rotateY(8deg);
-}
-
-.card-inclinata img {
-  box-shadow: 0 14px 30px rgba(15, 51, 67, 0.3);
-}
-
-/* Stepper: un passo alla volta */
-.stepper {
-  padding: 1.5rem;
-  background-color: white;
-  border: 1px solid var(--bordo);
-  border-radius: var(--angolo);
-}
-
-.stepper-numeri {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.stepper-numeri button {
-  width: 3rem;
-  height: 3rem;
-  font-weight: 700;
-  color: var(--blu);
-  background-color: var(--azzurro);
-  border: 0;
-  border-radius: 50%;
-}
-
-.stepper-numeri .attivo {
-  color: var(--blu-scuro);
-  background-color: var(--ottone);
-}
-
-.stepper-testo {
-  min-height: 9rem;
-}
-
-/* Cursore della password (dall'idea di ElasticSlider) */
-.password-finta {
-  min-height: 3.5rem;
-  padding: 0.75rem 1rem;
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 1.4rem;
-  overflow-wrap: anywhere;
-  color: white;
+.bottone:hover {
+  color: #fff;
   background-color: var(--blu-scuro);
-  border-radius: 10px;
+  border-color: var(--blu-scuro);
+  transform: translateY(-2px);
 }
 
-.form-range {
-  height: 2.5rem;
+.bottone-contorno {
+  color: var(--blu);
+  background-color: #fff;
 }
 
-.form-range::-webkit-slider-runnable-track {
-  background-color: #8fa3ab;
+.bottone-contorno:hover {
+  color: #fff;
+  background-color: var(--blu-scuro);
 }
 
-.form-range::-moz-range-track {
-  background-color: #8fa3ab;
-}
-
-.form-range::-webkit-slider-thumb {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: -0.625rem;
-  background-color: var(--ottone-scuro);
-}
-
-.form-range::-moz-range-thumb {
-  width: 1.75rem;
-  height: 1.75rem;
-  background-color: var(--ottone-scuro);
-}
-
-.progress {
-  height: 0.9rem;
-  background-color: var(--bordo);
-}
-
-/* DecryptedText: il messaggio che si decifra */
-.testo-cifrato {
-  padding: 1.25rem;
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 1.35rem;
+.bottone-ottone {
   color: var(--blu-scuro);
   background-color: var(--ottone);
-  border-radius: 10px;
+  border-color: var(--ottone);
 }
 
-/* 11. SERVIZI: il filtro */
+.bottone-ottone:hover {
+  color: var(--blu-scuro);
+  background-color: #fff;
+  border-color: #fff;
+}
+
+.bottone-chiaro {
+  color: #fff;
+  background-color: transparent;
+  border-color: #fff;
+}
+
+.bottone-chiaro:hover {
+  color: var(--blu);
+  background-color: #fff;
+  border-color: #fff;
+}
+
+.fila-bottoni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* 10. TABELLE */
+.tabella-scorrevole {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: var(--angolo);
+  box-shadow: 0 2px 12px rgba(15, 51, 67, 0.08);
+}
+
+.tabella {
+  width: 100%;
+  min-width: 640px; /* sul telefono la tabella scorre di lato */
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.tabella th,
+.tabella td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.tabella thead th {
+  color: #fff;
+  background-color: var(--blu);
+}
+
+.tabella tbody tr:last-child td,
+.tabella tbody tr:last-child th {
+  border-bottom: none;
+}
+
+/* 11. DOMANDE CHE SI APRONO */
+.faq {
+  margin-bottom: 0.7rem;
+  padding: 0.9rem 1.1rem;
+  background-color: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+}
+
+.faq summary {
+  color: var(--blu-scuro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq[open] {
+  box-shadow: 0 2px 12px rgba(15, 51, 67, 0.1);
+}
+
+/* 12. FILTRO DEI SERVIZI */
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.filtro {
+  padding: 0.5rem 1.1rem;
+  color: var(--blu);
+  font-weight: 700;
+  background-color: #fff;
+  border: 2px solid var(--blu);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filtro input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filtro:has(input:checked) {
+  color: #fff;
+  background-color: var(--blu);
+}
+
 .servizio {
   display: flex;
   flex-direction: column;
   transition: opacity 0.3s, transform 0.3s;
 }
 
-.servizio .bulma-tags {
-  margin-top: auto; /* spinge le etichette in fondo alla scheda */
+.servizio .etichette {
+  margin-top: auto;
   padding-top: 1rem;
 }
 
-.servizio .bulma-tag {
-  font-size: 1rem;
-  color: white;
-  background-color: var(--blu);
-}
-
-.servizio .bulma-tag.da-controllare {
-  height: auto;
-  padding: 0.25rem 0.75rem;
-  white-space: normal;
-  color: var(--inchiostro);
-  background-color: var(--azzurro);
-}
-
-/* js/servizi.js cambia la classe della griglia. Qui sbiadiscono
+/* servizi.js cambia la classe della griglia: qui sbiadiscono
    le schede che non accettano l'identità scelta. */
 .mostra-spid .servizio:not(.accetta-spid),
 .mostra-cie .servizio:not(.accetta-cie),
@@ -566,10 +540,10 @@ header {
   transform: scale(0.96);
 }
 
-/* 12. SICUREZZA */
+/* 13. SICUREZZA: telefono, scenario, porta */
 .telefono {
   max-width: 290px;
-  min-height: 430px;
+  min-height: 380px;
   margin: 0 auto;
   padding: 3rem 1rem 2rem;
   background-color: var(--azzurro);
@@ -580,14 +554,12 @@ header {
 .messaggio {
   margin-bottom: 0;
   padding: 1rem;
-  background-color: white;
+  background-color: #fff;
   border-radius: 4px 18px 18px 18px;
 }
 
-/* I tre segnali si accendono dopo la risposta (vedi js/scenario.js) */
 .segnale {
   padding: 0.1rem 0;
-  color: inherit;
   background-color: transparent;
   transition: background-color 0.5s;
 }
@@ -610,15 +582,8 @@ header {
   gap: 0.75rem;
 }
 
-.scelte .btn {
-  margin: 0;
-  padding: 1rem 1.25rem;
+.scelte .bottone {
   text-align: left;
-  font-size: 1.125rem;
-}
-
-.scelte .bi {
-  margin-right: 0.6rem;
 }
 
 .esito {
@@ -643,7 +608,6 @@ header {
   background-color: var(--rosso-chiaro);
 }
 
-/* La porta con due serrature */
 .porta {
   padding: 1.5rem;
   text-align: center;
@@ -652,14 +616,8 @@ header {
   transition: background-color 0.4s;
 }
 
-.porta .bi {
-  font-size: 6rem;
-  line-height: 1;
-  color: var(--verde);
-}
-
 .porta p {
-  margin: 0.75rem auto 0;
+  margin: 0 auto;
   font-weight: 700;
 }
 
@@ -667,29 +625,206 @@ header {
   background-color: var(--rosso-chiaro);
 }
 
-.porta-aperta .bi {
-  color: var(--rosso);
+.interruttore {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.form-switch .form-check-input {
-  width: 3em;
-  height: 1.5em;
-  margin-right: 0.75rem;
+.interruttore input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--blu);
 }
 
-.accordion-button,
-.accordion-button:not(.collapsed) {
-  font-size: 1.125rem;
-  font-weight: 700;
+/* 14. PASSWORD E CRITTOGRAFIA */
+.password-finta {
+  min-height: 3.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.4rem;
+  background-color: var(--blu-scuro);
+  border-radius: 10px;
+}
+
+.cursore {
+  width: 100%;
+  height: 2.5rem;
+  accent-color: var(--ottone-scuro);
+}
+
+.testo-cifrato {
+  padding: 1.25rem;
   color: var(--blu-scuro);
-  background-color: white;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.35rem;
+  background-color: var(--ottone);
+  border-radius: 10px;
 }
 
-.accordion-header {
+/* 15. QUIZ */
+.avanzamento {
+  position: sticky;
+  top: 4rem;
+  z-index: 5;
+  padding: 1rem 0;
+  background-color: #fff;
+}
+
+.avanzamento p {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.barra-sfondo {
+  height: 0.9rem;
+  overflow: hidden;
+  background-color: var(--bordo);
+  border-radius: 999px;
+}
+
+.barra {
+  width: 0;
+  height: 100%;
+  background-color: var(--ottone-scuro);
+  transition: width 0.3s;
+}
+
+.domanda {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--azzurro);
+  border: none;
+  border-radius: var(--angolo);
+}
+
+.domanda legend {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.risposta {
+  display: block;
+  margin-bottom: 0.6rem;
+  padding: 0.8rem 1rem;
+  background-color: #fff;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.risposta:hover {
+  transform: translateX(6px);
+}
+
+.risposta input {
+  margin-right: 0.5rem;
+  accent-color: var(--blu);
+}
+
+.risposta:has(input:checked) {
+  border-color: var(--blu);
+}
+
+#risultato {
+  max-width: none;
+}
+
+#risultato:not(:empty) {
+  padding: 1.5rem;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background-color: var(--blu);
+  border-radius: var(--angolo);
+}
+
+.domanda .esito {
+  max-width: none;
+}
+
+/* 16. HOME: card delle sezioni */
+.griglia-card {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background-color: var(--blu);
+  border-radius: var(--angolo);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.card div {
+  padding: 1.25rem;
+}
+
+.card h3 {
+  color: #fff;
+}
+
+.card p {
   margin-bottom: 0;
 }
 
-/* Numero grande per i passi da fare in ordine */
+.card:hover {
+  color: #fff;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(15, 51, 67, 0.2);
+}
+
+.card:hover h3 {
+  color: var(--ottone);
+}
+
+/* La tessera CIE si inclina al passaggio del mouse (solo CSS) */
+.card-inclinata {
+  transition: transform 0.3s;
+}
+
+.card-inclinata:hover {
+  transform: perspective(800px) rotateX(-4deg) rotateY(8deg);
+}
+
+/* 17. STRUMENTI: i tre gradini della CIE */
+.gradini {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gradino {
+  padding: 1.25rem;
+  color: #fff;
+  background-color: var(--blu);
+  border-radius: var(--angolo);
+}
+
+.gradino h3 {
+  color: #fff;
+}
+
+.gradino p {
+  margin-bottom: 0;
+}
+
+/* 18. PASSI NUMERATI */
 .numero {
   font-size: 2.5rem;
   font-weight: 700;
@@ -703,214 +838,36 @@ header {
   border-top: 3px solid var(--ottone);
 }
 
-/* 13. QUIZ */
-.avanzamento {
-  position: sticky;
-  top: 4.25rem;
-  z-index: 5;
-  padding: 1rem 0;
-  background-color: white;
-}
-
-.avanzamento p {
-  margin-bottom: 0.4rem;
-  font-weight: 700;
-}
-
-.progress-bar {
-  background-color: var(--ottone-scuro);
-}
-
-.domanda {
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  background-color: var(--azzurro);
-  border-radius: var(--angolo);
-}
-
-.domanda legend {
-  margin-bottom: 1rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.form-check-input {
-  border-color: #5b6f78;
-}
-
-.form-check-input:checked {
-  background-color: var(--blu);
-  border-color: var(--blu);
-}
-
-/* Ogni risposta è un riquadro grande, facile da toccare */
-.risposta {
-  position: relative;
-  margin-bottom: 0.6rem;
-  padding: 0;
-}
-
-.risposta .form-check-input {
-  position: absolute;
-  top: 1.05rem;
-  left: 1rem;
-  margin: 0;
-}
-
-.risposta .form-check-label {
-  display: block;
-  padding: 0.8rem 1rem 0.8rem 3rem;
-  background-color: white;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.risposta .form-check-label:hover {
-  transform: translateX(6px);
-}
-
-.risposta .form-check-input:checked + .form-check-label {
-  border-color: var(--blu);
-}
-
-#risultato,
-.domanda .esito {
-  max-width: none;
-}
-
-#risultato:not(:empty) {
-  padding: 1.5rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: white;
-  background-color: var(--blu);
-  border-radius: var(--angolo);
-}
-
-/* 14. FONTI */
-.riquadro .h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.fonti-elenco li {
-  margin-bottom: 0.6rem;
-}
-
-.galleria {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-}
-
-.galleria img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-/* 15. PULSANTI E TABELLE (base di Bootstrap, colori nostri) */
-.btn {
-  margin-bottom: 0.5rem;
-  border-width: 2px;
-  border-radius: 12px;
-}
-
-.btn-primary {
-  color: white;
-  background-color: var(--blu);
-  border-color: var(--blu);
-}
-
-.btn-outline-primary {
-  color: var(--blu);
-  background-color: white;
-  border-color: var(--blu);
-}
-
-.btn-primary:hover,
-.btn-outline-primary:hover,
-.btn-check:checked + .btn-outline-primary {
-  color: white;
-  background-color: var(--blu-scuro);
-  border-color: var(--blu-scuro);
-}
-
-.btn-warning {
-  color: var(--blu-scuro);
-  background-color: var(--ottone);
-  border-color: var(--ottone);
-  font-weight: 700;
-}
-
-.btn-warning:disabled {
-  color: var(--blu-scuro);
-  background-color: white;
-  border-color: white;
-}
-
-.btn-warning:hover {
-  color: var(--blu-scuro);
-  background-color: white;
-  border-color: white;
-}
-
-.table {
-  min-width: 640px; /* sul telefono la tabella scorre di lato */
-}
-
-.table th,
-.table td {
-  padding: 0.9rem 1rem;
-}
-
-.table thead th {
-  color: white;
-  background-color: var(--blu);
-}
-
-/* 16. FOOTER */
-.bulma-footer {
+/* 19. FOOTER */
+.piede {
+  margin-top: 3rem;
   padding: 2rem 0;
-  color: white;
-  background-color: var(--blu-scuro);
+  color: #fff;
   font-size: 1rem;
+  background-color: var(--blu-scuro);
 }
 
-.bulma-footer strong,
-.bulma-footer a {
-  color: white;
+.piede p {
+  max-width: none;
+  margin: 0.35rem 0;
 }
 
-.bulma-footer p:last-child {
-  margin-bottom: 0;
+.piede a {
+  color: #fff;
 }
 
-/* 17. SCHERMI LARGHI */
-@media (min-width: 576px) {
-  .griglia-card {
+/* 20. SCHERMI PIÙ LARGHI */
+@media (min-width: 768px) {
+  .sezione {
+    padding: 5rem 0;
+  }
+
+  .due-colonne {
     grid-template-columns: 1fr 1fr;
   }
 
-  .galleria {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  h1 {
-    font-size: 3.25rem;
-  }
-
-  h2 {
-    font-size: 2.4rem;
-  }
-
-  .sezione {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+  .griglia {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
 
   .testata {
@@ -920,9 +877,9 @@ header {
   }
 
   .testata-testo {
-    padding: 2rem 3rem 2rem 2rem;
     max-width: 38rem;
     margin-left: auto;
+    padding: 2rem 3rem 2rem 2rem;
   }
 
   /* Bordo sinistro tondo, come la testa di una chiave */
@@ -943,6 +900,10 @@ header {
   .gradino-3 {
     min-height: 17rem;
   }
+
+  .griglia-card {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (min-width: 992px) {
@@ -953,16 +914,61 @@ header {
   .griglia-card {
     grid-template-columns: repeat(4, 1fr);
   }
+}
 
-  .galleria {
-    grid-template-columns: repeat(7, 1fr);
+/* 21. MENU SU SCHERMI STRETTI */
+@media (max-width: 900px) {
+  .bottone-menu {
+    display: block;
+  }
+
+  .navigazione {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.4rem 0 0.8rem;
+  }
+
+  .navigazione.aperto {
+    display: flex;
+  }
+
+  .navigazione a {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
 }
 
+@media (max-width: 767px) {
+  .testata img {
+    border-radius: 0;
+  }
+}
+
+/* 22. MENO MOVIMENTO, SE RICHIESTO */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* 23. PICCOLE UTILITÀ */
+.mt-2 {
+  margin-top: 1rem;
+}
+
+.mt-3 {
+  margin-top: 2rem;
+}
+
+.h3 {
+  font-size: 1.3rem;
+}
+
+.galleria img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }

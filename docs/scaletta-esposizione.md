@@ -9,7 +9,7 @@ Qui ci sono i punti da toccare, non un testo da leggere. Ognuno li racconta con 
 | 1 | Riva | Argomento, target, vantaggi e rischi | Home | 2:30 | 0:00 - 2:30 |
 | 2 | Bertoletti | SPID, CIE, CNS, servizi e fonti | Strumenti, Servizi, Fonti | 2:30 | 2:30 - 5:00 |
 | 3 | Nania | Truffe e comportamenti sicuri | Sicurezza | 3:00 | 5:00 - 8:00 |
-| 4 | Solonaru | Grafica, librerie e componenti | Home, poi Strumenti | 2:30 | 8:00 - 10:30 |
+| 4 | Solonaru | Grafica e codice | Home, poi Strumenti | 2:30 | 8:00 - 10:30 |
 | 5 | Gagu | Quiz, lavoro di gruppo, IA e chiusura | Quiz, poi README | 2:30 | 10:30 - 13:00 |
 
 Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Così chi espone guarda la classe e non lo schermo.
@@ -72,21 +72,22 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 
 ## 4. Solonaru: come è fatto il sito (2:30)
 
-**Mostra:** la home, poi la carta d'identità che si inclina in Strumenti.
+**Mostra:** la home, poi la pagina Strumenti.
 
 - **Scelte grafiche:** la porta nella serratura richiama il messaggio. Testo a 18px, carattere studiato per chi vede poco, contrasto alto.
-- **Bootstrap:** griglia, schede che si aprono e icone già pronte.
-- **Bulma:** dà l'aspetto al menu, ma non lo fa funzionare. `main.js` aggiunge o toglie la classe `bulma-is-active`.
-- **React Bits:** abbiamo preso cinque idee e scritto versioni corte. Mostrare la tessera: il mouse cambia due variabili CSS e la carta si gira.
-- **`useState`, in una frase:** è la memoria del componente, e quando cambia React ridisegna da solo.
+- **Tre linguaggi:** HTML per la struttura, CSS per l'aspetto, JavaScript per le interazioni.
+- **Niente framework:** li avevamo provati, ma per spiegarli servivano concetti non ancora fatti in classe. Così il codice è tutto nostro e spiegabile.
+- **Il menu:** in `main.js` aggiungiamo o togliamo una classe, e il CSS apre o chiude il menu.
+- **Le domande che si aprono:** usano il tag `<details>` dell'HTML, senza una riga di JavaScript.
+- **Il CSS:** variabili per i colori, flexbox per il menu, grid per le card, una media query per il telefono.
 
 **Passaggio:** "Vediamo se siete stati attenti: Mirko vi fa il quiz."
 
 **Domande possibili**
 
-- *Perché due framework CSS?* Per confrontarli. Per un sito così piccolo ne basterebbe uno.
-- *Perché React, se bastava JavaScript?* Per provare i componenti: si scrivono una volta e si riusano, come la card della home usata quattro volte.
-- *Che cos'è un CDN?* Un server che distribuisce librerie: le carichiamo con un link, senza installarle.
+- *Perché avete tolto le librerie?* Perché ogni riga deve essere spiegabile da noi: meno cose, più sicurezza all'esposizione.
+- *Che cos'è una variabile CSS?* Un valore riutilizzabile, come `--blu`: lo cambi in un punto e cambia tutto il sito.
+- *Che differenza c'è tra HTML, CSS e JavaScript?* HTML è la struttura, CSS l'aspetto, JavaScript il comportamento.
 
 ## 5. Gagu: quiz, lavoro di gruppo e chiusura (2:30)
 
@@ -95,7 +96,7 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 - Compilare il quiz prima, lasciando da fare con la classe solo le domande 2 (lucchetto) e 4 (CNS). Si risponde per alzata di mano.
 - **Codice:** `controllaDomanda` restituisce 1 se la risposta è giusta e 0 se è sbagliata. `calcolaPunteggio` somma i cinque risultati e sceglie il messaggio con `if` ed `else`.
 - **Lavoro di gruppo:** mostrare la tabella del README. Ognuno dice in una frase che cosa ha fatto davvero.
-- **IA:** abbiamo usato Claude e OpenCode per codice, testi e ricerca delle fonti. Argomento, target, messaggio, struttura e librerie li abbiamo scelti noi. Strumenti e prompt sono dichiarati nel README.
+- **IA:** abbiamo usato Claude e OpenCode per codice, testi e ricerca delle fonti. Argomento, target, messaggio, struttura e tecnologie li abbiamo scelti noi. Strumenti e prompt sono dichiarati nel README.
 - **Chiusura:** "Se vi resta una cosa sola, è questa: la vostra identità digitale è come la chiave di casa. Usatela, ma non datela a nessuno."
 
 **Domande possibili**
@@ -119,9 +120,9 @@ Il docente può fare a chiunque domande sia sui contenuti sia sul codice. Ognuno
 ## Prima di iniziare
 
 - [ ] Sito aperto su https://mirkosio.github.io/id-entita-4bi-gruppo2/ e provato sulla rete della scuola
-- [ ] Hotspot del telefono pronto: senza Internet il sito perde quasi tutta la grafica
+- [ ] Nota: senza Internet si perde solo il carattere Atkinson, il sito resta leggibile
 - [ ] README aperto in un'altra scheda
 - [ ] Quiz già compilato, tranne le domande 2 e 4
 - [ ] Due prove complete con il cronometro
 
-Se siete in ritardo, tagliate la seconda domanda del quiz e la tessera che si inclina. Se manca qualcuno, la sua parte passa a chi parla subito prima. Se manca Riva, apre Gagu.
+Se siete in ritardo, tagliate la seconda domanda del quiz e la parte sulla crittografia. Se manca qualcuno, la sua parte passa a chi parla subito prima. Se manca Riva, apre Gagu.

@@ -28,7 +28,7 @@ Anche la grafica segue il target: testo grande, un carattere studiato per chi ve
 | `servizi.html` | INPS, app IO, Fascicolo Sanitario e altri: che cosa fanno e come si entra |
 | `sicurezza.html` | Simulazione di un SMS truffa, password, due passaggi, crittografia, impronta digitale |
 | `quiz.html` | Cinque domande con spiegazioni e punteggio |
-| `fonti.html` | Fonti consultate, crediti delle immagini, librerie |
+| `fonti.html` | Fonti consultate, crediti delle immagini, tecnologie usate |
 
 ## Funzionalità principali
 
@@ -38,21 +38,14 @@ Anche la grafica segue il target: testo grande, un carattere studiato per chi ve
 - **Cursore della password:** fa vedere quanto deve essere lunga, senza scriverne una vera.
 - **Messaggio cifrato:** si decifra una lettera alla volta con il cifrario di Cesare.
 - **Filtro dei servizi:** si sceglie SPID, CIE o CNS e restano in evidenza i servizi che li accettano.
-- **Schede e passi guidati:** un argomento alla volta, invece di una pagina lunga.
+- **Domande che si aprono:** un argomento alla volta, invece di una pagina lunga.
 - **Menu per telefono:** il pulsante con le tre linee apre e chiude il menu.
 
 Il sito non salva e non chiede dati personali.
 
 ## Come è fatto
 
-HTML, CSS e JavaScript in file separati, più alcune librerie caricate da Internet. Non serve installare nulla: basta aprire `index.html` con la connessione attiva.
-
-| Libreria | Per che cosa la usiamo |
-| --- | --- |
-| Bootstrap 5 e Bootstrap Icons | Griglia, schede, tabelle, pulsanti, barra del quiz, domande che si aprono, icone |
-| Bulma 1 | Menu, piè di pagina, etichette dei servizi |
-| React 18 | Quattro componenti interattivi, versioni semplificate di idee di React Bits |
-| Atkinson Hyperlegible | Carattere leggibile |
+HTML, CSS e JavaScript in file separati, senza framework né librerie. Non serve installare nulla: basta aprire `index.html` con un doppio clic. L'unica risorsa esterna è il carattere Atkinson Hyperlegible, caricato da Internet; se non si carica, il sito usa Verdana.
 
 ```
 id-entita-4bi-gruppo2/
@@ -60,11 +53,10 @@ id-entita-4bi-gruppo2/
 |-- sicurezza.html, quiz.html, fonti.html
 |-- css/style.css
 |-- js/main.js          menu
-|-- js/reactbits.js     componenti React
-|-- js/strumenti.js     schede
 |-- js/servizi.js       filtro dei servizi
 |-- js/scenario.js      SMS truffa
 |-- js/serrature.js     porta con due serrature
+|-- js/sicurezza.js     password e messaggio cifrato
 |-- js/quiz.js          quiz
 |-- img/
 |-- docs/traccia.md     consegna del docente
@@ -72,14 +64,14 @@ id-entita-4bi-gruppo2/
 `-- docs/scaletta-esposizione.md
 ```
 
-La [guida al codice](docs/guida-codice.md) spiega che cosa fanno ogni file, ogni funzione e ogni libreria. La consegna è in [docs/traccia.md](docs/traccia.md).
+La [guida al codice](docs/guida-codice.md) spiega che cosa fanno ogni file, ogni funzione e ogni scelta. La consegna è in [docs/traccia.md](docs/traccia.md).
 
 ## Divisione del lavoro
 
 | Componente | Ruolo | Di che cosa si occupa |
 | --- | --- | --- |
 | Mirko Gagu | Sviluppo full-stack con IA | Progettazione, codice e repository |
-| Maxim Solonaru | Sviluppo full-stack con IA | Progettazione, codice e librerie |
+| Maxim Solonaru | Sviluppo full-stack con IA | Progettazione, codice e stile |
 | Mattia Riva | Ideazione | Supporto alle idee: messaggio, esempi e tono |
 | Henry Bertoletti | Ricerca e fonti | Confronto dei testi con le fonti ufficiali |
 | Marco Nania | Test del codice | Prova di link, menu e quiz su computer e telefono |
@@ -98,7 +90,7 @@ Le immagini vengono da Wikimedia Commons, con licenza Creative Commons. Autori e
 
 ## Strumenti di IA
 
-Argomento, target, messaggio, struttura delle pagine e librerie sono scelte del gruppo. L'IA ci ha aiutato a realizzarle.
+Argomento, target, messaggio, struttura delle pagine e tecnologie sono scelte del gruppo. L'IA ci ha aiutato a realizzarle.
 
 | Strumento | Per che cosa |
 | --- | --- |
@@ -109,10 +101,10 @@ Prompt principali:
 
 1. Creare lo scheletro di un sito multipagina in HTML, CSS e JavaScript.
 2. Realizzare il menu a tre linee per il telefono e il foglio di stile.
-3. Completare il sito seguendo la traccia e il nostro brief (`CLAUDE.md`), con Bootstrap, Bulma e React Bits usati in modo semplice da spiegare.
+3. Completare il sito seguendo la traccia e il nostro brief (`CLAUDE.md`), in HTML, CSS e JavaScript puri.
 4. Controllare i contenuti sulle fonti ufficiali e aggiungere immagini libere, senza emoji.
-5. Scrivere una guida che spieghi a tutto il gruppo funzioni e framework.
-6. Rendere la grafica meno lineare: più immagini, più interazioni e più React Bits, con codice facile da spiegare e fonti più compatte.
+5. Scrivere una guida che spieghi a tutto il gruppo funzioni e scelte.
+6. Semplificare il codice togliendo i framework, così da poterlo spiegare con le competenze della classe.
 
 ## Prima della consegna
 

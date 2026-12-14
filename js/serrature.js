@@ -4,17 +4,14 @@
 let haPassword = document.getElementById("ha-password");
 let haCodice = document.getElementById("ha-codice");
 let porta = document.getElementById("porta");
-let iconaPorta = document.getElementById("icona-porta");
 let testoPorta = document.getElementById("testo-porta");
 
 function controllaPorta() {
   if (haPassword.checked && haCodice.checked) {
-    porta.className = "porta porta-aperta";
-    iconaPorta.className = "bi bi-door-open-fill";
+    porta.classList.add("porta-aperta");
     testoPorta.textContent = "Porta aperta: il ladro è entrato. Per questo il codice non si dice a nessuno.";
   } else {
-    porta.className = "porta";
-    iconaPorta.className = "bi bi-door-closed-fill";
+    porta.classList.remove("porta-aperta");
 
     if (haPassword.checked) {
       testoPorta.textContent = "Porta chiusa: ha la password, ma senza il codice resta fuori.";
