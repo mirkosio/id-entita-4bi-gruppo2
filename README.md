@@ -5,6 +5,8 @@
 Progetto di Educazione Civica e TPSIT, ITI Marconi di Dalmine\
 Gruppo 2, classe 4Bi: Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henry Bertoletti.
 
+**Sito online:** [mirkosio.github.io/id-entita-4bi-gruppo2](https://mirkosio.github.io/id-entita-4bi-gruppo2/)
+
 ## Le nostre scelte
 
 | Scelta | Che cosa abbiamo deciso | Perché |

@@ -224,10 +224,10 @@ Prese:
 - target: chi usa SPID, CIE o CNS per la prima volta, soprattutto adulti e anziani;
 - interattività: quiz e simulazione dell'SMS truffa;
 - librerie: Bootstrap, Bulma e React Bits;
-- la pagina servizi resta separata da strumenti.
+- la pagina servizi resta separata da strumenti;
+- il sito è pubblicato su GitHub Pages dal branch `main`: ogni push aggiorna anche https://mirkosio.github.io/id-entita-4bi-gruppo2/
 
 Aperte:
-- se pubblicare su GitHub Pages;
 - chi presenta quale parte all'esposizione.
 
 ## Cose da non dare per scontato
