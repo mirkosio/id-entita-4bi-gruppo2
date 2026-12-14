@@ -786,7 +786,7 @@ summary:focus-visible {
 .card {
   display: block;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(15, 51, 67, 0.12);
+  box-shadow: 0 8px 22px rgba(15, 51, 67, 0.16);
   color: #fff;
   text-decoration: none;
   background-color: var(--blu);
