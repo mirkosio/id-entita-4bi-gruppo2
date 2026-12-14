@@ -8,7 +8,7 @@ Questa guida serve a noi del gruppo: spiega che cosa fa ogni parte del sito e co
 - Tutte usano lo stesso foglio di stile, `css/style.css`.
 - Il JavaScript è diviso in sei file piccoli, uno per funzione.
 - Non ci sono framework né librerie: solo HTML, CSS e JavaScript.
-- L'unica risorsa esterna è il carattere Atkinson Hyperlegible, caricato da Internet. Se manca, il sito usa Verdana e resta leggibile.
+- Il carattere Atkinson Hyperlegible è salvato nella cartella `fonts/`: il sito funziona anche senza Internet (se manca, usa Verdana).
 
 | File | Che cosa fa | Pagina |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ Erano stati provati, ma per spiegarli servivano concetti che non abbiamo ancora 
 `===` controlla che siano uguali sia il valore sia il tipo. `5 === "5"` è falso.
 
 **Che cosa succede senza Internet?**
-Si perde solo il carattere Atkinson: il resto, CSS e JavaScript compresi, è nel repository. Il sito resta leggibile con Verdana.
+Nulla: il carattere è nella cartella `fonts/`, e CSS e JavaScript sono nel repository. Il sito funziona anche offline.
 
 **Il cursore della password è pericoloso?**
 No. Non c'è nessun campo in cui scrivere: si sceglie solo un numero da 4 a 20.

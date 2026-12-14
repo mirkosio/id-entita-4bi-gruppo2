@@ -124,13 +124,13 @@ Il sito è completo e funzionante (14 dicembre 2026):
 - `docs/guida-codice.md` spiega al gruppo funzioni e scelte. Va aggiornata insieme al codice;
 - `docs/scaletta-esposizione.md` divide l'esposizione tra i cinque componenti.
 
-Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova su un telefono vero, prova dell'esposizione. La lista è in fondo al `README.md`.
+Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova sul computer (anche con la finestra stretta), prova dell'esposizione. La lista è in fondo al `README.md`.
 
 ## Tecnologie usate
 
 Nessun framework e nessuna libreria: il sito è fatto con HTML, CSS e JavaScript puri, in file separati. Si apre con un doppio clic su `index.html`, senza installare nulla.
 
-L'unica risorsa esterna è il carattere Atkinson Hyperlegible, caricato da jsDelivr con un tag `<link>`; se non si carica, il sito usa Verdana.
+L'unica risorsa esterna è stata il carattere Atkinson Hyperlegible, ora salvato nella cartella `fonts/`: il sito funziona anche senza Internet (se il carattere manca, usa Verdana).
 
 Cose da ricordare:
 - il nostro stile sta tutto in `css/style.css`;

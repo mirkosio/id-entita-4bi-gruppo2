@@ -120,7 +120,7 @@ Il docente può fare a chiunque domande sia sui contenuti sia sul codice. Ognuno
 ## Prima di iniziare
 
 - [ ] Sito aperto su https://mirkosio.github.io/id-entita-4bi-gruppo2/ e provato sulla rete della scuola
-- [ ] Nota: senza Internet si perde solo il carattere Atkinson, il sito resta leggibile
+- [ ] Nota: il sito funziona anche senza Internet (il carattere è nella cartella fonts/)
 - [ ] README aperto in un'altra scheda
 - [ ] Quiz già compilato, tranne le domande 2 e 4
 - [ ] Due prove complete con il cronometro

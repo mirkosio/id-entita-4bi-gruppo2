@@ -45,7 +45,7 @@ Il sito non salva e non chiede dati personali.
 
 ## Come è fatto
 
-HTML, CSS e JavaScript in file separati, senza framework né librerie. Non serve installare nulla: basta aprire `index.html` con un doppio clic. L'unica risorsa esterna è il carattere Atkinson Hyperlegible, caricato da Internet; se non si carica, il sito usa Verdana.
+HTML, CSS e JavaScript in file separati, senza framework né librerie. Non serve installare nulla: basta aprire `index.html` con un doppio clic. Funziona anche senza Internet: il carattere Atkinson Hyperlegible è salvato nella cartella `fonts/`.
 
 ```
 id-entita-4bi-gruppo2/
@@ -74,7 +74,7 @@ La [guida al codice](docs/guida-codice.md) spiega che cosa fanno ogni file, ogni
 | Maxim Solonaru | Sviluppo full-stack con IA | Progettazione, codice e stile |
 | Mattia Riva | Ideazione | Supporto alle idee: messaggio, esempi e tono |
 | Henry Bertoletti | Ricerca e fonti | Confronto dei testi con le fonti ufficiali |
-| Marco Nania | Test del codice | Prova di link, menu e quiz su computer e telefono |
+| Marco Nania | Test del codice | Prova di link, menu e quiz sul computer |
 
 ## Fonti
 
@@ -109,7 +109,7 @@ Prompt principali:
 ## Prima della consegna
 
 - [ ] Testi riletti e confrontati con le fonti (Bertoletti)
-- [ ] Link, menu e quiz provati su computer e telefono (Nania)
+- [ ] Link, menu e quiz provati sul computer (Nania)
 - [ ] Guida al codice letta da tutti
 - [ ] Repository accessibile al docente
 - [ ] Esposizione provata a tempo, 10-15 minuti, con interventi di tutti

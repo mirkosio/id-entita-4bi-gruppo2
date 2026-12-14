@@ -1,3 +1,20 @@
+/* 0. CARATTERE: Atkinson Hyperlegible, salvato nella cartella fonts/ */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+
 /* ID-Entità: stile del sito.
    Nessun framework: solo CSS nostro, organizzato in parti numerate. */
 
@@ -518,6 +535,11 @@ summary:focus-visible {
 .filtro:has(input:checked) {
   color: #fff;
   background-color: var(--blu);
+}
+
+.filtro:focus-within {
+  outline: 3px solid var(--ottone-scuro);
+  outline-offset: 3px;
 }
 
 .servizio {
