@@ -285,7 +285,9 @@ summary:focus-visible {
 .foto {
   width: 100%;
   object-fit: cover;
+  border: 1px solid rgba(15, 51, 67, 0.1);
   border-radius: var(--angolo);
+  box-shadow: 0 8px 22px rgba(15, 51, 67, 0.18);
 }
 
 .foto-larga {
@@ -317,6 +319,7 @@ summary:focus-visible {
   background-color: #fff;
   border: 1px solid var(--bordo);
   border-radius: var(--angolo);
+  box-shadow: 0 4px 14px rgba(15, 51, 67, 0.08);
 }
 
 .riquadro p:last-child,
@@ -780,6 +783,7 @@ summary:focus-visible {
 .card {
   display: block;
   overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 51, 67, 0.12);
   color: #fff;
   text-decoration: none;
   background-color: var(--blu);
@@ -819,11 +823,12 @@ summary:focus-visible {
 
 /* La tessera CIE si inclina al passaggio del mouse (solo CSS) */
 .card-inclinata {
-  transition: transform 0.3s;
+  transition: box-shadow 0.3s;
+  box-shadow: 0 10px 26px rgba(15, 51, 67, 0.28);
 }
 
 .card-inclinata:hover {
-  transform: perspective(800px) rotateX(-4deg) rotateY(8deg);
+  box-shadow: 0 16px 36px rgba(15, 51, 67, 0.38);
 }
 
 /* 17. STRUMENTI: i tre gradini della CIE */
