@@ -11,7 +11,7 @@ Brief completo del progetto ID-Entità, scritto per Claude Code.
 | --- | --- |
 | Nome del sito | ID-Entità |
 | Sottotitolo | La tua identità digitale tra SPID, CIE, CNS e sicurezza online |
-| Tipo | Sito statico multipagina in HTML, CSS e JavaScript |
+| Tipo | Sito statico multipagina in HTML, CSS e JavaScript, con librerie caricate da CDN |
 | Lingua | Italiano (interfaccia, testi, commenti del codice, nomi delle variabili) |
 | Scuola | ITI Marconi, Dalmine (BG) |
 | Classe | 4Bi |
@@ -96,16 +96,16 @@ Trasversale: collaborazione, contributo individuale, uso consapevole e dichiarat
 - **Tono**: semplice, rassicurante, concreto. Frasi brevi, esempi reali, niente gergo inutile.
 - **Azione finale**: il visitatore capisce quale strumento gli serve, come proteggere gli accessi e cosa fare davanti a un messaggio sospetto. Il quiz verifica questo.
 
-## Mappa delle pagine e contenuti previsti
+## Mappa delle pagine e contenuti
 
 | File | Contenuto |
 | --- | --- |
-| `index.html` | Introduzione: cos'è l'identità digitale, perché conta, card verso le sezioni, "da dove iniziare" |
-| `strumenti.html` | SPID, CIE e CNS: cosa sono, come si ottengono, cosa serve, tabella comparativa |
+| `index.html` | Introduzione: cos'è l'identità digitale, vantaggi e rischi, "da dove iniziare", card verso le sezioni |
+| `strumenti.html` | SPID, CIE e CNS: cosa sono, come si ottengono, cosa serve, tabella comparativa, novità (IT-Wallet) |
 | `servizi.html` | INPS, app IO, Fascicolo Sanitario Elettronico, Agenzia delle Entrate, ANPR, PagoPA, scuola, Comune, banche e quale identità accettano |
-| `sicurezza.html` | Password, verifica in due passaggi, phishing con scenario realistico, crittografia con FAQ, impronta digitale |
+| `sicurezza.html` | Simulazione di un SMS truffa, password, verifica in due passaggi, crittografia con FAQ, impronta digitale, cosa fare dopo una truffa |
 | `quiz.html` | Cinque domande a risposta singola, punteggio finale e messaggio in base al risultato |
-| `fonti.html` | Fonti istituzionali consultate, con nota su fatti e opinioni |
+| `fonti.html` | Fonti istituzionali consultate, nota su fatti e opinioni, crediti di immagini e librerie |
 
 Dettagli già decisi per i contenuti:
 - Nella pagina strumenti, per ogni strumento: cos'è, come si ottiene, cosa serve, punti di forza, attenzione.
@@ -115,13 +115,35 @@ Dettagli già decisi per i contenuti:
 
 ## Stato attuale del repository
 
-Il repository contiene solo lo scheletro:
-- le 6 pagine HTML hanno `head`, menu di navigazione tra le pagine, `<main>` vuoto (con un commento che indica cosa andrà scritto) e footer vuoto;
-- `css/style.css`, `js/main.js` e `js/quiz.js` sono **vuoti** (0 byte);
-- `img/` esiste ma è vuota (con un `.gitkeep`);
-- `README.md` contiene il piano del progetto.
+Il sito è completo e funzionante (14 dicembre 2026):
+- le 6 pagine HTML hanno testi, menu e footer. Menu e footer sono ripetuti in ogni pagina: una modifica va fatta in tutte e sei;
+- `css/style.css` contiene tutto il nostro stile, diviso in parti numerate;
+- `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/reactbits.js` le card della home;
+- `img/` contiene cinque immagini con licenza Creative Commons, citate in `fonti.html`;
+- `docs/traccia.md` è la consegna originale del docente;
+- `docs/guida-codice.md` spiega al gruppo funzioni e librerie. Va aggiornata insieme al codice.
 
-Conseguenza: **non dare per scontato che esista già stile o JavaScript**. Se ne hai bisogno, va scritto da zero.
+Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova su un telefono vero, prova dell'esposizione. La lista è in fondo al `README.md`.
+
+## Librerie usate
+
+Si caricano da jsDelivr con un tag nell'HTML. Non ci sono npm, build o JSX: il sito si apre con un doppio clic su `index.html`, con la connessione attiva.
+
+| Libreria | Versione | Solo per |
+| --- | --- | --- |
+| Bulma | 1.0.4, versione con prefisso `bulma-` | Menu e footer |
+| Bootstrap | 5.3.9 | Griglia, tabelle, pulsanti, risposte del quiz, FAQ a comparsa |
+| React | 18.3.1 | Far funzionare React Bits |
+| React Bits | `SpotlightCard`, versione semplice del 2025 | Le quattro card della home |
+| Atkinson Hyperlegible | 5.3.1 | Carattere del sito |
+
+Cose da ricordare:
+- l'ordine nell'HTML è Bulma, Bootstrap, `style.css`: il nostro stile deve restare ultimo;
+- le classi di Bulma hanno il prefisso `bulma-` perché altrimenti si confondono con quelle di Bootstrap;
+- `data-bulma-theme="light"` nel tag `html` serve: senza, in modalità scura i testi in grassetto diventano illeggibili;
+- Bulma toglie simboli e numeri dagli elenchi, `style.css` li rimette;
+- se si cambia la versione di una libreria va aggiornato anche l'attributo `integrity`, altrimenti il browser la blocca;
+- la versione attuale di `SpotlightCard` sul sito di React Bits è molto più lunga: non sostituire la nostra, che sappiamo spiegare.
 
 ## Livello della classe e vincoli didattici
 
@@ -137,19 +159,19 @@ Cosa **non** hanno fatto: array, oggetti, cicli, `createElement`/`appendChild`, 
 
 Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e mai come colonna portante. Meglio evitare: array, cicli, oggetti, `localStorage`, JSON, `fetch`, moduli. Se una funzionalità li richiede, scegli una soluzione più semplice.
 
-**Framework**: il docente ha detto che si possono usare anche framework, purché il gruppo sappia spiegarli in linea generale. Quindi non è vietato nulla, ma la scelta predefinita resta HTML/CSS/JS puri, perché è ciò che la classe sa difendere meglio all'esposizione. Se proponi un framework o una libreria, spiega in poche righe cosa fa, perché conviene e cosa dovremmo saper dire al docente.
+**Framework**: il docente ha detto che si possono usare anche framework, purché il gruppo sappia spiegarli in linea generale. Il gruppo ha scelto Bootstrap, Bulma e React Bits, ognuno con un compito semplice (vedi "Librerie usate"). Non aggiungerne altri senza chiedere e non estendere React oltre le card della home. Ogni novità va spiegata in poche righe nella guida al codice: cosa fa, perché conviene e cosa dire al docente.
 
 ## Convenzioni del gruppo
 
 - Tutto in italiano: testi del sito, commenti nel codice, nomi delle variabili e delle funzioni (es. `punteggio`, `menu`, `domanda`).
 - Commenti brevi in italiano su ogni blocco JavaScript, così ogni componente può spiegarlo.
-- Niente separatori a pallino (`·`) nei testi o nei titoli.
+- Niente separatori a pallino nei testi, nei titoli o nel footer.
 - Niente emoji nei contenuti del sito e nella documentazione.
 - Niente estetica "da AI": niente gradienti esagerati, vetro, testi generici da marketing. Stile pulito, leggibile, adatto a un pubblico ampio.
 - Font di base grande (18px circa), buon contrasto, link chiari, `alt` per le immagini.
 - Nomi dei file in minuscolo, senza spazi.
 - Commit in italiano, brevi e descrittivi.
-- Un solo foglio di stile `css/style.css`; JavaScript in `js/main.js` (menu) e `js/quiz.js` (quiz).
+- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `main.js` (menu), `quiz.js` (quiz), `scenario.js` (simulazione), `reactbits.js` (card).
 
 ## Regole sui contenuti
 
@@ -158,11 +180,19 @@ Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e m
 - Distingui i fatti dalle opinioni e dai consigli pratici.
 - Vantaggi e rischi dell'identità digitale devono essere entrambi presenti.
 - Non inserire form che chiedono password, credenziali o dati personali reali.
-- Non usare immagini che non abbiamo.
+- Usare solo immagini con licenza libera, salvate in `img/` e con autore e licenza in `fonti.html`.
 
 ## Divisione del lavoro e tempi
 
-5 componenti. Ruoli ancora da assegnare: ricerca contenuti, HTML, CSS, quiz JavaScript, test e verifica, esposizione.
+| Componente | Ruolo |
+| --- | --- |
+| Mirko Gagu | Sviluppo full-stack con IA |
+| Maxim Solonaru | Sviluppo full-stack con IA |
+| Mattia Riva | Ideazione: messaggio, esempi e tono |
+| Henry Bertoletti | Ricerca e fonti |
+| Marco Nania | Test del codice |
+
+All'esposizione intervengono tutti.
 
 Tempi previsti: 3-4 giorni.
 - Giorno 1: decisioni (target, messaggio, struttura) e ricerca.
@@ -174,7 +204,7 @@ Non è garantito che tutti lavorino da casa: il progetto deve restare semplice e
 
 ## Uso dell'IA e trasparenza
 
-L'IA è consentita come supporto. Nel README vanno dichiarati gli strumenti usati e i prompt principali. Già dichiarati: OpenCode con modello SubQ Savant. Se Claude Code viene usato davvero, va aggiunto nel README con i prompt principali.
+L'IA è consentita come supporto. Nel README vanno dichiarati gli strumenti usati e i prompt principali. Già dichiarati: Claude (Claude Code) e OpenCode con modello SubQ Savant. Se si usa un altro strumento, va aggiunto.
 
 Regola d'oro: pubblicare solo ciò che si è in grado di spiegare. Nessun componente deve consegnare codice che non capisce.
 
@@ -184,29 +214,30 @@ Regola d'oro: pubblicare solo ciò che si è in grado di spiegare. Nessun compon
 - Preferisci la soluzione più semplice che funziona e che sia spiegabile.
 - Scrivi codice commentato in italiano, con nomi chiari.
 - Se aggiungi una cosa che la classe non ha studiato, spiega in 2-3 righe cosa fa e come lo diremmo al docente.
-- Mantieni aggiornato il README quando una decisione cambia.
+- Mantieni aggiornati il README, la guida al codice e questo file quando una decisione cambia.
 - Alla fine di ogni modifica: controlla i link interni, verifica che le pagine si aprano e che il quiz funzioni.
 - Se un requisito è ambiguo, chiedi invece di inventare.
 
-## Decisioni ancora aperte
+## Decisioni prese e aperte
 
-- Target fine (quanto specifico) e tono definitivo.
-- Quale funzionalità interattiva oltre al quiz (o se basta il quiz).
-- Se usare un framework (per ora no) e se pubblicare su GitHub Pages.
-- Divisione del lavoro tra i 5 componenti.
-- Immagini da usare (per ora la cartella è vuota).
-- Se la pagina servizi resta separata o viene unita a strumenti.
+Prese:
+- target: chi usa SPID, CIE o CNS per la prima volta, soprattutto adulti e anziani;
+- interattività: quiz e simulazione dell'SMS truffa;
+- librerie: Bootstrap, Bulma e React Bits;
+- la pagina servizi resta separata da strumenti.
+
+Aperte:
+- se pubblicare su GitHub Pages;
+- chi presenta quale parte all'esposizione.
 
 ## Cose da non dare per scontato
 
 - Non assumere che il gruppo conosca array, cicli, oggetti, `localStorage`, `fetch` o i moduli.
 - Non assumere che il sito sia in inglese: è tutto in italiano.
-- Non assumere che si possa usare React o strumenti di build: il repo non ne ha e il gruppo non li ha mai usati.
-- Non assumere che esistano già CSS o JS: sono vuoti.
-- Non assumere che le informazioni sui servizi pubblici siano aggiornate: vanno verificate sulle fonti.
+- Non assumere che si possano usare JSX, npm o strumenti di build: il repo non ne ha e il gruppo non li ha mai usati.
+- Non assumere che le informazioni sui servizi pubblici siano ancora aggiornate: sono state controllate il 14 dicembre 2026 e vanno riverificate sulle fonti.
 - Non assumere che tutti i 5 componenti siano disponibili contemporaneamente.
-- Non assumere che le immagini esistano.
-- Non assumere che la struttura delle pagine sia definitiva: è uno scheletro da riempire.
+- Non assumere che si possa cambiare la struttura delle pagine senza chiedere: il gruppo la sta studiando per l'esposizione.
 
 ## Link utili
 
@@ -214,7 +245,7 @@ Regola d'oro: pubblicare solo ciò che si è in grado di spiegare. Nessun compon
 - AGID: https://www.agid.gov.it
 - SPID: https://www.spid.gov.it
 - CIE: https://www.cartaidentita.interno.gov.it
-- App IO: https://www.io.italia.it
+- App IO: https://ioapp.it
 - INPS: https://www.inps.it
 - Garante Privacy: https://www.garanteprivacy.it
 - Polizia di Stato: https://www.poliziadistato.it
