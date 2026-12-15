@@ -64,7 +64,7 @@ function calcolaPunteggio() {
     "Post, commenti, ricerche e iscrizioni lasciano tracce che possono restare a lungo.");
 
   let messaggio;
-  if (punteggio == 5) {
+  if (punteggio === 5) {
     messaggio = "Ottimo: sai custodire bene la tua chiave digitale.";
   } else if (punteggio >= 3) {
     messaggio = "Buon risultato. Rileggi le spiegazioni delle risposte sbagliate.";
