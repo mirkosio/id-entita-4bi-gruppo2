@@ -68,9 +68,9 @@ Il menu passa al pulsante "Menu" sotto i 900px: è la misura scritta nella media
 
 1. `document.getElementById` trova il pulsante e il menu.
 2. `addEventListener("click", apriChiudiMenu)` vuol dire: quando si clicca, esegui quella funzione.
-3. La funzione controlla con `classList.contains` se il menu ha la classe `aperto`.
-4. Se ce l'ha, la toglie e il menu si chiude. Altrimenti la aggiunge e il menu si apre.
-5. `setAttribute("aria-expanded", ...)` aggiorna l'informazione per i lettori di schermo.
+3. La variabile `menuAperto` vale `true` o `false` e ricorda se il menu è aperto (come `inChiaro` in `sicurezza.js`).
+4. Se il menu è aperto, `classList.remove` toglie la classe `aperto` e il menu si chiude. Altrimenti `classList.add` la aggiunge e il menu si apre. Poi la variabile cambia valore.
+5. `setAttribute("aria-expanded", menuAperto)` scrive nell'HTML se il menu è aperto: serve ai lettori di schermo, per chi non vede.
 
 Il JavaScript quindi non disegna nulla: aggiunge o toglie una classe, e il CSS fa il resto.
 
@@ -82,7 +82,9 @@ Il JavaScript quindi non disegna nulla: aggiunge o toglie una classe, e il CSS f
 - Scrive la spiegazione sotto la domanda, con `textContent`.
 - Restituisce `1` se è giusta e `0` se è sbagliata, con `return`.
 
-**`aggiornaBarra()`** parte a ogni risposta. `document.querySelectorAll("#modulo-quiz input:checked").length` conta le risposte selezionate. Le domande sono 5, quindi ognuna allunga la barra del 20%.
+**`domandaRisposta(idA, idB, idC)`** guarda le tre risposte di una domanda con `.checked`. Con `||` ("oppure") basta che una sia selezionata: restituisce `1`, altrimenti `0`.
+
+**`aggiornaBarra()`** parte a ogni risposta. Chiama `domandaRisposta` cinque volte e somma i risultati nella variabile `date`. Le domande sono 5, quindi ognuna allunga la barra del 20%: `barra.style.width = (date * 20) + "%"`.
 
 **`calcolaPunteggio(evento)`** parte quando si preme "Controlla le risposte".
 
@@ -90,7 +92,9 @@ Il JavaScript quindi non disegna nulla: aggiunge o toglie una classe, e il CSS f
 - Chiama `controllaDomanda` cinque volte e somma i risultati in `punteggio`.
 - Con `if`, `else if` ed `else` sceglie il messaggio finale.
 
-**`ricomincia()`** cancella spiegazioni e punteggio.
+- `risultato.focus()` porta la pagina sul punteggio, così si vede subito.
+
+**`ricomincia()`** cancella spiegazioni, punteggio e barra. Le risposte le toglie il browser da solo, perché il pulsante è di tipo `reset`.
 
 Se manca una risposta il quiz non parte: ci pensa l'attributo `required` nell'HTML, senza JavaScript.
 
@@ -119,6 +123,22 @@ Se manca una risposta il quiz non parte: ci pensa l'attributo `required` nell'HT
 - Un `if / else if / else` sceglie il messaggio e il colore in base alla lunghezza.
 - Per il messaggio cifrato c'è una variabile `inChiaro` che vale `true` o `false`: il pulsante la cambia e un `if/else` sceglie il testo da mostrare.
 
+### Le poche cose che non abbiamo fatto in classe
+
+Tutto il resto usa variabili, `if/else`, funzioni con parametri e `return`, `getElementById`, `textContent`, `classList`, `addEventListener` e `.checked`. Queste sono le uniche eccezioni, ognuna in una riga:
+
+| Dove | Cosa | Come spiegarlo |
+| --- | --- | --- |
+| `quiz.js` | `evento.preventDefault()` | Un modulo inviato ricarica la pagina e cancella tutto: questa riga lo impedisce. |
+| `quiz.js` | `risultato.focus()` | Sposta la pagina sul punteggio. |
+| `quiz.js`, `sicurezza.js` | `className = "..."` | Come `classList`, ma sostituisce tutte le classi in una volta. |
+| `quiz.js` | `style.width` | Cambia una proprietà CSS dal JavaScript. |
+| `sicurezza.js` | `Number(cursore.value)` | Il valore di un input è testo ("12"): lo trasforma nel numero 12. |
+| `sicurezza.js` | `"*".repeat(lunghezza)` | Ripete l'asterisco tante volte: `"*".repeat(3)` è `"***"`. |
+| `main.js` | `setAttribute("aria-expanded", ...)` | Cambia un attributo dell'HTML, per i lettori di schermo. |
+
+Gli eventi usati sono cinque: `click` (pulsante), `change` (casella o risposta scelta), `input` (cursore che si muove), `submit` e `reset` (pulsanti del modulo).
+
 ## Domande che il docente potrebbe fare
 
 **Perché niente framework?**
@@ -128,7 +148,7 @@ Erano stati provati, ma per spiegarli servivano concetti che non abbiamo ancora 
 `textContent` scrive solo testo. `innerHTML` interpreta anche i tag, quindi è più rischioso se il testo arriva da un utente.
 
 **Che differenza c'è tra `==` e `===`?**
-`===` controlla che siano uguali sia il valore sia il tipo. `5 === "5"` è falso.
+`==` confronta solo il valore, `===` anche il tipo: `5 == "5"` è vero, `5 === "5"` è falso. Nel quiz usiamo `==`, quello visto in classe: `punteggio` è sempre un numero, quindi il risultato è lo stesso.
 
 **Che cosa succede senza Internet?**
 Nulla: il carattere è nella cartella `fonts/`, e CSS e JavaScript sono nel repository. Il sito funziona anche offline.
