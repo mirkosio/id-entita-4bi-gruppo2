@@ -1,27 +1,21 @@
-// PASSWORD E MESSAGGIO CIFRATO (pagina Sicurezza)
+// Pagina Sicurezza: il cursore della password e il messaggio cifrato.
 
 
-// 1. PASSWORD: il cursore sceglie solo la lunghezza, non si scrive nessuna password vera.
+// --- Cursore della password ---
+// Si sceglie solo quanto è lunga, non si scrive nessuna password vera.
 
-// Prendo dalla pagina il cursore e i tre testi da aggiornare
 let cursore = document.getElementById("lunghezza");
 let lunghezzaTesto = document.getElementById("lunghezza-testo");
 let passwordFinta = document.getElementById("password-finta");
 let consiglio = document.getElementById("messaggio-password");
 
-// Parte a ogni movimento del cursore
 function aggiornaPassword() {
-  // Il valore di un input arriva come testo ("12"):
-  // Number() lo trasforma in numero (12) per poterlo confrontare.
+  // il valore del cursore arriva come testo ("12"), Number() lo fa diventare un numero
   let lunghezza = Number(cursore.value);
 
   lunghezzaTesto.textContent = lunghezza + " caratteri";
+  passwordFinta.textContent = "*".repeat(lunghezza); // es. "*".repeat(3) scrive "***"
 
-  // repeat() ripete il simbolo tante volte quanto vale lunghezza:
-  // "*".repeat(5) diventa "*****"
-  passwordFinta.textContent = "*".repeat(lunghezza);
-
-  // Il consiglio cambia in base alla lunghezza
   if (lunghezza >= 15) {
     consiglio.textContent = "Bene: il Garante Privacy consiglia almeno 8 caratteri, meglio intorno ai 15.";
     consiglio.className = "esito esito-giusto";
@@ -34,22 +28,17 @@ function aggiornaPassword() {
   }
 }
 
-// "input" scatta mentre si sposta il cursore
-cursore.addEventListener("input", aggiornaPassword);
-
-// La chiamo una volta subito, così il consiglio compare già all'apertura della pagina
-aggiornaPassword();
+cursore.addEventListener("input", aggiornaPassword); // "input" = mentre si sposta il cursore
+aggiornaPassword(); // la chiamiamo subito, così il consiglio c'è già quando si apre la pagina
 
 
-// 2. MESSAGGIO CIFRATO: un clic passa dal testo cifrato a quello in chiaro.
-// I due testi sono già scritti: il JavaScript non cifra nulla, li scambia.
-// (Ogni lettera è spostata di 3 posti: C diventa F, I diventa L ... è il cifrario di Cesare.)
+// --- Messaggio cifrato ---
+// Ogni lettera è spostata di 3 nell'alfabeto (C diventa F, I diventa L...).
+// Il JS non cifra niente: i due testi sono già scritti, li scambia e basta.
 
 let paragrafo = document.getElementById("messaggio-cifrato");
 let pulsanteChiave = document.getElementById("pulsante-chiave");
-
-// Variabile che ricorda cosa si vede ora: false = cifrato, true = in chiaro
-let inChiaro = false;
+let inChiaro = false; // false = si vede il testo cifrato
 
 function cambiaMessaggio() {
   if (inChiaro) {

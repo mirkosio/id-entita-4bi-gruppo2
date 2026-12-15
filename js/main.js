@@ -1,16 +1,10 @@
-// MENU PER TELEFONO E TABLET (usato in tutte e sei le pagine)
-// Il pulsante "Menu" compare solo sugli schermi stretti (vedi style.css).
-// Il JavaScript non disegna nulla: aggiunge o toglie la classe "aperto".
-// È il CSS a mostrare il menu quando ha la classe "aperto".
+// Menu per il telefono: il pulsante "Menu" si vede solo quando lo schermo è stretto.
+// Il JS aggiunge o toglie la classe "aperto", poi è il CSS che mostra il menu.
 
-// Prendo dalla pagina il pulsante e il menu
 let bottoneMenu = document.getElementById("bottone-menu");
 let menu = document.getElementById("menu");
+let menuAperto = false; // all'inizio il menu è chiuso
 
-// Variabile che ricorda se il menu è aperto (true) o chiuso (false)
-let menuAperto = false;
-
-// Apre il menu se è chiuso, lo chiude se è aperto
 function apriChiudiMenu() {
   if (menuAperto) {
     menu.classList.remove("aperto");
@@ -20,10 +14,8 @@ function apriChiudiMenu() {
     menuAperto = true;
   }
 
-  // aria-expanded serve ai lettori di schermo (per chi non vede):
-  // dice se il menu è aperto o chiuso. Gli diamo il valore della variabile.
+  // serve a chi usa il lettore di schermo, per sapere se il menu è aperto
   bottoneMenu.setAttribute("aria-expanded", menuAperto);
 }
 
-// Quando si clicca il pulsante parte la funzione
 bottoneMenu.addEventListener("click", apriChiudiMenu);

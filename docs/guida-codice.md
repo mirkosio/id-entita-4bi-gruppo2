@@ -92,8 +92,6 @@ Il JavaScript quindi non disegna nulla: aggiunge o toglie una classe, e il CSS f
 - Chiama `controllaDomanda` cinque volte e somma i risultati in `punteggio`.
 - Con `if`, `else if` ed `else` sceglie il messaggio finale.
 
-- `risultato.focus()` porta la pagina sul punteggio, così si vede subito.
-
 **`ricomincia()`** cancella spiegazioni, punteggio e barra. Le risposte le toglie il browser da solo, perché il pulsante è di tipo `reset`.
 
 Se manca una risposta il quiz non parte: ci pensa l'attributo `required` nell'HTML, senza JavaScript.
@@ -130,7 +128,6 @@ Tutto il resto usa variabili, `if/else`, funzioni con parametri e `return`, `get
 | Dove | Cosa | Come spiegarlo |
 | --- | --- | --- |
 | `quiz.js` | `evento.preventDefault()` | Un modulo inviato ricarica la pagina e cancella tutto: questa riga lo impedisce. |
-| `quiz.js` | `risultato.focus()` | Sposta la pagina sul punteggio. |
 | `quiz.js`, `sicurezza.js` | `className = "..."` | Come `classList`, ma sostituisce tutte le classi in una volta. |
 | `quiz.js` | `style.width` | Cambia una proprietà CSS dal JavaScript. |
 | `sicurezza.js` | `Number(cursore.value)` | Il valore di un input è testo ("12"): lo trasforma nel numero 12. |
