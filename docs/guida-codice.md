@@ -35,8 +35,7 @@ Attributi da saper spiegare:
 | Attributo | A che cosa serve |
 | --- | --- |
 | `alt` | Descrive l'immagine a chi non la vede |
-| `aria-label` | Dà un nome a un pulsante che non contiene testo chiaro |
-| `aria-expanded` | Dice ai lettori di schermo se il menu è aperto |
+| `aria-label` | Dà un nome a una parte della pagina, per esempio al menu ("Menu principale") o ai filtri dei servizi |
 | `aria-current="page"` | Indica la pagina in cui ci troviamo |
 | `role="status"` | Fa leggere ad alta voce il risultato quando cambia |
 | `loading="lazy"` | Carica l'immagine solo quando serve |
@@ -53,11 +52,9 @@ Il file `css/style.css` è diviso in parti numerate.
 - **Flexbox:** mette in fila gli elementi, per esempio i link del menu (`.navigazione`).
 - **Grid:** dispone le card e i riquadri (`.griglia`, `.due-colonne`).
 - **Position sticky:** tiene fermo in alto il menu mentre si scorre. Lo stesso vale per la barra del quiz.
-- **`clip-path`:** ritaglia un elemento seguendo una forma. Nella home ritaglia la foto della porta a forma di serratura. La forma è un disegno SVG scritto in `index.html`. Per fare il bordo giallo la stessa forma è usata due volte, una un po' più grande dell'altra.
 - **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
-- **Margine negativo:** il riquadro di Teresa ha `margin: -4rem auto 0`, quindi sale e si appoggia sopra la foto.
 - **`:has()`:** seleziona un elemento che contiene qualcosa. La usiamo per colorare il filtro scelto (`.filtro:has(input:checked)`) e la risposta selezionata nel quiz.
-- **Niente media query:** il sito è pensato solo per il computer, quindi non ci sono regole `@media`. Le colonne delle griglie sono scritte una volta sola, nella parte 20 del CSS.
+- **Niente media query:** il sito è pensato solo per il computer, quindi non ci sono regole `@media`. Le colonne delle griglie sono scritte una volta sola, dentro le regole `.griglia`, `.due-colonne`, `.griglia-card` e `.gradini`.
 
 ## JavaScript
 

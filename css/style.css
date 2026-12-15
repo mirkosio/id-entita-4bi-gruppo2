@@ -57,7 +57,8 @@ h2 {
   margin-bottom: 1rem;
 }
 
-h3 {
+h3,
+h4 {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
 }
@@ -159,7 +160,7 @@ summary:focus-visible {
 
 /* 4. SEZIONI E IMPAGINAZIONE */
 .sezione {
-  padding: 3rem 0;
+  padding: 5rem 0;
 }
 
 .fascia {
@@ -188,14 +189,20 @@ summary:focus-visible {
   scroll-margin-top: 5rem;
 }
 
+/* Le colonne si adattano: tante quante ne stanno, larghe almeno 300px */
 .griglia {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.griglia-4 {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .due-colonne {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 2rem;
   align-items: center;
 }
@@ -205,7 +212,7 @@ summary:focus-visible {
   color: #465962;
 }
 
-/* 5. APERTURA DELLA HOME: la porta vista dal buco della serratura */
+/* 5. APERTURA DELLA HOME: titolo, bottoni e logo */
 .apertura {
   overflow: hidden;
   color: #fff;
@@ -268,29 +275,11 @@ summary:focus-visible {
   aspect-ratio: 4 / 3;
 }
 
-.foto-alta {
-  aspect-ratio: 4 / 5;
-}
-
 /* Uno schema disegnato: tutto intero, su sfondo bianco */
 .schema {
   object-fit: contain;
   padding: 1rem;
   background-color: #fff;
-}
-
-.sopra-foto {
-  position: relative;
-  width: 90%;
-  margin: -4rem auto 0;
-  padding: 1.25rem 1.5rem;
-  background-color: #fff;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(15, 51, 67, 0.18);
-}
-
-.sopra-foto p {
-  margin-bottom: 0;
 }
 
 /* 8. RIQUADRI E CARD */
@@ -434,7 +423,7 @@ summary:focus-visible {
 
 .tabella {
   width: 100%;
-  min-width: 640px; /* sul telefono la tabella scorre di lato */
+  min-width: 640px; /* se manca spazio, la tabella scorre di lato */
   border-collapse: collapse;
   background-color: #fff;
 }
@@ -769,8 +758,7 @@ summary:focus-visible {
 }
 
 .avanzamento,
-#modulo-quiz,
-#risultato {
+#modulo-quiz {
   max-width: 52rem;
   margin-inline: auto;
 }
@@ -800,7 +788,7 @@ summary:focus-visible {
 .griglia-card {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .card {
@@ -845,9 +833,20 @@ summary:focus-visible {
 }
 
 /* 17. STRUMENTI: i tre gradini della CIE */
+/* Tre colonne allineate in basso: i gradini salgono come una scala */
 .gradini {
   display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
+  align-items: end;
+}
+
+.gradino-2 {
+  min-height: 13rem;
+}
+
+.gradino-3 {
+  min-height: 17rem;
 }
 
 .gradino {
@@ -857,7 +856,7 @@ summary:focus-visible {
   border-radius: 18px;
 }
 
-.gradino h3 {
+.gradino h4 {
   color: #fff;
 }
 
@@ -897,49 +896,7 @@ summary:focus-visible {
   color: #fff;
 }
 
-/* 20. COLONNE DELLE GRIGLIE */
-.sezione {
-  padding: 5rem 0;
-}
-
-.due-colonne {
-  grid-template-columns: 1fr 1fr;
-}
-
-.griglia {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-.gradini {
-  grid-template-columns: repeat(3, 1fr);
-  align-items: end;
-}
-
-.gradino-2 {
-  min-height: 13rem;
-}
-
-.gradino-3 {
-  min-height: 17rem;
-}
-
-.griglia-card,
-.griglia-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-/* 21. PILA DI FIGURE E FOTO PICCOLA */
-.pila-figure {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: start;
-}
-
-.foto-piccola {
-  max-width: 320px;
-}
-
-/* 22. PICCOLE UTILITÀ */
+/* 20. PICCOLE UTILITÀ */
 .mt-2 {
   margin-top: 1rem;
 }
@@ -956,14 +913,14 @@ summary:focus-visible {
   height: auto;
 }
 
-/* 23. LOGO NELL'APERTURA DELLA HOME */
+/* 21. LOGO NELL'APERTURA DELLA HOME */
 .logo-apertura img {
   width: min(360px, 80%);
   height: auto;
   margin-inline: auto;
 }
 
-/* 24. LOGHI DEGLI STRUMENTI NELLA TESTATA */
+/* 22. LOGHI DEGLI STRUMENTI NELLA TESTATA */
 .loghi-strumenti {
   display: flex;
   flex-wrap: wrap;

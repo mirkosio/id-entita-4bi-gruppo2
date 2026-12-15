@@ -16,7 +16,7 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 
 ## 1. Riva: perché questo sito (2:30)
 
-**Mostra:** la home, fermandosi sulla porta nella serratura, su Teresa e poi su "Vantaggi e rischi".
+**Mostra:** la home, fermandosi sul titolo "La tua identità digitale è come la chiave di casa", su Teresa e poi su "Vantaggi e rischi".
 
 - **Argomento:** l'identità digitale, cioè come dimostri a un sito che sei davvero tu.
 - **Target:** chi usa SPID, CIE o CNS per la prima volta, soprattutto adulti e anziani.
@@ -74,7 +74,7 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 
 **Mostra:** la home, poi la pagina Strumenti.
 
-- **Scelte grafiche:** la porta nella serratura richiama il messaggio. Testo a 18px, carattere studiato per chi vede poco, contrasto alto.
+- **Scelte grafiche:** il titolo della home riprende il messaggio della chiave di casa. Testo a 18px, carattere studiato per chi vede poco, contrasto alto.
 - **Tre linguaggi:** HTML per la struttura, CSS per l'aspetto, JavaScript per le interazioni.
 - **Niente framework:** li avevamo provati, ma per spiegarli servivano concetti non ancora fatti in classe. Così il codice è tutto nostro e spiegabile.
 - **Le domande che si aprono:** usano il tag `<details>` dell'HTML, senza una riga di JavaScript.

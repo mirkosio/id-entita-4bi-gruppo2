@@ -17,7 +17,7 @@ Gruppo 2, classe 4Bi: Mirko Gagu, Maxim Solonaru, Mattia Riva, Marco Nania, Henr
 | **Tono** | Semplice e rassicurante, con esempi concreti | Chi ha paura di sbagliare rinuncia |
 | **Azione finale** | Capire quale strumento serve e che cosa fare davanti a un messaggio sospetto | Il quiz controlla proprio questo |
 
-Anche la grafica segue il target: testo grande, un carattere studiato per chi vede poco, contrasto alto e animazioni brevi, che si spengono per chi lo chiede nelle impostazioni del dispositivo. Nella home si guarda una porta dal buco della serratura, per richiamare il messaggio chiave.
+Anche la grafica segue il target: testo grande, un carattere studiato per chi vede poco, contrasto alto e animazioni brevi. Il titolo della home riprende il messaggio chiave: l'identità digitale è come la chiave di casa.
 
 ## Pagine
 
