@@ -32,7 +32,7 @@ Anche la grafica segue il target: testo grande, un carattere studiato per chi ve
 
 ## Funzionalità principali
 
-- **Quiz:** il sito spiega ogni domanda, calcola il punteggio e sceglie un messaggio in base al risultato.
+- **Quiz:** controlla che si sia risposto a tutto, spiega ogni domanda, calcola il punteggio e chiude con le tre regole da ricordare.
 - **SMS truffa:** il visitatore sceglie come reagire, vede la conseguenza e scopre i tre segnali nel messaggio.
 - **Porta con due serrature:** mostra perché la password da sola non basta a un ladro.
 - **Cursore della password:** fa vedere quanto deve essere lunga, senza scriverne una vera.
@@ -104,11 +104,3 @@ Prompt principali:
 5. Scrivere una guida che spieghi a tutto il gruppo funzioni e scelte.
 6. Semplificare il codice togliendo i framework, così da poterlo spiegare con le competenze della classe.
 7. Semplificare ancora HTML, CSS e JavaScript basandoci sugli esercizi fatti in laboratorio con il prof Arcidiacono (if, else if, else, operatori, `Number()`, `console.log`).
-
-## Prima della consegna
-
-- [ ] Testi riletti e confrontati con le fonti (Bertoletti)
-- [ ] Link, menu e quiz provati sul computer (Nania)
-- [ ] Guida al codice letta da tutti
-- [ ] Repository accessibile al docente
-- [ ] Esposizione provata a tempo, 10-15 minuti, con interventi di tutti

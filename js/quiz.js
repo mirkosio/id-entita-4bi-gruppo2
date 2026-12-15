@@ -7,7 +7,6 @@ let risultato = document.getElementById("risultato");
 
 // Controlla se è stata scelta la risposta giusta e scrive la spiegazione sotto la domanda.
 // Ritorna 1 se è giusta e 0 se è sbagliata, così dopo possiamo sommarle.
-// Una domanda lasciata senza risposta conta come sbagliata.
 function controllaDomanda(idGiusta, idEsito, spiegazione) {
   let esito = document.getElementById(idEsito);
 
@@ -22,8 +21,32 @@ function controllaDomanda(idGiusta, idEsito, spiegazione) {
   }
 }
 
+// Ritorna 1 se è stata scelta almeno una delle tre risposte, altrimenti 0.
+// || vuol dire "oppure": basta che una sia spuntata
+function domandaRisposta(idA, idB, idC) {
+  if (document.getElementById(idA).checked || document.getElementById(idB).checked || document.getElementById(idC).checked) {
+    return 1;
+  } else {
+    return 0;
+  }
+}
+
 // Parte quando si preme "Controlla le risposte"
 function calcolaPunteggio() {
+  // Prima contiamo le domande a cui si è risposto
+  let date = 0;
+  date = date + domandaRisposta("d1-a", "d1-b", "d1-c");
+  date = date + domandaRisposta("d2-a", "d2-b", "d2-c");
+  date = date + domandaRisposta("d3-a", "d3-b", "d3-c");
+  date = date + domandaRisposta("d4-a", "d4-b", "d4-c");
+  date = date + domandaRisposta("d5-a", "d5-b", "d5-c");
+
+  // Se ne manca qualcuna avvisiamo con alert, come negli esercizi, e ci fermiamo
+  if (date < 5) {
+    alert("Domande con risposta: " + date + " su 5. Rispondi a tutte prima di controllare.");
+    return;
+  }
+
   let punteggio = 0;
   punteggio = punteggio + controllaDomanda("d1-c", "esito-1",
     "Una password lunga, intorno ai 15 caratteri, e diversa per ogni account è la più robusta.");

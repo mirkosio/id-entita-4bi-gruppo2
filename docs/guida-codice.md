@@ -60,6 +60,8 @@ Il file `css/style.css` è diviso in parti numerate.
 
 ### `quiz.js`: il punteggio
 
+**`domandaRisposta(idA, idB, idC)`** guarda le tre risposte di una domanda con `.checked`. Con `||` ("oppure") basta che una sia selezionata: restituisce `1`, altrimenti `0`. Sommando i cinque risultati sappiamo a quante domande si è risposto: se sono meno di 5, un `alert` lo dice e `return` ferma la funzione.
+
 **`controllaDomanda(idGiusta, idEsito, spiegazione)`** controlla una domanda.
 
 - Guarda se la risposta corretta è selezionata, con `.checked`.
@@ -74,7 +76,7 @@ Il file `css/style.css` è diviso in parti numerate.
 
 **"Ricomincia"** non usa JavaScript: è un link alla stessa pagina (`href="quiz.html"`). La pagina si ricarica e risposte, spiegazioni e punteggio spariscono.
 
-Una domanda lasciata senza risposta conta semplicemente come sbagliata: nessuna risposta è `.checked`, quindi `controllaDomanda` restituisce `0`.
+Sotto il quiz c'è la sezione "Da ricordare", in solo HTML: il messaggio chiave e le tre regole finali.
 
 ### `scenario.js`: l'SMS truffa
 
@@ -120,6 +122,7 @@ Nel file del prof Arcidiacono abbiamo fatto `let`, `Number(prompt(...))`, `conso
 | --- | --- |
 | `if (voto >= 9) ... else if (voto >= 7) ... else` | Messaggio finale del quiz e consiglio della password |
 | `if (eta >= 18 && biglietto === "si")` | La porta si apre solo con password **e** codice (`&&`) |
+| `||` ("oppure") e `alert(...)` | Il quiz controlla che ogni domanda abbia una risposta e, se ne manca una, avvisa con `alert` |
 | `Number(prompt(...))` | `Number(cursore.value)` nel cursore della password |
 | `console.log(...)` | Il punteggio del quiz scritto nella console |
 | `===` | `punteggio === 5` nel quiz |

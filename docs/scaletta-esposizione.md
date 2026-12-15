@@ -93,7 +93,8 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 **Mostra:** il quiz, poi il README su GitHub.
 
 - Compilare il quiz prima, lasciando da fare con la classe solo le domande 2 (lucchetto) e 4 (CNS). Si risponde per alzata di mano.
-- **Codice:** `controllaDomanda` restituisce 1 se la risposta è giusta e 0 se è sbagliata. `calcolaPunteggio` somma i cinque risultati e sceglie il messaggio con `if` ed `else`.
+- **Codice:** se manca una risposta, un `alert` lo dice e il quiz si ferma (come negli esercizi del 13 novembre). `controllaDomanda` restituisce 1 se la risposta è giusta e 0 se è sbagliata. `calcolaPunteggio` somma i cinque risultati e sceglie il messaggio con `if`, `else if` ed `else`. Premendo F12 si vede il punteggio anche nella console.
+- **Da ricordare:** sotto il quiz ci sono le tre regole finali. Sono l'azione che vogliamo dal visitatore.
 - **Lavoro di gruppo:** mostrare la tabella del README. Ognuno dice in una frase che cosa ha fatto davvero.
 - **IA:** abbiamo usato Claude e OpenCode per codice, testi e ricerca delle fonti. Argomento, target, messaggio, struttura e tecnologie li abbiamo scelti noi. Strumenti e prompt sono dichiarati nel README.
 - **Chiusura:** "Se vi resta una cosa sola, è questa: la vostra identità digitale è come la chiave di casa. Usatela, ma non datela a nessuno."
@@ -115,6 +116,14 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 | Divisione del lavoro e uso dell'IA | Gagu, con una frase a testa |
 
 Il docente può fare a chiunque domande sia sui contenuti sia sul codice. Ognuno deve quindi conoscere anche le parti degli altri: per il codice c'è la [guida](guida-codice.md).
+
+## Prima della consegna
+
+- [x] Link, menu, quiz e interazioni provati sul computer (15 dicembre 2026)
+- [x] Link della repository inserito nel file Excel dei gruppi su Teams
+- [ ] Testi riletti e confrontati con le fonti (Bertoletti)
+- [ ] Guida al codice letta da tutti
+- [ ] Consegna segnata come completata su Teams ("Consegna" nell'attività)
 
 ## Prima di iniziare
 
