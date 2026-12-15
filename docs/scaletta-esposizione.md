@@ -77,9 +77,8 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 - **Scelte grafiche:** la porta nella serratura richiama il messaggio. Testo a 18px, carattere studiato per chi vede poco, contrasto alto.
 - **Tre linguaggi:** HTML per la struttura, CSS per l'aspetto, JavaScript per le interazioni.
 - **Niente framework:** li avevamo provati, ma per spiegarli servivano concetti non ancora fatti in classe. Così il codice è tutto nostro e spiegabile.
-- **Il menu:** in `main.js` aggiungiamo o togliamo una classe, e il CSS apre o chiude il menu.
 - **Le domande che si aprono:** usano il tag `<details>` dell'HTML, senza una riga di JavaScript.
-- **Il CSS:** colori scritti direttamente, flexbox per il menu, grid per le card, media query per il telefono.
+- **Il CSS:** colori scritti direttamente, flexbox per il menu, grid per le card. Il sito è pensato per il computer, quindi niente media query.
 
 **Passaggio:** "Vediamo se siete stati attenti: Mirko vi fa il quiz."
 

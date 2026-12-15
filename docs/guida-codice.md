@@ -6,13 +6,12 @@ Questa guida serve a noi del gruppo: spiega che cosa fa ogni parte del sito e co
 
 - Sono sei pagine HTML collegate da un menu.
 - Tutte usano lo stesso foglio di stile, `css/style.css`.
-- Il JavaScript è diviso in sei file piccoli, uno per funzione.
+- Il JavaScript è diviso in cinque file piccoli, uno per funzione.
 - Non ci sono framework né librerie: solo HTML, CSS e JavaScript.
 - Il carattere Atkinson Hyperlegible è salvato nella cartella `fonts/`: il sito funziona anche senza Internet (se manca, usa Verdana).
 
 | File | Che cosa fa | Pagina |
 | --- | --- | --- |
-| `js/main.js` | Apre e chiude il menu sugli schermi stretti | Tutte |
 | `js/servizi.js` | Mette in evidenza i servizi che accettano SPID, CIE o CNS | Servizi |
 | `js/scenario.js` | Mostra la conseguenza della scelta davanti a un SMS truffa | Sicurezza |
 | `js/serrature.js` | Apre o chiude la porta con due serrature | Sicurezza |
@@ -58,21 +57,9 @@ Il file `css/style.css` è diviso in parti numerate.
 - **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
 - **Margine negativo:** il riquadro di Teresa ha `margin: -4rem auto 0`, quindi sale e si appoggia sopra la foto.
 - **`:has()`:** seleziona un elemento che contiene qualcosa. La usiamo per colorare il filtro scelto (`.filtro:has(input:checked)`) e la risposta selezionata nel quiz.
-- **Media query:** `@media (min-width: 768px)` contiene le regole valide solo sugli schermi larghi. Prima si scrive lo stile per il telefono, poi si aggiungono le modifiche per il computer. In tutto ce ne sono tre: da 768px, da 992px e sotto i 900px per il menu.
-
-Il menu passa al pulsante "Menu" sotto i 900px: è la misura scritta nella media query.
+- **Niente media query:** il sito è pensato solo per il computer, quindi non ci sono regole `@media`. Le colonne delle griglie sono scritte una volta sola, nella parte 20 del CSS.
 
 ## JavaScript
-
-### `main.js`: il menu
-
-1. `document.getElementById` trova il pulsante e il menu.
-2. `addEventListener("click", apriChiudiMenu)` vuol dire: quando si clicca, esegui quella funzione.
-3. La variabile `menuAperto` vale `true` o `false` e ricorda se il menu è aperto (come `inChiaro` in `sicurezza.js`).
-4. Se il menu è aperto, `classList.remove` toglie la classe `aperto` e il menu si chiude. Altrimenti `classList.add` la aggiunge e il menu si apre. Poi la variabile cambia valore.
-5. `setAttribute("aria-expanded", menuAperto)` scrive nell'HTML se il menu è aperto: serve ai lettori di schermo, per chi non vede.
-
-Il JavaScript quindi non disegna nulla: aggiunge o toglie una classe, e il CSS fa il resto.
 
 ### `quiz.js`: il punteggio
 
@@ -132,7 +119,6 @@ Tutto il resto usa variabili, `if/else`, funzioni con parametri e `return`, `get
 | `quiz.js` | `style.width` | Cambia una proprietà CSS dal JavaScript. |
 | `sicurezza.js` | `Number(cursore.value)` | Il valore di un input è testo ("12"): lo trasforma nel numero 12. |
 | `sicurezza.js` | `"*".repeat(lunghezza)` | Ripete l'asterisco tante volte: `"*".repeat(3)` è `"***"`. |
-| `main.js` | `setAttribute("aria-expanded", ...)` | Cambia un attributo dell'HTML, per i lettori di schermo. |
 
 Gli eventi usati sono cinque: `click` (pulsante), `change` (casella o risposta scelta), `input` (cursore che si muove), `submit` e `reset` (pulsanti del modulo).
 
@@ -166,7 +152,7 @@ Sui siti ufficiali elencati nella pagina Fonti. Le opinioni e i servizi non anco
 
 Ognuno apre un file che non ha scritto e prova a rispondere:
 
-1. Che cosa succede quando si clicca sul menu?
+1. Che cosa succede quando si sposta il cursore della password?
 2. Come fa il quiz ad arrivare al punteggio?
 3. Dove è scritto il colore blu del sito, e come lo cambieresti dappertutto?
 4. Che cosa fa il filtro dei servizi, e chi sbiadisce le schede?

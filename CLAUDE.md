@@ -118,13 +118,13 @@ Dettagli già decisi per i contenuti:
 Il sito è completo e funzionante (14 dicembre 2026):
 - le 6 pagine HTML hanno testi, menu e footer. Menu e footer sono ripetuti in ogni pagina: una modifica va fatta in tutte e sei;
 - `css/style.css` contiene tutto il nostro stile, diviso in parti numerate;
-- `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/sicurezza.js` la password e il messaggio cifrato;
+- `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/sicurezza.js` la password e il messaggio cifrato;
 - `img/` contiene foto da Wikimedia Commons e da siti ufficiali (provenienze in `fonti.html`), il logo ID-Entità (intero, icona per header e favicon) e illustrazioni SVG nostre (lucchetto, servizi, quiz);
 - `docs/traccia.md` è la consegna originale del docente;
 - `docs/guida-codice.md` spiega al gruppo funzioni e scelte. Va aggiornata insieme al codice;
 - `docs/scaletta-esposizione.md` divide l'esposizione tra i cinque componenti.
 
-Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova sul computer (anche con la finestra stretta), prova dell'esposizione. La lista è in fondo al `README.md`.
+Manca ancora, da parte del gruppo: rilettura dei testi sulle fonti, prova sul computer, prova dell'esposizione. La lista è in fondo al `README.md`.
 
 ## Tecnologie usate
 
@@ -134,8 +134,8 @@ L'unica risorsa esterna è stata il carattere Atkinson Hyperlegible, ora salvato
 
 Cose da ricordare:
 - il nostro stile sta tutto in `css/style.css`;
-- niente variabili CSS: i colori sono scritti direttamente in ogni regola. Le uniche regole con la `@` sono i due `@font-face` del carattere e tre `@media`. Non aggiungerne altre senza chiedere;
-- il JavaScript è diviso per funzione: `main.js` (menu), `quiz.js`, `scenario.js`, `serrature.js`, `servizi.js`, `sicurezza.js`;
+- niente variabili CSS: i colori sono scritti direttamente in ogni regola. Le uniche regole con la `@` sono i due `@font-face` del carattere: niente `@media`, perché il sito è pensato solo per il computer. Non aggiungerne senza chiedere;
+- il JavaScript è diviso per funzione: `quiz.js`, `scenario.js`, `serrature.js`, `servizi.js`, `sicurezza.js`;
 - non aggiungere framework o librerie senza chiedere al gruppo.
 
 ## Livello della classe e vincoli didattici
@@ -164,7 +164,7 @@ Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e m
 - Font di base grande (18px circa), buon contrasto, link chiari, `alt` per le immagini.
 - Nomi dei file in minuscolo, senza spazi.
 - Commit in italiano, brevi e descrittivi.
-- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `main.js` (menu), `quiz.js` (quiz), `scenario.js` (simulazione), `serrature.js` (porta), `servizi.js` (filtro), `sicurezza.js` (password e messaggio cifrato).
+- Un solo foglio di stile `css/style.css`; JavaScript in un file per funzione: `quiz.js` (quiz), `scenario.js` (simulazione), `serrature.js` (porta), `servizi.js` (filtro), `sicurezza.js` (password e messaggio cifrato).
 
 ## Regole sui contenuti
 
@@ -218,6 +218,7 @@ Prese:
 - interattività: quiz, SMS truffa, porta con due serrature, cursore della password, messaggio cifrato, filtro dei servizi;
 - tecnologie: HTML, CSS e JavaScript puri, senza framework;
 - la pagina servizi resta separata da strumenti;
+- il sito è pensato solo per il computer: niente media query e niente pulsante "Menu" per il telefono (tolto `main.js`);
 - il sito è pubblicato su GitHub Pages dal branch `main`: ogni push aggiorna anche https://mirkosio.github.io/id-entita-4bi-gruppo2/
 
 Aperte:

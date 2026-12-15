@@ -157,18 +157,6 @@ summary:focus-visible {
   border-color: #f2b534;
 }
 
-.bottone-menu {
-  display: none;
-  padding: 0.4rem 0.8rem;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-  background: transparent;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  cursor: pointer;
-}
-
 /* 4. SEZIONI E IMPAGINAZIONE */
 .sezione {
   padding: 3rem 0;
@@ -473,6 +461,7 @@ summary:focus-visible {
 .faq {
   margin-bottom: 0.7rem;
   padding: 0.9rem 1.1rem;
+  color: #1c2b33; /* testo scuro anche dentro la fascia scura, che lo farebbe bianco */
   background-color: #fff;
   border: 1px solid #c3ced2;
   border-radius: 12px;
@@ -573,7 +562,7 @@ summary:focus-visible {
   text-align: center;
   color: #fff;
   font-weight: 700;
-  background-color: #9aa5ab;
+  background-color: #6b7378;
   border-radius: 50%;
 }
 
@@ -908,70 +897,38 @@ summary:focus-visible {
   color: #fff;
 }
 
-/* 20. SCHERMI PIÙ LARGHI */
-@media (min-width: 768px) {
-  .sezione {
-    padding: 5rem 0;
-  }
-
-  .due-colonne {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .griglia {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
-
-  .gradini {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: end;
-  }
-
-  .gradino-2 {
-    min-height: 13rem;
-  }
-
-  .gradino-3 {
-    min-height: 17rem;
-  }
-
-  .griglia-card {
-    grid-template-columns: 1fr 1fr;
-  }
+/* 20. COLONNE DELLE GRIGLIE */
+.sezione {
+  padding: 5rem 0;
 }
 
-@media (min-width: 992px) {
-  .griglia-card,
-  .griglia-4 {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.due-colonne {
+  grid-template-columns: 1fr 1fr;
 }
 
-/* 21. MENU SU SCHERMI STRETTI */
-@media (max-width: 900px) {
-  .bottone-menu {
-    display: block;
-  }
-
-  .navigazione {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.4rem 0 0.8rem;
-  }
-
-  .navigazione.aperto {
-    display: flex;
-  }
-
-  .navigazione a {
-    padding: 0.45rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  }
+.griglia {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
-/* 22. PILA DI FIGURE E FOTO PICCOLA */
+.gradini {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+}
+
+.gradino-2 {
+  min-height: 13rem;
+}
+
+.gradino-3 {
+  min-height: 17rem;
+}
+
+.griglia-card,
+.griglia-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* 21. PILA DI FIGURE E FOTO PICCOLA */
 .pila-figure {
   display: grid;
   gap: 1.25rem;
@@ -982,7 +939,7 @@ summary:focus-visible {
   max-width: 320px;
 }
 
-/* 23. PICCOLE UTILITÀ */
+/* 22. PICCOLE UTILITÀ */
 .mt-2 {
   margin-top: 1rem;
 }
@@ -999,14 +956,14 @@ summary:focus-visible {
   height: auto;
 }
 
-/* 24. LOGO NELL'APERTURA DELLA HOME */
+/* 23. LOGO NELL'APERTURA DELLA HOME */
 .logo-apertura img {
   width: min(360px, 80%);
   height: auto;
   margin-inline: auto;
 }
 
-/* 25. LOGHI DEGLI STRUMENTI NELLA TESTATA */
+/* 24. LOGHI DEGLI STRUMENTI NELLA TESTATA */
 .loghi-strumenti {
   display: flex;
   flex-wrap: wrap;

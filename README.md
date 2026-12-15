@@ -39,7 +39,6 @@ Anche la grafica segue il target: testo grande, un carattere studiato per chi ve
 - **Messaggio cifrato:** un clic passa dal testo cifrato a quello in chiaro, con il cifrario di Cesare.
 - **Filtro dei servizi:** si sceglie SPID, CIE o CNS e restano in evidenza i servizi che li accettano.
 - **Domande che si aprono:** un argomento alla volta, invece di una pagina lunga.
-- **Menu per telefono:** il pulsante Menu apre e chiude il menu sugli schermi stretti.
 
 Il sito non salva e non chiede dati personali.
 
@@ -52,7 +51,6 @@ id-entita-4bi-gruppo2/
 |-- index.html, strumenti.html, servizi.html
 |-- sicurezza.html, quiz.html, fonti.html
 |-- css/style.css
-|-- js/main.js          menu
 |-- js/servizi.js       filtro dei servizi
 |-- js/scenario.js      SMS truffa
 |-- js/serrature.js     porta con due serrature
