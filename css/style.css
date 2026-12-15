@@ -271,6 +271,10 @@ summary:focus-visible {
   box-shadow: 0 10px 28px rgba(15, 51, 67, 0.24);
 }
 
+.foto-piccola {
+  max-width: 360px;
+}
+
 .foto-larga {
   aspect-ratio: 4 / 3;
 }
