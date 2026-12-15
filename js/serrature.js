@@ -1,5 +1,6 @@
 // Verifica in due passaggi spiegata con una porta a due serrature.
 // Il ladro entra solo se ha sia la password che il codice.
+// Pagina: sicurezza.html. Id usati: ha-password, ha-codice, porta, testo-porta
 
 let haPassword = document.getElementById("ha-password");
 let haCodice = document.getElementById("ha-codice");

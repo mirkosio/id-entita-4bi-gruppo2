@@ -1,5 +1,6 @@
-// Pagina Sicurezza: il cursore della password e il messaggio cifrato.
-
+// Pagina sicurezza.html: il cursore della password e il messaggio cifrato.
+// Id usati: lunghezza, lunghezza-testo, password-finta, messaggio-password,
+// messaggio-cifrato, pulsante-chiave
 
 // --- Cursore della password ---
 // Si sceglie solo quanto è lunga, non si scrive nessuna password vera.

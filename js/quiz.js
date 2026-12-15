@@ -1,7 +1,9 @@
-// Quiz: 5 domande, ognuna con 3 risposte (input radio).
+// Quiz (pagina quiz.html): 5 domande, ognuna con 3 risposte (input radio).
 // Gli id delle risposte sono d1-a, d1-b, d1-c per la domanda 1, d2-a... per la 2 e così via.
+// Altri id usati: modulo-quiz, pulsante-controlla, risultato, barra, testo-barra, esito-1 ... esito-5
 
 let modulo = document.getElementById("modulo-quiz");
+let pulsanteControlla = document.getElementById("pulsante-controlla");
 let risultato = document.getElementById("risultato");
 let barra = document.getElementById("barra");
 let testoBarra = document.getElementById("testo-barra");
@@ -46,11 +48,9 @@ function controllaDomanda(idGiusta, idEsito, spiegazione) {
   }
 }
 
-// Quando si preme "Controlla le risposte"
-function calcolaPunteggio(evento) {
-  // senza questa riga il modulo ricarica la pagina e si perde tutto
-  evento.preventDefault();
-
+// Quando si preme "Controlla le risposte".
+// Una domanda lasciata senza risposta conta come sbagliata.
+function calcolaPunteggio() {
   let punteggio = 0;
   punteggio = punteggio + controllaDomanda("d1-c", "esito-1",
     "Una password lunga, intorno ai 15 caratteri, e diversa per ogni account è la più robusta.");
@@ -95,6 +95,6 @@ function ricomincia() {
   testoBarra.textContent = "Risposte date: 0 su 5";
 }
 
-modulo.addEventListener("change", aggiornaBarra);    // si sceglie una risposta
-modulo.addEventListener("submit", calcolaPunteggio); // "Controlla le risposte"
-modulo.addEventListener("reset", ricomincia);        // "Ricomincia"
+modulo.addEventListener("change", aggiornaBarra);              // si sceglie una risposta
+pulsanteControlla.addEventListener("click", calcolaPunteggio); // "Controlla le risposte"
+modulo.addEventListener("reset", ricomincia);                  // "Ricomincia"

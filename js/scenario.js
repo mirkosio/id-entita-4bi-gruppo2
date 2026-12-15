@@ -1,4 +1,5 @@
-// SMS truffa: tre pulsanti, e ognuno spiega cosa succederebbe con quella scelta.
+// SMS truffa (pagina sicurezza.html): tre pulsanti, e ognuno spiega cosa succederebbe con quella scelta.
+// Id usati: messaggio, esito-scenario, scelta-link, scelta-rispondo, scelta-sito
 
 let esitoScenario = document.getElementById("esito-scenario");
 let sms = document.getElementById("messaggio");

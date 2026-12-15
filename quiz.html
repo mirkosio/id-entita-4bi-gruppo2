@@ -27,11 +27,11 @@
   <main>
     <section class="testata">
       <div class="contenitore testata-interna">
-      <div class="testata-testo">
-        <h1>Quanto conosci la tua chiave digitale?</h1>
-        <p>Cinque domande, una sola risposta giusta per ciascuna. Non salviamo nulla: puoi riprovare quante volte vuoi.</p>
-      </div>
-      <img class="foto-contenuta" src="img/quiz.svg" alt="Un foglio con tre risposte segnate come corrette" width="800" height="600">
+        <div class="testata-testo">
+          <h1>Quanto conosci la tua chiave digitale?</h1>
+          <p>Cinque domande, una sola risposta giusta per ciascuna. Non salviamo nulla: puoi riprovare quante volte vuoi.</p>
+        </div>
+        <img class="foto-contenuta" src="img/quiz.svg" alt="Un foglio con tre risposte segnate come corrette" width="800" height="600">
       </div>
     </section>
 
@@ -48,7 +48,7 @@
         <form id="modulo-quiz">
           <fieldset class="domanda">
             <legend>1. Quale password è più sicura per la tua email?</legend>
-            <label class="risposta"><input type="radio" name="domanda-1" id="d1-a" required><span> Il nome e l'anno di nascita, così la ricordo</span></label>
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-a"><span> Il nome e l'anno di nascita, così la ricordo</span></label>
             <label class="risposta"><input type="radio" name="domanda-1" id="d1-b"><span> Una complicata, uguale per tutti gli account</span></label>
             <label class="risposta"><input type="radio" name="domanda-1" id="d1-c"><span> Una lunga, diversa da quelle degli altri account</span></label> <!-- risposta corretta -->
             <p id="esito-1" class="esito"></p>
@@ -56,7 +56,7 @@
 
           <fieldset class="domanda">
             <legend>2. Il lucchetto nel browser che cosa garantisce?</legend>
-            <label class="risposta"><input type="radio" name="domanda-2" id="d2-a" required><span> Che il sito è onesto</span></label>
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-a"><span> Che il sito è onesto</span></label>
             <label class="risposta"><input type="radio" name="domanda-2" id="d2-b"><span> Che la connessione è cifrata</span></label> <!-- risposta corretta -->
             <label class="risposta"><input type="radio" name="domanda-2" id="d2-c"><span> Che il computer non ha virus</span></label>
             <p id="esito-2" class="esito"></p>
@@ -64,7 +64,7 @@
 
           <fieldset class="domanda">
             <legend>3. Un SMS dice che la pensione sarà sospesa se non apri un link. Che cosa fai?</legend>
-            <label class="risposta"><input type="radio" name="domanda-3" id="d3-a" required><span> Apro io il sito o l'app ufficiale e controllo lì</span></label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-a"><span> Apro io il sito o l'app ufficiale e controllo lì</span></label> <!-- risposta corretta -->
             <label class="risposta"><input type="radio" name="domanda-3" id="d3-b"><span> Apro il link, ma scrivo solo il codice fiscale</span></label>
             <label class="risposta"><input type="radio" name="domanda-3" id="d3-c"><span> Rispondo al messaggio per chiedere conferma</span></label>
             <p id="esito-3" class="esito"></p>
@@ -72,7 +72,7 @@
 
           <fieldset class="domanda">
             <legend>4. Che cos'è la CNS?</legend>
-            <label class="risposta"><input type="radio" name="domanda-4" id="d4-a" required><span> Un'app per il telefono</span></label>
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-a"><span> Un'app per il telefono</span></label>
             <label class="risposta"><input type="radio" name="domanda-4" id="d4-b"><span> Una tessera con chip, da usare con lettore e PIN</span></label> <!-- risposta corretta -->
             <label class="risposta"><input type="radio" name="domanda-4" id="d4-c"><span> Un altro nome dello SPID</span></label>
             <p id="esito-4" class="esito"></p>
@@ -80,13 +80,13 @@
 
           <fieldset class="domanda">
             <legend>5. Che cos'è l'impronta digitale in rete?</legend>
-            <label class="risposta"><input type="radio" name="domanda-5" id="d5-a" required><span> Il dito usato per sbloccare il telefono</span></label>
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-a"><span> Il dito usato per sbloccare il telefono</span></label>
             <label class="risposta"><input type="radio" name="domanda-5" id="d5-b"><span> Il nome utente dello SPID</span></label>
             <label class="risposta"><input type="radio" name="domanda-5" id="d5-c"><span> L'insieme delle tracce che lascio online</span></label> <!-- risposta corretta -->
             <p id="esito-5" class="esito"></p>
           </fieldset>
 
-          <button class="bottone" type="submit">Controlla le risposte</button>
+          <button class="bottone" type="button" id="pulsante-controlla">Controlla le risposte</button>
           <button class="bottone bottone-contorno" type="reset">Ricomincia</button>
         </form>
 

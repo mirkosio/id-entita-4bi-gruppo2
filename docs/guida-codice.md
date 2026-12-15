@@ -70,15 +70,14 @@ Il file `css/style.css` è diviso in parti numerate.
 
 **`aggiornaBarra()`** parte a ogni risposta. Chiama `domandaRisposta` cinque volte e somma i risultati nella variabile `date`. Le domande sono 5, quindi ognuna allunga la barra del 20%: `barra.style.width = (date * 20) + "%"`.
 
-**`calcolaPunteggio(evento)`** parte quando si preme "Controlla le risposte".
+**`calcolaPunteggio()`** parte con il `click` sul pulsante "Controlla le risposte".
 
-- `evento.preventDefault()` impedisce al browser di ricaricare la pagina, che è quello che farebbe normalmente con un modulo.
 - Chiama `controllaDomanda` cinque volte e somma i risultati in `punteggio`.
 - Con `if`, `else if` ed `else` sceglie il messaggio finale.
 
 **`ricomincia()`** cancella spiegazioni, punteggio e barra. Le risposte le toglie il browser da solo, perché il pulsante è di tipo `reset`.
 
-Se manca una risposta il quiz non parte: ci pensa l'attributo `required` nell'HTML, senza JavaScript.
+Una domanda lasciata senza risposta conta semplicemente come sbagliata: nessuna risposta è `.checked`, quindi `controllaDomanda` restituisce `0`.
 
 ### `scenario.js`: l'SMS truffa
 
@@ -94,8 +93,8 @@ Se manca una risposta il quiz non parte: ci pensa l'attributo `required` nell'HT
 
 ### `servizi.js`: il filtro
 
-- Quattro pulsanti e quattro funzioni. Ognuna chiama `filtra(classe, testo)`.
-- `filtra` cambia la classe della griglia, per esempio in `mostra-cns`.
+- Quattro filtri (input radio) e una sola funzione, `filtra()`, che parte quando se ne sceglie uno.
+- Con `if / else if / else` e `.checked` guarda quale filtro è spuntato, poi cambia la classe della griglia (per esempio in `griglia mostra-cns`) e la frase sotto.
 - Il resto lo fa il CSS: `.mostra-cns .servizio:not(.accetta-cns)` vuol dire "le schede che non accettano la CNS", e le sbiadisce.
 
 ### `sicurezza.js`: password e messaggio cifrato
@@ -111,13 +110,12 @@ Tutto il resto usa variabili, `if/else`, funzioni con parametri e `return`, `get
 
 | Dove | Cosa | Come spiegarlo |
 | --- | --- | --- |
-| `quiz.js` | `evento.preventDefault()` | Un modulo inviato ricarica la pagina e cancella tutto: questa riga lo impedisce. |
-| `quiz.js`, `sicurezza.js` | `className = "..."` | Come `classList`, ma sostituisce tutte le classi in una volta. |
+| `quiz.js`, `servizi.js`, `scenario.js`, `sicurezza.js` | `className = "..."` | Come `classList`, ma sostituisce tutte le classi in una volta. |
 | `quiz.js` | `style.width` | Cambia una proprietà CSS dal JavaScript. |
 | `sicurezza.js` | `Number(cursore.value)` | Il valore di un input è testo ("12"): lo trasforma nel numero 12. |
 | `sicurezza.js` | `"*".repeat(lunghezza)` | Ripete l'asterisco tante volte: `"*".repeat(3)` è `"***"`. |
 
-Gli eventi usati sono cinque: `click` (pulsante), `change` (casella o risposta scelta), `input` (cursore che si muove), `submit` e `reset` (pulsanti del modulo).
+Gli eventi usati sono quattro: `click` (pulsante), `change` (casella o risposta scelta), `input` (cursore che si muove) e `reset` (il pulsante "Ricomincia" del quiz, che toglie da solo le risposte).
 
 ## Domande che il docente potrebbe fare
 
