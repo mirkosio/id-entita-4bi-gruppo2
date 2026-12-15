@@ -1,5 +1,5 @@
 // Pagina sicurezza.html: il cursore della password e il messaggio cifrato.
-// Id usati: lunghezza, lunghezza-testo, password-finta, messaggio-password,
+// Id usati: lunghezza, lunghezza-testo, messaggio-password,
 // messaggio-cifrato, pulsante-chiave
 
 // --- Cursore della password ---
@@ -7,15 +7,14 @@
 
 let cursore = document.getElementById("lunghezza");
 let lunghezzaTesto = document.getElementById("lunghezza-testo");
-let passwordFinta = document.getElementById("password-finta");
 let consiglio = document.getElementById("messaggio-password");
 
 function aggiornaPassword() {
-  // il valore del cursore arriva come testo ("12"), Number() lo fa diventare un numero
+  // il valore del cursore arriva come testo ("12"): Number() lo fa diventare un numero,
+  // come Number(prompt(...)) negli esercizi
   let lunghezza = Number(cursore.value);
 
   lunghezzaTesto.textContent = lunghezza + " caratteri";
-  passwordFinta.textContent = "*".repeat(lunghezza); // es. "*".repeat(3) scrive "***"
 
   if (lunghezza >= 15) {
     consiglio.textContent = "Bene: il Garante Privacy consiglia almeno 8 caratteri, meglio intorno ai 15.";

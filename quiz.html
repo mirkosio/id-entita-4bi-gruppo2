@@ -38,59 +38,52 @@
     <section class="sezione">
       <div class="contenitore">
 
-        <div class="avanzamento">
-          <p id="testo-barra">Risposte date: 0 su 5</p>
-          <div class="barra-sfondo" aria-hidden="true">
-            <div class="barra-avanzamento" id="barra"></div>
-          </div>
-        </div>
-
-        <form id="modulo-quiz">
+        <form class="quiz">
           <fieldset class="domanda">
             <legend>1. Quale password è più sicura per la tua email?</legend>
-            <label class="risposta"><input type="radio" name="domanda-1" id="d1-a"><span> Il nome e l'anno di nascita, così la ricordo</span></label>
-            <label class="risposta"><input type="radio" name="domanda-1" id="d1-b"><span> Una complicata, uguale per tutti gli account</span></label>
-            <label class="risposta"><input type="radio" name="domanda-1" id="d1-c"><span> Una lunga, diversa da quelle degli altri account</span></label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-a"> Il nome e l'anno di nascita, così la ricordo</label>
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-b"> Una complicata, uguale per tutti gli account</label>
+            <label class="risposta"><input type="radio" name="domanda-1" id="d1-c"> Una lunga, diversa da quelle degli altri account</label> <!-- risposta corretta -->
             <p id="esito-1" class="esito"></p>
           </fieldset>
 
           <fieldset class="domanda">
             <legend>2. Il lucchetto nel browser che cosa garantisce?</legend>
-            <label class="risposta"><input type="radio" name="domanda-2" id="d2-a"><span> Che il sito è onesto</span></label>
-            <label class="risposta"><input type="radio" name="domanda-2" id="d2-b"><span> Che la connessione è cifrata</span></label> <!-- risposta corretta -->
-            <label class="risposta"><input type="radio" name="domanda-2" id="d2-c"><span> Che il computer non ha virus</span></label>
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-a"> Che il sito è onesto</label>
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-b"> Che la connessione è cifrata</label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-2" id="d2-c"> Che il computer non ha virus</label>
             <p id="esito-2" class="esito"></p>
           </fieldset>
 
           <fieldset class="domanda">
             <legend>3. Un SMS dice che la pensione sarà sospesa se non apri un link. Che cosa fai?</legend>
-            <label class="risposta"><input type="radio" name="domanda-3" id="d3-a"><span> Apro io il sito o l'app ufficiale e controllo lì</span></label> <!-- risposta corretta -->
-            <label class="risposta"><input type="radio" name="domanda-3" id="d3-b"><span> Apro il link, ma scrivo solo il codice fiscale</span></label>
-            <label class="risposta"><input type="radio" name="domanda-3" id="d3-c"><span> Rispondo al messaggio per chiedere conferma</span></label>
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-a"> Apro io il sito o l'app ufficiale e controllo lì</label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-b"> Apro il link, ma scrivo solo il codice fiscale</label>
+            <label class="risposta"><input type="radio" name="domanda-3" id="d3-c"> Rispondo al messaggio per chiedere conferma</label>
             <p id="esito-3" class="esito"></p>
           </fieldset>
 
           <fieldset class="domanda">
             <legend>4. Che cos'è la CNS?</legend>
-            <label class="risposta"><input type="radio" name="domanda-4" id="d4-a"><span> Un'app per il telefono</span></label>
-            <label class="risposta"><input type="radio" name="domanda-4" id="d4-b"><span> Una tessera con chip, da usare con lettore e PIN</span></label> <!-- risposta corretta -->
-            <label class="risposta"><input type="radio" name="domanda-4" id="d4-c"><span> Un altro nome dello SPID</span></label>
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-a"> Un'app per il telefono</label>
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-b"> Una tessera con chip, da usare con lettore e PIN</label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-4" id="d4-c"> Un altro nome dello SPID</label>
             <p id="esito-4" class="esito"></p>
           </fieldset>
 
           <fieldset class="domanda">
             <legend>5. Che cos'è l'impronta digitale in rete?</legend>
-            <label class="risposta"><input type="radio" name="domanda-5" id="d5-a"><span> Il dito usato per sbloccare il telefono</span></label>
-            <label class="risposta"><input type="radio" name="domanda-5" id="d5-b"><span> Il nome utente dello SPID</span></label>
-            <label class="risposta"><input type="radio" name="domanda-5" id="d5-c"><span> L'insieme delle tracce che lascio online</span></label> <!-- risposta corretta -->
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-a"> Il dito usato per sbloccare il telefono</label>
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-b"> Il nome utente dello SPID</label>
+            <label class="risposta"><input type="radio" name="domanda-5" id="d5-c"> L'insieme delle tracce che lascio online</label> <!-- risposta corretta -->
             <p id="esito-5" class="esito"></p>
           </fieldset>
 
           <button class="bottone" type="button" id="pulsante-controlla">Controlla le risposte</button>
-          <button class="bottone bottone-contorno" type="reset">Ricomincia</button>
+          <a class="bottone bottone-contorno" href="quiz.html">Ricomincia</a> <!-- ricarica la pagina: risposte e punteggio spariscono -->
         </form>
 
-        <p id="risultato" class="esito" role="status"></p>
+        <p id="risultato" role="status"></p>
       </div>
     </section>
   </main>

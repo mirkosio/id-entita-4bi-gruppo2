@@ -16,7 +16,7 @@ Questa guida serve a noi del gruppo: spiega che cosa fa ogni parte del sito e co
 | `js/scenario.js` | Mostra la conseguenza della scelta davanti a un SMS truffa | Sicurezza |
 | `js/serrature.js` | Apre o chiude la porta con due serrature | Sicurezza |
 | `js/sicurezza.js` | Cursore della password e messaggio cifrato | Sicurezza |
-| `js/quiz.js` | Allunga la barra, controlla le risposte e calcola il punteggio | Quiz |
+| `js/quiz.js` | Controlla le risposte e calcola il punteggio | Quiz |
 
 **Chi studia che cosa:** nessuno deve sapere tutto a memoria. Ognuno impara bene la parte che presenta (vedi la [scaletta](scaletta-esposizione.md)) e sa dire in una frase che cosa fanno le altre.
 
@@ -51,9 +51,9 @@ Il file `css/style.css` è diviso in parti numerate.
 - **Testo grande:** `font-size: 1.125rem` vale 18px, più dei 16px normali.
 - **Flexbox:** mette in fila gli elementi, per esempio i link del menu (`.navigazione`).
 - **Grid:** dispone le card e i riquadri (`.griglia`, `.due-colonne`).
-- **Position sticky:** tiene fermo in alto il menu mentre si scorre. Lo stesso vale per la barra del quiz.
+- **Position sticky:** tiene fermo in alto il menu mentre si scorre.
 - **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
-- **`:has()`:** seleziona un elemento che contiene qualcosa. La usiamo per colorare il filtro scelto (`.filtro:has(input:checked)`) e la risposta selezionata nel quiz.
+- **`:not()`:** vuol dire "non". La usiamo solo nel filtro dei servizi, per sbiadire le schede che non accettano lo strumento scelto.
 - **Niente media query:** il sito è pensato solo per il computer, quindi non ci sono regole `@media`. Le colonne delle griglie sono scritte una volta sola, dentro le regole `.griglia`, `.due-colonne`, `.griglia-card` e `.gradini`.
 
 ## JavaScript
@@ -66,16 +66,13 @@ Il file `css/style.css` è diviso in parti numerate.
 - Scrive la spiegazione sotto la domanda, con `textContent`.
 - Restituisce `1` se è giusta e `0` se è sbagliata, con `return`.
 
-**`domandaRisposta(idA, idB, idC)`** guarda le tre risposte di una domanda con `.checked`. Con `||` ("oppure") basta che una sia selezionata: restituisce `1`, altrimenti `0`.
-
-**`aggiornaBarra()`** parte a ogni risposta. Chiama `domandaRisposta` cinque volte e somma i risultati nella variabile `date`. Le domande sono 5, quindi ognuna allunga la barra del 20%: `barra.style.width = (date * 20) + "%"`.
-
 **`calcolaPunteggio()`** parte con il `click` sul pulsante "Controlla le risposte".
 
 - Chiama `controllaDomanda` cinque volte e somma i risultati in `punteggio`.
-- Con `if`, `else if` ed `else` sceglie il messaggio finale.
+- Con `if`, `else if` ed `else` sceglie il messaggio finale: è lo stesso schema dell'esercizio del voto (`>= 9` ottimo, `>= 7` buono...).
+- Con `console.log` scrive il punteggio anche nella console del browser (tasto F12): utile per farlo vedere durante l'esposizione.
 
-**`ricomincia()`** cancella spiegazioni, punteggio e barra. Le risposte le toglie il browser da solo, perché il pulsante è di tipo `reset`.
+**"Ricomincia"** non usa JavaScript: è un link alla stessa pagina (`href="quiz.html"`). La pagina si ricarica e risposte, spiegazioni e punteggio spariscono.
 
 Una domanda lasciata senza risposta conta semplicemente come sbagliata: nessuna risposta è `.checked`, quindi `controllaDomanda` restituisce `0`.
 
@@ -100,7 +97,7 @@ Una domanda lasciata senza risposta conta semplicemente come sbagliata: nessuna 
 ### `sicurezza.js`: password e messaggio cifrato
 
 - Il cursore è un `<input type="range">`. A ogni movimento (`input`) si legge `Number(cursore.value)`.
-- `"*".repeat(lunghezza)` scrive tanti asterischi quanti sono i caratteri. Nessuno scrive una password vera.
+- Nessuno scrive una password vera: si sceglie solo un numero.
 - Un `if / else if / else` sceglie il messaggio e il colore in base alla lunghezza.
 - Per il messaggio cifrato c'è una variabile `inChiaro` che vale `true` o `false`: il pulsante la cambia e un `if/else` sceglie il testo da mostrare.
 
@@ -111,11 +108,23 @@ Tutto il resto usa variabili, `if/else`, funzioni con parametri e `return`, `get
 | Dove | Cosa | Come spiegarlo |
 | --- | --- | --- |
 | `quiz.js`, `servizi.js`, `scenario.js`, `sicurezza.js` | `className = "..."` | Come `classList`, ma sostituisce tutte le classi in una volta. |
-| `quiz.js` | `style.width` | Cambia una proprietà CSS dal JavaScript. |
-| `sicurezza.js` | `Number(cursore.value)` | Il valore di un input è testo ("12"): lo trasforma nel numero 12. |
-| `sicurezza.js` | `"*".repeat(lunghezza)` | Ripete l'asterisco tante volte: `"*".repeat(3)` è `"***"`. |
+| `sicurezza.js` | `Number(cursore.value)` | Il valore di un input è testo ("12"): lo trasforma nel numero 12. Come `Number(prompt(...))` negli esercizi. |
 
-Gli eventi usati sono quattro: `click` (pulsante), `change` (casella o risposta scelta), `input` (cursore che si muove) e `reset` (il pulsante "Ricomincia" del quiz, che toglie da solo le risposte).
+Gli eventi usati sono tre: `click` (pulsante), `change` (casella o filtro scelto) e `input` (cursore che si muove).
+
+### Collegamento con la lezione del 13 novembre (script13-11.js)
+
+Nel file del prof Arcidiacono abbiamo fatto `let`, `Number(prompt(...))`, `console.log`, `alert`, gli operatori (`>=`, `===`, `!==`), `if / else if / else` e le condizioni con `&&` e `||`. Nel sito li ritroviamo così:
+
+| Nella lezione | Nel sito |
+| --- | --- |
+| `if (voto >= 9) ... else if (voto >= 7) ... else` | Messaggio finale del quiz e consiglio della password |
+| `if (eta >= 18 && biglietto === "si")` | La porta si apre solo con password **e** codice (`&&`) |
+| `Number(prompt(...))` | `Number(cursore.value)` nel cursore della password |
+| `console.log(...)` | Il punteggio del quiz scritto nella console |
+| `===` | `punteggio === 5` nel quiz |
+
+La differenza è che nel sito i dati non arrivano da `prompt` ma dalla pagina (`getElementById` e `.checked`), e il risultato non va in un `alert` ma nel testo della pagina (`textContent`).
 
 ## Domande che il docente potrebbe fare
 
@@ -126,7 +135,7 @@ Erano stati provati, ma per spiegarli servivano concetti che non abbiamo ancora 
 `textContent` scrive solo testo. `innerHTML` interpreta anche i tag, quindi è più rischioso se il testo arriva da un utente.
 
 **Che differenza c'è tra `==` e `===`?**
-`==` confronta solo il valore, `===` anche il tipo: `5 == "5"` è vero, `5 === "5"` è falso. Nel quiz usiamo `==`, quello visto in classe: `punteggio` è sempre un numero, quindi il risultato è lo stesso.
+`==` confronta solo il valore, `===` anche il tipo: `5 == "5"` è vero, `5 === "5"` è falso. Nel quiz usiamo `===`, come nell'esempio `10 === "10"` della lezione: `punteggio` è sempre un numero.
 
 **Che cosa succede senza Internet?**
 Nulla: il carattere è nella cartella `fonts/`, e CSS e JavaScript sono nel repository. Il sito funziona anche offline.

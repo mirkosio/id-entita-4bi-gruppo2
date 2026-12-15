@@ -1,24 +1,20 @@
+/* ID-Entità: stile del sito.
+   Nessun framework: solo CSS nostro, diviso in parti numerate. */
+
 /* 1. CARATTERE: Atkinson Hyperlegible, salvato nella cartella fonts/
    @font-face dice al browser dove trovare il file del carattere:
    uno per il testo normale (400) e uno per il grassetto (700). */
 @font-face {
   font-family: "Atkinson Hyperlegible";
-  font-style: normal;
   font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2");
 }
 
 @font-face {
   font-family: "Atkinson Hyperlegible";
-  font-style: normal;
   font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2");
 }
-
-/* ID-Entità: stile del sito.
-   Nessun framework: solo CSS nostro, organizzato in parti numerate. */
 
 /* 2. BASE */
 * {
@@ -26,13 +22,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* i link verso #sezione scorrono piano */
 }
 
 body {
   margin: 0;
   font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
-  font-size: 1.125rem; /* 18px: testo grande per chi legge con fatica */
+  font-size: 18px; /* testo grande per chi legge con fatica */
   line-height: 1.6;
   color: #1c2b33;
   background-color: #fff;
@@ -48,12 +44,12 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: 3rem;
   margin-bottom: 1rem;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: 2.2rem;
   margin-bottom: 1rem;
 }
 
@@ -64,7 +60,7 @@ h4 {
 }
 
 p {
-  max-width: 65ch;
+  max-width: 750px; /* righe non troppo lunghe */
 }
 
 a {
@@ -87,21 +83,14 @@ figcaption {
   color: #465962;
 }
 
+/* Contenitore centrato: largo il 92% della pagina, al massimo 1120px */
 .contenitore {
-  width: min(1120px, 92%);
-  margin-inline: auto;
+  width: 92%;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
-/* Contorno ben visibile per chi naviga con la tastiera */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-summary:focus-visible {
-  outline: 3px solid #8a5a06;
-  outline-offset: 3px;
-}
-
-/* 3. MENU */
+/* 3. MENU: resta fermo in alto mentre si scorre */
 .intestazione {
   position: sticky;
   top: 0;
@@ -113,9 +102,7 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
   padding: 0.85rem 0;
-  flex-wrap: wrap;
 }
 
 .logo {
@@ -128,11 +115,6 @@ summary:focus-visible {
   text-decoration: none;
 }
 
-.logo img {
-  width: 44px;
-  height: 44px;
-}
-
 .logo:hover {
   color: #f2b534;
 }
@@ -140,7 +122,6 @@ summary:focus-visible {
 .navigazione {
   display: flex;
   gap: 1.1rem;
-  flex-wrap: wrap;
 }
 
 .navigazione a {
@@ -149,21 +130,26 @@ summary:focus-visible {
   font-weight: 700;
   text-decoration: none;
   border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
 }
 
-.navigazione a:hover,
-.navigazione a.attivo {
+.navigazione a:hover {
   color: #f2b534;
 }
 
+/* La pagina in cui siamo: gialla e sottolineata */
 .navigazione a.attivo {
+  color: #f2b534;
   border-color: #f2b534;
 }
 
 /* 4. SEZIONI E IMPAGINAZIONE */
 .sezione {
   padding: 5rem 0;
+}
+
+/* Quando si salta a una sezione, lascia spazio per il menu fermo in alto */
+section {
+  scroll-margin-top: 5rem;
 }
 
 .fascia {
@@ -180,27 +166,25 @@ summary:focus-visible {
   color: #fff;
 }
 
-.fascia-scura a {
-  color: #fff;
-}
-
 .fascia-scura figcaption {
   color: #d9e2ec;
 }
 
-[id] {
-  scroll-margin-top: 5rem;
-}
-
-/* Le colonne si adattano: tante quante ne stanno, larghe almeno 300px */
+/* Griglie: tre, due o quattro colonne uguali */
 .griglia {
   display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.griglia-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
 
 .griglia-4 {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1fr 1fr 1fr;
 }
 
 .due-colonne {
@@ -215,9 +199,8 @@ summary:focus-visible {
   color: #465962;
 }
 
-/* 5. APERTURA DELLA HOME: titolo, bottoni e logo */
+/* 5. APERTURA DELLA HOME */
 .apertura {
-  overflow: hidden;
   color: #fff;
   background-color: #17475c;
 }
@@ -230,6 +213,11 @@ summary:focus-visible {
   font-size: 1.3rem;
 }
 
+.logo-apertura img {
+  width: 360px;
+  margin: 0 auto;
+}
+
 /* 6. TESTATA delle altre pagine: titolo a sinistra, foto a destra */
 .testata {
   padding: 2.5rem 0;
@@ -239,13 +227,12 @@ summary:focus-visible {
 
 .testata-interna {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 2rem;
 }
 
 .testata-testo {
-  flex: 1 1 340px;
+  flex: 1; /* prende tutto lo spazio che avanza */
 }
 
 .testata h1 {
@@ -257,19 +244,65 @@ summary:focus-visible {
   font-size: 1.25rem;
 }
 
-.testata-interna > img {
-  flex: 0 1 380px;
-  width: 100%;
-  max-height: 300px;
-  object-fit: cover;
+.testata-interna img {
+  width: 380px;
+  height: 300px;
+  object-fit: cover; /* riempie lo spazio senza deformare la foto */
   border-radius: 18px;
+}
+
+/* Un'immagine intera, senza tagli, dentro la testata */
+.testata-interna .foto-contenuta {
+  object-fit: contain;
+  background-color: #e4eef1;
+}
+
+/* Loghi di SPID, CIE e CNS nella testata di Strumenti */
+.loghi-strumenti {
+  display: flex;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+}
+
+.logo-strumento {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  color: #0f3343;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+.logo-strumento:hover {
+  box-shadow: 0 6px 16px rgba(15, 51, 67, 0.25);
+}
+
+/* I tre loghi hanno forme diverse: diamo a ognuno la sua misura */
+.testata-interna .logo-spid {
+  width: auto;
+  height: 28px;
+  border-radius: 0;
+}
+
+.testata-interna .logo-cie {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+}
+
+.testata-interna .logo-cns {
+  width: auto;
+  height: 56px;
+  border-radius: 4px;
 }
 
 /* 7. FOTO */
 .foto {
   width: 100%;
   object-fit: cover;
-  border: 1px solid rgba(15, 51, 67, 0.1);
   border-radius: 18px;
   box-shadow: 0 10px 28px rgba(15, 51, 67, 0.24);
 }
@@ -279,7 +312,7 @@ summary:focus-visible {
 }
 
 .foto-larga {
-  aspect-ratio: 4 / 3;
+  height: 375px;
 }
 
 /* Uno schema disegnato: tutto intero, su sfondo bianco */
@@ -289,7 +322,7 @@ summary:focus-visible {
   background-color: #fff;
 }
 
-/* 8. RIQUADRI E CARD */
+/* 8. RIQUADRI ED ETICHETTE */
 .riquadro {
   height: 100%;
   padding: 1.5rem;
@@ -297,11 +330,6 @@ summary:focus-visible {
   border: 1px solid #c3ced2;
   border-radius: 18px;
   box-shadow: 0 6px 18px rgba(15, 51, 67, 0.12);
-}
-
-.riquadro p:last-child,
-.riquadro ul:last-child {
-  margin-bottom: 0;
 }
 
 .riquadro-vantaggi {
@@ -341,14 +369,14 @@ summary:focus-visible {
   background-color: #e4eef1;
 }
 
-/* Icona dentro un cerchio giallo, usata per i numeri */
+/* Numero dentro un cerchio giallo */
 .icona {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 3.25rem;
   height: 3.25rem;
   margin-bottom: 0.9rem;
+  line-height: 3.25rem; /* uguale all'altezza: il numero sta al centro */
+  text-align: center;
   font-size: 1.5rem;
   font-weight: 700;
   color: #0f3343;
@@ -369,24 +397,18 @@ summary:focus-visible {
   border: 2px solid #17475c;
   border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background-color 0.2s; /* il colore cambia piano */
 }
 
 .bottone:hover {
   color: #fff;
   background-color: #0f3343;
   border-color: #0f3343;
-  transform: translateY(-2px);
 }
 
 .bottone-contorno {
   color: #17475c;
   background-color: #fff;
-}
-
-.bottone-contorno:hover {
-  color: #fff;
-  background-color: #0f3343;
 }
 
 .bottone-ottone {
@@ -402,7 +424,6 @@ summary:focus-visible {
 }
 
 .bottone-chiaro {
-  color: #fff;
   background-color: transparent;
   border-color: #fff;
 }
@@ -415,22 +436,14 @@ summary:focus-visible {
 
 .fila-bottoni {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
 
-/* 10. TABELLE */
-.tabella-scorrevole {
-  overflow-x: auto;
-  margin: 1.5rem 0;
-  border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(15, 51, 67, 0.08);
-}
-
+/* 10. TABELLA DI CONFRONTO */
 .tabella {
   width: 100%;
-  min-width: 640px; /* se manca spazio, la tabella scorre di lato */
+  margin: 1.5rem 0;
   border-collapse: collapse;
   background-color: #fff;
 }
@@ -448,20 +461,14 @@ summary:focus-visible {
   background-color: #17475c;
 }
 
-.tabella tbody tr:last-child td,
-.tabella tbody tr:last-child th {
-  border-bottom: none;
-}
-
-/* 11. DOMANDE CHE SI APRONO */
+/* 11. DOMANDE CHE SI APRONO (details e summary) */
 .faq {
   margin-bottom: 0.7rem;
   padding: 0.9rem 1.1rem;
-  color: #1c2b33; /* testo scuro anche dentro la fascia scura, che lo farebbe bianco */
+  color: #1c2b33; /* testo scuro anche dentro la fascia scura */
   background-color: #fff;
   border: 1px solid #c3ced2;
   border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(15, 51, 67, 0.08);
 }
 
 .faq summary {
@@ -470,14 +477,9 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-.faq[open] {
-  box-shadow: 0 2px 12px rgba(15, 51, 67, 0.1);
-}
-
 /* 12. FILTRO DEI SERVIZI */
 .filtri {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
   margin: 1rem 0;
 }
@@ -492,70 +494,44 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-.filtro input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.filtro:has(input:checked) {
-  color: #fff;
-  background-color: #17475c;
-}
-
-.filtro:focus-within {
-  outline: 3px solid #8a5a06;
-  outline-offset: 3px;
-}
-
-.servizio {
-  display: flex;
-  flex-direction: column;
-  transition: opacity 0.3s, transform 0.3s;
-}
-
 .servizio .etichette {
-  margin-top: auto;
-  padding-top: 1rem;
+  margin-top: 1rem;
 }
 
 /* servizi.js cambia la classe della griglia: qui sbiadiscono
-   le schede che non accettano l'identità scelta. */
+   le schede che NON accettano l'identità scelta (:not vuol dire "non") */
 .mostra-spid .servizio:not(.accetta-spid),
 .mostra-cie .servizio:not(.accetta-cie),
 .mostra-cns .servizio:not(.accetta-cns) {
   opacity: 0.35;
-  transform: scale(0.96);
 }
 
 /* 13. SICUREZZA: telefono, scenario, porta */
 .telefono {
   max-width: 290px;
-  box-shadow: 0 10px 24px rgba(15, 51, 67, 0.2);
   min-height: 380px;
   margin: 0 auto;
   padding: 1.5rem 1rem 2rem;
   background-color: #fff;
   border: 10px solid #1c2b33;
   border-radius: 38px;
+  box-shadow: 0 10px 24px rgba(15, 51, 67, 0.2);
 }
 
-/* In alto il mittente, come nell'app dei messaggi del telefono */
+/* In alto il mittente, come nell'app dei messaggi */
 .telefono-testa {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
   padding-bottom: 0.75rem;
+  text-align: center;
   font-size: 0.95rem;
   border-bottom: 1px solid #e2e2e2;
 }
 
 .mittente-icona {
+  display: block;
   width: 2.6rem;
   height: 2.6rem;
+  margin: 0 auto 0.3rem;
   line-height: 2.6rem;
-  text-align: center;
   color: #fff;
   font-weight: 700;
   background-color: #6b7378;
@@ -577,18 +553,17 @@ summary:focus-visible {
   line-height: 1.45;
   background-color: #e9e9eb;
   border-radius: 18px 18px 18px 4px;
-  overflow-wrap: anywhere; /* il link lungo va a capo invece di uscire dal fumetto */
 }
 
 .sms-link {
   color: #0b63c4;
   text-decoration: underline;
+  word-break: break-all; /* il link lungo va a capo invece di uscire dal fumetto */
 }
 
+/* I tre segnali della truffa: all'inizio non si vedono */
 .segnale {
-  padding: 0.1rem 0;
   background-color: transparent;
-  transition: background-color 0.5s;
 }
 
 .segnale sup {
@@ -596,6 +571,7 @@ summary:focus-visible {
   font-weight: 700;
 }
 
+/* scenario.js aggiunge la classe "svelato" al messaggio: i segnali diventano gialli */
 .svelato .segnale {
   background-color: #f2b534;
 }
@@ -604,48 +580,45 @@ summary:focus-visible {
   display: inline;
 }
 
-.scelte {
-  display: grid;
-  gap: 0.75rem;
-}
-
 .scelte .bottone {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
   text-align: left;
 }
 
+/* Le frasi scritte dal JavaScript: verdi se giuste, rosse se sbagliate */
 .esito {
   margin-top: 1rem;
   margin-bottom: 0;
   font-weight: 700;
 }
 
-.esito-giusto,
-.esito-sbagliato {
+.esito-giusto {
   padding: 0.9rem 1.1rem;
+  color: #23633f;
+  background-color: #e3f1e8;
   border-radius: 10px;
 }
 
-.esito-giusto {
-  color: #23633f;
-  background-color: #e3f1e8;
-}
-
 .esito-sbagliato {
+  padding: 0.9rem 1.1rem;
   color: #96351f;
   background-color: #fbe9e4;
+  border-radius: 10px;
 }
 
+/* La porta: verde se chiusa, rossa se aperta (classe aggiunta da serrature.js) */
 .porta {
   padding: 1.5rem;
   text-align: center;
+  font-weight: 700;
   background-color: #e3f1e8;
   border-radius: 18px;
-  transition: background-color 0.4s;
 }
 
 .porta p {
   margin: 0 auto;
-  font-weight: 700;
 }
 
 .porta-aperta {
@@ -653,35 +626,20 @@ summary:focus-visible {
 }
 
 .interruttore {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
   margin-bottom: 0.75rem;
 }
 
 .interruttore input {
   width: 1.4rem;
   height: 1.4rem;
-  accent-color: #17475c;
+  vertical-align: middle;
 }
 
 /* 14. PASSWORD E CRITTOGRAFIA */
-.password-finta {
-  min-height: 3.5rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem 1rem;
-  overflow-wrap: anywhere;
-  color: #fff;
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 1.4rem;
-  background-color: #0f3343;
-  border-radius: 10px;
-}
-
 .cursore {
+  display: block;
   width: 100%;
   height: 2.5rem;
-  accent-color: #8a5a06;
 }
 
 .testo-cifrato {
@@ -694,31 +652,9 @@ summary:focus-visible {
 }
 
 /* 15. QUIZ */
-.avanzamento {
-  position: sticky;
-  top: 4.6rem;
-  z-index: 5;
-  padding: 1rem 0;
-  background-color: #fff;
-}
-
-.avanzamento p {
-  margin-bottom: 0.4rem;
-  font-weight: 700;
-}
-
-.barra-sfondo {
-  height: 0.9rem;
-  overflow: hidden;
-  background-color: #c3ced2;
-  border-radius: 999px;
-}
-
-.barra-avanzamento {
-  width: 0;
-  height: 100%;
-  background-color: #8a5a06;
-  transition: width 0.3s;
+.quiz {
+  max-width: 830px;
+  margin: 0 auto;
 }
 
 .domanda {
@@ -727,7 +663,6 @@ summary:focus-visible {
   background-color: #fff;
   border: 1px solid #c3ced2;
   border-radius: 18px;
-  box-shadow: 0 4px 14px rgba(15, 51, 67, 0.08);
 }
 
 .domanda legend {
@@ -738,86 +673,55 @@ summary:focus-visible {
 }
 
 .risposta {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
+  display: block;
   margin-bottom: 0.6rem;
   padding: 0.8rem 1rem;
   background-color: #e4eef1;
   border: 2px solid transparent;
   border-radius: 12px;
   cursor: pointer;
-  transition: border-color 0.2s;
 }
 
 .risposta:hover {
-  border-color: #c3ced2;
-}
-
-.risposta input {
-  flex-shrink: 0;
-  margin-top: 0.3rem;
-  accent-color: #17475c;
-}
-
-.risposta span {
-  flex: 1;
-}
-
-.avanzamento,
-#modulo-quiz {
-  max-width: 52rem;
-  margin-inline: auto;
-}
-
-.risposta:has(input:checked) {
   border-color: #17475c;
 }
 
-#risultato {
-  max-width: none;
-}
-
-#risultato:not(:empty) {
+/* Il punteggio finale: classe data da quiz.js */
+.esito-finale {
+  max-width: 830px;
+  margin: 1.5rem auto 0;
   padding: 1.5rem;
   color: #fff;
   font-size: 1.4rem;
-  font-weight: 700;
   background-color: #17475c;
   border-radius: 18px;
-}
-
-.domanda .esito {
-  max-width: none;
 }
 
 /* 16. HOME: card delle sezioni */
 .griglia-card {
   display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 1.25rem;
-  grid-template-columns: repeat(4, 1fr);
 }
 
 .card {
   display: block;
-  overflow: hidden;
-  box-shadow: 0 8px 22px rgba(15, 51, 67, 0.16);
+  overflow: hidden; /* la foto non esce dagli angoli arrotondati */
   color: #fff;
   text-decoration: none;
   background-color: #17475c;
   border-radius: 18px;
-  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 8px 22px rgba(15, 51, 67, 0.16);
 }
 
 .card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
-  object-fit: contain;
+  height: 190px;
+  object-fit: contain; /* l'immagine intera, senza tagli */
   background-color: #e4eef1;
 }
 
-/* La foto della CIE: un margine intorno, così sta al centro come i disegni delle altre card */
+/* La foto della CIE: un margine intorno, così sta al centro come i disegni */
 .card .card-foto {
   padding: 1.5rem 1.25rem;
 }
@@ -834,23 +738,24 @@ summary:focus-visible {
   margin-bottom: 0;
 }
 
-.card:hover {
-  color: #fff;
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(15, 51, 67, 0.2);
-}
-
 .card:hover h3 {
   color: #f2b534;
 }
 
-/* 17. STRUMENTI: i tre gradini della CIE */
-/* Tre colonne allineate in basso: i gradini salgono come una scala */
+/* 17. STRUMENTI: i tre gradini della CIE
+   Tre colonne allineate in basso: salgono come una scala */
 .gradini {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 0.75rem;
   align-items: end;
+}
+
+.gradino {
+  padding: 1.25rem;
+  color: #fff;
+  background-color: #17475c;
+  border-radius: 18px;
 }
 
 .gradino-2 {
@@ -861,33 +766,21 @@ summary:focus-visible {
   min-height: 17rem;
 }
 
-.gradino {
-  padding: 1.25rem;
-  color: #fff;
-  background-color: #17475c;
-  border-radius: 18px;
-}
-
 .gradino h4 {
   color: #fff;
 }
 
-.gradino p {
-  margin-bottom: 0;
+/* 18. PASSI NUMERATI */
+.passo {
+  padding-top: 1rem;
+  border-top: 3px solid #f2b534;
 }
 
-/* 18. PASSI NUMERATI */
 .numero {
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1;
   color: #8a5a06;
-}
-
-.passo {
-  height: 100%;
-  padding-top: 1rem;
-  border-top: 3px solid #f2b534;
 }
 
 /* 19. FOOTER */
@@ -919,64 +812,4 @@ summary:focus-visible {
 
 .h3 {
   font-size: 1.3rem;
-}
-
-.galleria img {
-  height: auto;
-}
-
-/* 21. LOGO NELL'APERTURA DELLA HOME */
-.logo-apertura img {
-  width: min(360px, 80%);
-  height: auto;
-  margin-inline: auto;
-}
-
-/* 22. LOGHI DEGLI STRUMENTI NELLA TESTATA */
-.loghi-strumenti {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  padding: 2rem 1.25rem;
-}
-
-.logo-strumento {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.1rem;
-  color: #0f3343;
-  font-weight: 700;
-  text-decoration: none;
-  background-color: #fff;
-  border-radius: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.logo-strumento:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(15, 51, 67, 0.25);
-}
-
-.logo-spid {
-  width: auto;
-  height: 28px;
-}
-
-.logo-cie {
-  width: 36px;
-  height: 36px;
-}
-
-.logo-cns {
-  width: auto;
-  height: 56px;
-  border-radius: 4px;
-}
-
-/* Un'immagine intera, senza tagli, dentro la testata */
-.foto-contenuta {
-  object-fit: contain;
-  background-color: #e4eef1;
 }

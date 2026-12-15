@@ -38,7 +38,7 @@
     <section class="sezione" id="phishing">
       <div class="contenitore">
         <h2>Messaggi truffa: che cosa faresti?</h2>
-        <div class="griglia">
+        <div class="due-colonne">
           <div class="telefono">
             <div class="telefono-testa">
               <span class="mittente-icona" aria-hidden="true">I</span>
@@ -90,7 +90,6 @@
             <h2>Quanto è lunga la tua password?</h2>
             <p>Non scriverla qui: scegli solo quanti caratteri ha.</p>
             <label for="lunghezza">Sposta il cursore: <strong id="lunghezza-testo">6 caratteri</strong></label>
-            <div class="password-finta" id="password-finta" aria-hidden="true">******</div>
             <input class="cursore" type="range" id="lunghezza" min="4" max="20" value="6">
             <p id="messaggio-password" class="esito" role="status"></p>
           </div>
@@ -115,11 +114,11 @@
             <p>È la verifica in due passaggi. Dopo la password serve qualcosa che hai solo tu: un codice temporaneo (OTP), una conferma nell'app o la carta.</p>
             <p>Prova: che cosa succede se un ladro scopre...</p>
             <div class="interruttore">
-              <input type="checkbox" id="ha-password" autocomplete="off">
+              <input type="checkbox" id="ha-password">
               <label for="ha-password">la tua password</label>
             </div>
             <div class="interruttore">
-              <input type="checkbox" id="ha-codice" autocomplete="off">
+              <input type="checkbox" id="ha-codice">
               <label for="ha-codice">il codice temporaneo</label>
             </div>
           </div>

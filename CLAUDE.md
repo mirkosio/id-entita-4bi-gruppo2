@@ -148,6 +148,10 @@ Cosa sanno fare in **CSS**: selettori, pseudo-classi, box model, unità, colori,
 
 Cosa sanno fare in **JavaScript** (livello verificato in laboratorio): variabili `let`, tipi di base, if/else, operatori, funzioni con parametri e return, `document.getElementById`, `textContent`, `classList`, eventi semplici (`onclick`, `addEventListener`), `.checked`.
 
+Ultima lezione di JavaScript in TPS (prof Arcidiacono, 13 novembre 2026, file `script13-11.js` su Teams): `let`, `Number(prompt())`, `console.log`, `alert`, operatori di confronto, `==` e `===`, `if / else if / else`, `&&` e `||`. Il JavaScript del sito va tenuto a questo livello, più `getElementById`, `textContent`, `className`/`classList`, `.checked` e `addEventListener`.
+
+Nel CSS evitare: `:has()`, `clamp()`, `min()`, `repeat(auto-fit, minmax())`, `aspect-ratio`, `transform`. Le griglie si scrivono con `1fr 1fr 1fr`.
+
 Cosa **non** hanno fatto: array, oggetti, cicli, `createElement`/`appendChild`, template literal, `localStorage`, JSON, timer, `fetch`, `try/catch`, moduli o più file JS con import.
 
 Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e mai come colonna portante. Meglio evitare: array, cicli, oggetti, `localStorage`, JSON, `fetch`, moduli. Se una funzionalità li richiede, scegli una soluzione più semplice.
