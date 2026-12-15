@@ -48,7 +48,8 @@ Le domande che si aprono usano `<details>` e `<summary>`: funzionano senza JavaS
 
 Il file `css/style.css` è diviso in parti numerate.
 
-- **Variabili:** in `:root` ci sono i colori, per esempio `--blu`. Si usano con `var(--blu)`. Cambiando il valore lì, cambia tutto il sito.
+- **Colori scritti direttamente:** niente variabili CSS, ogni regola ha il suo colore, per esempio `#17475c` per il blu. È più semplice da leggere, ma per cambiare un colore in tutto il sito bisogna usare "Trova e sostituisci" nell'editor.
+- **`@font-face`:** dice al browser dove trovare il file del carattere nella cartella `fonts/`. Ce ne sono due: testo normale e grassetto.
 - **Testo grande:** `font-size: 1.125rem` vale 18px, più dei 16px normali.
 - **Flexbox:** mette in fila gli elementi, per esempio i link del menu (`.navigazione`).
 - **Grid:** dispone le card e i riquadri (`.griglia`, `.due-colonne`).
@@ -57,8 +58,7 @@ Il file `css/style.css` è diviso in parti numerate.
 - **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
 - **Margine negativo:** il riquadro di Teresa ha `margin: -4rem auto 0`, quindi sale e si appoggia sopra la foto.
 - **`:has()`:** seleziona un elemento che contiene qualcosa. La usiamo per colorare il filtro scelto (`.filtro:has(input:checked)`) e la risposta selezionata nel quiz.
-- **Media query:** `@media (min-width: 768px)` contiene le regole valide solo sugli schermi larghi. Prima si scrive lo stile per il telefono, poi si aggiungono le modifiche per il computer.
-- **`prefers-reduced-motion`:** toglie le animazioni a chi lo ha chiesto nelle impostazioni del dispositivo.
+- **Media query:** `@media (min-width: 768px)` contiene le regole valide solo sugli schermi larghi. Prima si scrive lo stile per il telefono, poi si aggiungono le modifiche per il computer. In tutto ce ne sono tre: da 768px, da 992px e sotto i 900px per il menu.
 
 Il menu passa al pulsante "Menu" sotto i 900px: è la misura scritta nella media query.
 
@@ -168,7 +168,7 @@ Ognuno apre un file che non ha scritto e prova a rispondere:
 
 1. Che cosa succede quando si clicca sul menu?
 2. Come fa il quiz ad arrivare al punteggio?
-3. Come si cambia il colore blu di tutto il sito?
+3. Dove è scritto il colore blu del sito, e come lo cambieresti dappertutto?
 4. Che cosa fa il filtro dei servizi, e chi sbiadisce le schede?
 5. Quando si apre la porta con due serrature, e quale riga di codice lo decide?
 6. Che cosa succede al messaggio cifrato quando si clicca il pulsante?

@@ -41,9 +41,13 @@
         <h2>Messaggi truffa: che cosa faresti?</h2>
         <div class="griglia">
           <div class="telefono">
+            <div class="telefono-testa">
+              <span class="mittente-icona" aria-hidden="true">I</span>
+              <strong>INPS</strong>
+            </div>
+            <p class="sms-ora">SMS, oggi 09:41</p>
             <blockquote class="messaggio" id="messaggio">
-              <strong>INPS</strong><br>
-              Il tuo profilo è scaduto. <mark class="segnale">Aggiorna i dati<sup> 1</sup></mark> <mark class="segnale">entro oggi per evitare la sospensione della pensione<sup> 2</sup></mark>: <mark class="segnale">inps-aggiorna.example<sup> 3</sup></mark>
+              Gentile utente, il Suo profilo risulta scaduto. <mark class="segnale">Aggiorni i dati<sup> 1</sup></mark> <mark class="segnale">entro 24 ore per evitare la sospensione della pensione<sup> 2</sup></mark>. Accedi qui: <mark class="segnale"><span class="sms-link">https://inps-aggiorna.example/login</span><sup> 3</sup></mark>
             </blockquote>
           </div>
           <div>
@@ -68,7 +72,7 @@
           <div class="riquadro">
             <span class="icona" aria-hidden="true">2</span>
             <h3>Fretta o paura</h3>
-            <p>"Entro oggi", "sospensione", "conseguenze penali".</p>
+            <p>"Entro 24 ore", "sospensione", "conseguenze penali".</p>
           </div>
           <div class="riquadro">
             <span class="icona" aria-hidden="true">3</span>
@@ -132,8 +136,8 @@
       <div class="contenitore">
         <div class="due-colonne">
           <figure>
-            <img class="foto foto-larga" src="img/blocco-cifrario.jpg" alt="Un blocco di fogli con numeri casuali, usato per cifrare i messaggi" width="1280" height="853">
-            <figcaption>Un blocco usa e getta: ogni pagina ha numeri casuali, usati una sola volta. Con la chiave giusta il messaggio si legge, senza di essa è solo rumore.</figcaption>
+            <img class="foto schema" src="img/cifrario-cesare.png" alt="Schema del cifrario di Cesare: ogni lettera dell'alfabeto si sposta di tre posti, la A diventa D e la B diventa E" width="960" height="405">
+            <figcaption>Il cifrario di Cesare: ogni lettera si sposta di 3 posti, la A diventa D e la B diventa E. Chi conosce lo spostamento torna indietro e legge il messaggio.</figcaption>
           </figure>
           <div>
             <h2>Crittografia in parole semplici</h2>

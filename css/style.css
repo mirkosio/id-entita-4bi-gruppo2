@@ -1,4 +1,6 @@
-/* 0. CARATTERE: Atkinson Hyperlegible, salvato nella cartella fonts/ */
+/* 1. CARATTERE: Atkinson Hyperlegible, salvato nella cartella fonts/
+   @font-face dice al browser dove trovare il file del carattere:
+   uno per il testo normale (400) e uno per il grassetto (700). */
 @font-face {
   font-family: "Atkinson Hyperlegible";
   font-style: normal;
@@ -18,22 +20,6 @@
 /* ID-Entità: stile del sito.
    Nessun framework: solo CSS nostro, organizzato in parti numerate. */
 
-/* 1. VARIABILI: i colori del sito, da cambiare solo qui */
-:root {
-  --inchiostro: #1c2b33;
-  --blu: #17475c;
-  --blu-scuro: #0f3343;
-  --azzurro: #e4eef1;
-  --ottone: #f2b534;
-  --ottone-scuro: #8a5a06;
-  --bordo: #c3ced2;
-  --verde: #23633f;
-  --verde-chiaro: #e3f1e8;
-  --rosso: #96351f;
-  --rosso-chiaro: #fbe9e4;
-  --angolo: 18px;
-}
-
 /* 2. BASE */
 * {
   box-sizing: border-box;
@@ -48,7 +34,7 @@ body {
   font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
   font-size: 1.125rem; /* 18px: testo grande per chi legge con fatica */
   line-height: 1.6;
-  color: var(--inchiostro);
+  color: #1c2b33;
   background-color: #fff;
 }
 
@@ -58,7 +44,7 @@ h3,
 h4 {
   margin-top: 0;
   line-height: 1.15;
-  color: var(--blu-scuro);
+  color: #0f3343;
 }
 
 h1 {
@@ -81,7 +67,7 @@ p {
 }
 
 a {
-  color: var(--blu);
+  color: #17475c;
 }
 
 img {
@@ -110,7 +96,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--ottone-scuro);
+  outline: 3px solid #8a5a06;
   outline-offset: 3px;
 }
 
@@ -119,7 +105,7 @@ summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--blu-scuro);
+  background-color: #0f3343;
 }
 
 .barra {
@@ -147,7 +133,7 @@ summary:focus-visible {
 }
 
 .logo:hover {
-  color: var(--ottone);
+  color: #f2b534;
 }
 
 .navigazione {
@@ -167,8 +153,8 @@ summary:focus-visible {
 
 .navigazione a:hover,
 .navigazione a.attivo {
-  color: var(--ottone);
-  border-color: var(--ottone);
+  color: #f2b534;
+  border-color: #f2b534;
 }
 
 .bottone-menu {
@@ -189,12 +175,12 @@ summary:focus-visible {
 }
 
 .fascia {
-  background-color: var(--azzurro);
+  background-color: #e4eef1;
 }
 
 .fascia-scura {
   color: #fff;
-  background-color: var(--blu-scuro);
+  background-color: #0f3343;
 }
 
 .fascia-scura h2,
@@ -235,7 +221,7 @@ summary:focus-visible {
 .apertura {
   overflow: hidden;
   color: #fff;
-  background-color: var(--blu);
+  background-color: #17475c;
 }
 
 .apertura h1 {
@@ -250,7 +236,7 @@ summary:focus-visible {
 .testata {
   padding: 2.5rem 0;
   color: #fff;
-  background-color: var(--blu);
+  background-color: #17475c;
 }
 
 .testata-interna {
@@ -278,7 +264,7 @@ summary:focus-visible {
   width: 100%;
   max-height: 300px;
   object-fit: cover;
-  border-radius: var(--angolo);
+  border-radius: 18px;
 }
 
 /* 7. FOTO */
@@ -286,7 +272,7 @@ summary:focus-visible {
   width: 100%;
   object-fit: cover;
   border: 1px solid rgba(15, 51, 67, 0.1);
-  border-radius: var(--angolo);
+  border-radius: 18px;
   box-shadow: 0 10px 28px rgba(15, 51, 67, 0.24);
 }
 
@@ -298,13 +284,20 @@ summary:focus-visible {
   aspect-ratio: 4 / 5;
 }
 
+/* Uno schema disegnato: tutto intero, su sfondo bianco */
+.schema {
+  object-fit: contain;
+  padding: 1rem;
+  background-color: #fff;
+}
+
 .sopra-foto {
   position: relative;
   width: 90%;
   margin: -4rem auto 0;
   padding: 1.25rem 1.5rem;
   background-color: #fff;
-  border-radius: var(--angolo);
+  border-radius: 18px;
   box-shadow: 0 10px 30px rgba(15, 51, 67, 0.18);
 }
 
@@ -317,8 +310,8 @@ summary:focus-visible {
   height: 100%;
   padding: 1.5rem;
   background-color: #fff;
-  border: 1px solid var(--bordo);
-  border-radius: var(--angolo);
+  border: 1px solid #c3ced2;
+  border-radius: 18px;
   box-shadow: 0 6px 18px rgba(15, 51, 67, 0.12);
 }
 
@@ -328,21 +321,21 @@ summary:focus-visible {
 }
 
 .riquadro-vantaggi {
-  background-color: var(--verde-chiaro);
-  border-color: var(--verde-chiaro);
+  background-color: #e3f1e8;
+  border-color: #e3f1e8;
 }
 
 .riquadro-vantaggi h3 {
-  color: var(--verde);
+  color: #23633f;
 }
 
 .riquadro-rischi {
-  background-color: var(--rosso-chiaro);
-  border-color: var(--rosso-chiaro);
+  background-color: #fbe9e4;
+  border-color: #fbe9e4;
 }
 
 .riquadro-rischi h3 {
-  color: var(--rosso);
+  color: #96351f;
 }
 
 .elenco-spaziato li {
@@ -355,13 +348,13 @@ summary:focus-visible {
   color: #fff;
   font-size: 0.9rem;
   font-weight: 700;
-  background-color: var(--blu);
+  background-color: #17475c;
   border-radius: 999px;
 }
 
 .etichetta-chiara {
-  color: var(--inchiostro);
-  background-color: var(--azzurro);
+  color: #1c2b33;
+  background-color: #e4eef1;
 }
 
 /* Icona dentro un cerchio giallo, usata per i numeri */
@@ -374,8 +367,8 @@ summary:focus-visible {
   margin-bottom: 0.9rem;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--blu-scuro);
-  background-color: var(--ottone);
+  color: #0f3343;
+  background-color: #f2b534;
   border-radius: 50%;
 }
 
@@ -388,8 +381,8 @@ summary:focus-visible {
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
-  background-color: var(--blu);
-  border: 2px solid var(--blu);
+  background-color: #17475c;
+  border: 2px solid #17475c;
   border-radius: 12px;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
@@ -397,29 +390,29 @@ summary:focus-visible {
 
 .bottone:hover {
   color: #fff;
-  background-color: var(--blu-scuro);
-  border-color: var(--blu-scuro);
+  background-color: #0f3343;
+  border-color: #0f3343;
   transform: translateY(-2px);
 }
 
 .bottone-contorno {
-  color: var(--blu);
+  color: #17475c;
   background-color: #fff;
 }
 
 .bottone-contorno:hover {
   color: #fff;
-  background-color: var(--blu-scuro);
+  background-color: #0f3343;
 }
 
 .bottone-ottone {
-  color: var(--blu-scuro);
-  background-color: var(--ottone);
-  border-color: var(--ottone);
+  color: #0f3343;
+  background-color: #f2b534;
+  border-color: #f2b534;
 }
 
 .bottone-ottone:hover {
-  color: var(--blu-scuro);
+  color: #0f3343;
   background-color: #fff;
   border-color: #fff;
 }
@@ -431,7 +424,7 @@ summary:focus-visible {
 }
 
 .bottone-chiaro:hover {
-  color: var(--blu);
+  color: #17475c;
   background-color: #fff;
   border-color: #fff;
 }
@@ -447,7 +440,7 @@ summary:focus-visible {
 .tabella-scorrevole {
   overflow-x: auto;
   margin: 1.5rem 0;
-  border-radius: var(--angolo);
+  border-radius: 18px;
   box-shadow: 0 2px 12px rgba(15, 51, 67, 0.08);
 }
 
@@ -463,12 +456,12 @@ summary:focus-visible {
   padding: 0.9rem 1rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--bordo);
+  border-bottom: 1px solid #c3ced2;
 }
 
 .tabella thead th {
   color: #fff;
-  background-color: var(--blu);
+  background-color: #17475c;
 }
 
 .tabella tbody tr:last-child td,
@@ -481,13 +474,13 @@ summary:focus-visible {
   margin-bottom: 0.7rem;
   padding: 0.9rem 1.1rem;
   background-color: #fff;
-  border: 1px solid var(--bordo);
+  border: 1px solid #c3ced2;
   border-radius: 12px;
   box-shadow: 0 3px 10px rgba(15, 51, 67, 0.08);
 }
 
 .faq summary {
-  color: var(--blu-scuro);
+  color: #0f3343;
   font-weight: 700;
   cursor: pointer;
 }
@@ -506,10 +499,10 @@ summary:focus-visible {
 
 .filtro {
   padding: 0.5rem 1.1rem;
-  color: var(--blu);
+  color: #17475c;
   font-weight: 700;
   background-color: #fff;
-  border: 2px solid var(--blu);
+  border: 2px solid #17475c;
   border-radius: 999px;
   cursor: pointer;
 }
@@ -522,11 +515,11 @@ summary:focus-visible {
 
 .filtro:has(input:checked) {
   color: #fff;
-  background-color: var(--blu);
+  background-color: #17475c;
 }
 
 .filtro:focus-within {
-  outline: 3px solid var(--ottone-scuro);
+  outline: 3px solid #8a5a06;
   outline-offset: 3px;
 }
 
@@ -556,17 +549,55 @@ summary:focus-visible {
   box-shadow: 0 10px 24px rgba(15, 51, 67, 0.2);
   min-height: 380px;
   margin: 0 auto;
-  padding: 3rem 1rem 2rem;
-  background-color: var(--azzurro);
-  border: 10px solid var(--inchiostro);
+  padding: 1.5rem 1rem 2rem;
+  background-color: #fff;
+  border: 10px solid #1c2b33;
   border-radius: 38px;
 }
 
+/* In alto il mittente, come nell'app dei messaggi del telefono */
+.telefono-testa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding-bottom: 0.75rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.mittente-icona {
+  width: 2.6rem;
+  height: 2.6rem;
+  line-height: 2.6rem;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  background-color: #9aa5ab;
+  border-radius: 50%;
+}
+
+.sms-ora {
+  margin: 0.75rem 0 0.5rem;
+  color: #6b7378;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Il fumetto grigio del messaggio ricevuto */
 .messaggio {
-  margin-bottom: 0;
-  padding: 1rem;
-  background-color: #fff;
-  border-radius: 4px 18px 18px 18px;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  background-color: #e9e9eb;
+  border-radius: 18px 18px 18px 4px;
+  overflow-wrap: anywhere; /* il link lungo va a capo invece di uscire dal fumetto */
+}
+
+.sms-link {
+  color: #0b63c4;
+  text-decoration: underline;
 }
 
 .segnale {
@@ -581,7 +612,7 @@ summary:focus-visible {
 }
 
 .svelato .segnale {
-  background-color: var(--ottone);
+  background-color: #f2b534;
 }
 
 .svelato .segnale sup {
@@ -610,20 +641,20 @@ summary:focus-visible {
 }
 
 .esito-giusto {
-  color: var(--verde);
-  background-color: var(--verde-chiaro);
+  color: #23633f;
+  background-color: #e3f1e8;
 }
 
 .esito-sbagliato {
-  color: var(--rosso);
-  background-color: var(--rosso-chiaro);
+  color: #96351f;
+  background-color: #fbe9e4;
 }
 
 .porta {
   padding: 1.5rem;
   text-align: center;
-  background-color: var(--verde-chiaro);
-  border-radius: var(--angolo);
+  background-color: #e3f1e8;
+  border-radius: 18px;
   transition: background-color 0.4s;
 }
 
@@ -633,7 +664,7 @@ summary:focus-visible {
 }
 
 .porta-aperta {
-  background-color: var(--rosso-chiaro);
+  background-color: #fbe9e4;
 }
 
 .interruttore {
@@ -646,7 +677,7 @@ summary:focus-visible {
 .interruttore input {
   width: 1.4rem;
   height: 1.4rem;
-  accent-color: var(--blu);
+  accent-color: #17475c;
 }
 
 /* 14. PASSWORD E CRITTOGRAFIA */
@@ -658,22 +689,22 @@ summary:focus-visible {
   color: #fff;
   font-family: Consolas, "Courier New", monospace;
   font-size: 1.4rem;
-  background-color: var(--blu-scuro);
+  background-color: #0f3343;
   border-radius: 10px;
 }
 
 .cursore {
   width: 100%;
   height: 2.5rem;
-  accent-color: var(--ottone-scuro);
+  accent-color: #8a5a06;
 }
 
 .testo-cifrato {
   padding: 1.25rem;
-  color: var(--blu-scuro);
+  color: #0f3343;
   font-family: Consolas, "Courier New", monospace;
   font-size: 1.35rem;
-  background-color: var(--ottone);
+  background-color: #f2b534;
   border-radius: 10px;
 }
 
@@ -694,14 +725,14 @@ summary:focus-visible {
 .barra-sfondo {
   height: 0.9rem;
   overflow: hidden;
-  background-color: var(--bordo);
+  background-color: #c3ced2;
   border-radius: 999px;
 }
 
 .barra-avanzamento {
   width: 0;
   height: 100%;
-  background-color: var(--ottone-scuro);
+  background-color: #8a5a06;
   transition: width 0.3s;
 }
 
@@ -709,8 +740,8 @@ summary:focus-visible {
   margin: 0 0 1.5rem;
   padding: 1.25rem 1.25rem 0.75rem;
   background-color: #fff;
-  border: 1px solid var(--bordo);
-  border-radius: var(--angolo);
+  border: 1px solid #c3ced2;
+  border-radius: 18px;
   box-shadow: 0 4px 14px rgba(15, 51, 67, 0.08);
 }
 
@@ -718,7 +749,7 @@ summary:focus-visible {
   padding: 0 0.4rem;
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--blu-scuro);
+  color: #0f3343;
 }
 
 .risposta {
@@ -727,7 +758,7 @@ summary:focus-visible {
   gap: 0.6rem;
   margin-bottom: 0.6rem;
   padding: 0.8rem 1rem;
-  background-color: var(--azzurro);
+  background-color: #e4eef1;
   border: 2px solid transparent;
   border-radius: 12px;
   cursor: pointer;
@@ -735,13 +766,13 @@ summary:focus-visible {
 }
 
 .risposta:hover {
-  border-color: var(--bordo);
+  border-color: #c3ced2;
 }
 
 .risposta input {
   flex-shrink: 0;
   margin-top: 0.3rem;
-  accent-color: var(--blu);
+  accent-color: #17475c;
 }
 
 .risposta span {
@@ -756,7 +787,7 @@ summary:focus-visible {
 }
 
 .risposta:has(input:checked) {
-  border-color: var(--blu);
+  border-color: #17475c;
 }
 
 #risultato {
@@ -768,8 +799,8 @@ summary:focus-visible {
   color: #fff;
   font-size: 1.4rem;
   font-weight: 700;
-  background-color: var(--blu);
-  border-radius: var(--angolo);
+  background-color: #17475c;
+  border-radius: 18px;
 }
 
 .domanda .esito {
@@ -789,8 +820,8 @@ summary:focus-visible {
   box-shadow: 0 8px 22px rgba(15, 51, 67, 0.16);
   color: #fff;
   text-decoration: none;
-  background-color: var(--blu);
-  border-radius: var(--angolo);
+  background-color: #17475c;
+  border-radius: 18px;
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -799,7 +830,7 @@ summary:focus-visible {
   aspect-ratio: 4 / 3;
   height: auto;
   object-fit: contain;
-  background-color: var(--azzurro);
+  background-color: #e4eef1;
 }
 
 .card div {
@@ -821,18 +852,7 @@ summary:focus-visible {
 }
 
 .card:hover h3 {
-  color: var(--ottone);
-}
-
-/* La tessera CIE si inclina al passaggio del mouse (solo CSS) */
-.card-inclinata {
-  transition: transform 0.3s, box-shadow 0.3s;
-  box-shadow: 0 10px 26px rgba(15, 51, 67, 0.28);
-}
-
-.card-inclinata:hover {
-  transform: perspective(800px) rotateX(-4deg) rotateY(8deg);
-  box-shadow: 0 16px 36px rgba(15, 51, 67, 0.38);
+  color: #f2b534;
 }
 
 /* 17. STRUMENTI: i tre gradini della CIE */
@@ -844,8 +864,8 @@ summary:focus-visible {
 .gradino {
   padding: 1.25rem;
   color: #fff;
-  background-color: var(--blu);
-  border-radius: var(--angolo);
+  background-color: #17475c;
+  border-radius: 18px;
 }
 
 .gradino h3 {
@@ -861,13 +881,13 @@ summary:focus-visible {
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--ottone-scuro);
+  color: #8a5a06;
 }
 
 .passo {
   height: 100%;
   padding-top: 1rem;
-  border-top: 3px solid var(--ottone);
+  border-top: 3px solid #f2b534;
 }
 
 /* 19. FOOTER */
@@ -876,7 +896,7 @@ summary:focus-visible {
   padding: 2rem 0;
   color: #fff;
   font-size: 1rem;
-  background-color: var(--blu-scuro);
+  background-color: #0f3343;
 }
 
 .piede p {
@@ -921,8 +941,8 @@ summary:focus-visible {
 }
 
 @media (min-width: 992px) {
-
-  .griglia-card {
+  .griglia-card,
+  .griglia-4 {
     grid-template-columns: repeat(4, 1fr);
   }
 }
@@ -951,16 +971,7 @@ summary:focus-visible {
   }
 }
 
-/* 22. MENO MOVIMENTO, SE RICHIESTO */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* 23. PILA DI FIGURE E FOTO PICCOLA */
+/* 22. PILA DI FIGURE E FOTO PICCOLA */
 .pila-figure {
   display: grid;
   gap: 1.25rem;
@@ -971,7 +982,7 @@ summary:focus-visible {
   max-width: 320px;
 }
 
-/* 24. PICCOLE UTILITÀ */
+/* 23. PICCOLE UTILITÀ */
 .mt-2 {
   margin-top: 1rem;
 }
@@ -987,7 +998,6 @@ summary:focus-visible {
 .galleria img {
   height: auto;
 }
-
 
 /* 24. LOGO NELL'APERTURA DELLA HOME */
 .logo-apertura img {
@@ -1010,7 +1020,7 @@ summary:focus-visible {
   align-items: center;
   gap: 0.6rem;
   padding: 0.75rem 1.1rem;
-  color: var(--blu-scuro);
+  color: #0f3343;
   font-weight: 700;
   background-color: #fff;
   border-radius: 12px;
@@ -1035,12 +1045,5 @@ summary:focus-visible {
 /* Un'immagine intera, senza tagli, dentro la testata */
 .foto-contenuta {
   object-fit: contain;
-  background-color: var(--azzurro);
-}
-
-/* Quattro riquadri affiancati sugli schermi larghi */
-@media (min-width: 992px) {
-  .griglia-4 {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  background-color: #e4eef1;
 }

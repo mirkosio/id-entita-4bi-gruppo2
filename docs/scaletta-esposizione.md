@@ -79,14 +79,14 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 - **Niente framework:** li avevamo provati, ma per spiegarli servivano concetti non ancora fatti in classe. Così il codice è tutto nostro e spiegabile.
 - **Il menu:** in `main.js` aggiungiamo o togliamo una classe, e il CSS apre o chiude il menu.
 - **Le domande che si aprono:** usano il tag `<details>` dell'HTML, senza una riga di JavaScript.
-- **Il CSS:** variabili per i colori, flexbox per il menu, grid per le card, una media query per il telefono.
+- **Il CSS:** colori scritti direttamente, flexbox per il menu, grid per le card, media query per il telefono.
 
 **Passaggio:** "Vediamo se siete stati attenti: Mirko vi fa il quiz."
 
 **Domande possibili**
 
 - *Perché avete tolto le librerie?* Perché ogni riga deve essere spiegabile da noi: meno cose, più sicurezza all'esposizione.
-- *Che cos'è una variabile CSS?* Un valore riutilizzabile, come `--blu`: lo cambi in un punto e cambia tutto il sito.
+- *Perché non avete usato le variabili CSS?* Per tenere il foglio di stile più semplice da leggere: ogni regola ha il suo colore scritto lì. Il prezzo è che per cambiare un colore ovunque serve "Trova e sostituisci".
 - *Che differenza c'è tra HTML, CSS e JavaScript?* HTML è la struttura, CSS l'aspetto, JavaScript il comportamento.
 
 ## 5. Gagu: quiz, lavoro di gruppo e chiusura (2:30)

@@ -134,6 +134,7 @@ L'unica risorsa esterna è stata il carattere Atkinson Hyperlegible, ora salvato
 
 Cose da ricordare:
 - il nostro stile sta tutto in `css/style.css`;
+- niente variabili CSS: i colori sono scritti direttamente in ogni regola. Le uniche regole con la `@` sono i due `@font-face` del carattere e tre `@media`. Non aggiungerne altre senza chiedere;
 - il JavaScript è diviso per funzione: `main.js` (menu), `quiz.js`, `scenario.js`, `serrature.js`, `servizi.js`, `sicurezza.js`;
 - non aggiungere framework o librerie senza chiedere al gruppo.
 
