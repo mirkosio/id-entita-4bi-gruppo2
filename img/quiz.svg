@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Un foglio con tre risposte segnate come corrette">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Un foglio con tre risposte segnate come corrette">
   <rect width="800" height="600" fill="#e4eef1"/>
   <rect x="160" y="80" width="480" height="450" rx="24" fill="#ffffff" stroke="#17475c" stroke-width="8"/>
   <rect x="330" y="52" width="140" height="56" rx="16" fill="#17475c"/>
