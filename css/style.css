@@ -810,6 +810,11 @@ summary:focus-visible {
   background-color: #e4eef1;
 }
 
+/* La foto della CIE: un margine intorno, così sta al centro come i disegni delle altre card */
+.card .card-foto {
+  padding: 1.5rem 1.25rem;
+}
+
 .card div {
   padding: 1.25rem;
 }
