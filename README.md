@@ -137,11 +137,10 @@ id-entita-4bi-gruppo2/
 `-- docs/
     |-- traccia.md              consegna del docente
     |-- guida-codice.md         spiegazione di file, funzioni e scelte
-    |-- scaletta-esposizione.md chi presenta che cosa
     `-- img/                    screenshot per questo README
 ```
 
-La [guida al codice](docs/guida-codice.md) spiega che cosa fanno ogni file, ogni funzione e ogni scelta. La consegna è in [docs/traccia.md](docs/traccia.md), la divisione dell'esposizione in [docs/scaletta-esposizione.md](docs/scaletta-esposizione.md).
+La [guida al codice](docs/guida-codice.md) spiega che cosa fanno ogni file, ogni funzione e ogni scelta. La consegna è in [docs/traccia.md](docs/traccia.md).
 
 ## Divisione del lavoro
 
@@ -173,14 +172,14 @@ Argomento, target, messaggio, struttura delle pagine e tecnologie sono scelte de
 
 | Strumento | Per che cosa |
 | --- | --- |
-| Claude (Claude Code) | Codice e grafica delle pagine, testi, scelta delle immagini, ricerca sulle fonti ufficiali, README, guida al codice e scaletta |
+| Claude (Claude Code) | Codice e grafica delle pagine, testi, scelta delle immagini, ricerca sulle fonti ufficiali, README e guida al codice |
 | OpenCode con modello SubQ Savant | Prima struttura del sito e del README |
 
 Prompt principali:
 
 1. Creare lo scheletro di un sito multipagina in HTML, CSS e JavaScript.
 2. Realizzare il menu a tre linee per il telefono e il foglio di stile.
-3. Completare il sito seguendo la traccia e il nostro brief (`CLAUDE.md`), in HTML, CSS e JavaScript puri.
+3. Completare il sito seguendo la traccia del docente, in HTML, CSS e JavaScript puri.
 4. Controllare i contenuti sulle fonti ufficiali e aggiungere immagini libere, senza emoji.
 5. Scrivere una guida che spieghi a tutto il gruppo funzioni e scelte.
 6. Semplificare il codice togliendo i framework, così da poterlo spiegare con le competenze della classe.

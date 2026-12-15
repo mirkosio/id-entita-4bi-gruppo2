@@ -18,7 +18,7 @@ Questa guida serve a noi del gruppo: spiega che cosa fa ogni parte del sito e co
 | `js/sicurezza.js` | Cursore della password e messaggio cifrato | Sicurezza |
 | `js/quiz.js` | Controlla le risposte e calcola il punteggio | Quiz |
 
-**Chi studia che cosa:** nessuno deve sapere tutto a memoria. Ognuno impara bene la parte che presenta (vedi la [scaletta](scaletta-esposizione.md)) e sa dire in una frase che cosa fanno le altre.
+**Chi studia che cosa:** nessuno deve sapere tutto a memoria. Ognuno impara bene la parte che presenta e sa dire in una frase che cosa fanno le altre.
 
 ## HTML
 
