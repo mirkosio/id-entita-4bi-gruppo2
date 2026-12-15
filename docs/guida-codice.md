@@ -54,7 +54,7 @@ Il file `css/style.css` è diviso in parti numerate.
 - **Position sticky:** tiene fermo in alto il menu mentre si scorre.
 - **`object-fit: cover`:** riempie lo spazio con la foto senza deformarla, tagliando quello che avanza.
 - **`:not()`:** vuol dire "non". La usiamo solo nel filtro dei servizi, per sbiadire le schede che non accettano lo strumento scelto.
-- **Niente media query:** il sito è pensato solo per il computer, quindi non ci sono regole `@media`. Le colonne delle griglie sono scritte una volta sola, dentro le regole `.griglia`, `.due-colonne`, `.griglia-card` e `.gradini`.
+- **Una media query per il telefono:** in fondo al file c'è `@media (max-width: 800px) { ... }`. Le regole dentro valgono solo se lo schermo è largo al massimo 800px: tutte le griglie diventano una colonna (`grid-template-columns: 1fr`), i titoli si rimpiccioliscono e il menu va a capo sotto il logo. Sul computer non cambia niente. Per provarla basta restringere la finestra del browser.
 
 ## JavaScript
 

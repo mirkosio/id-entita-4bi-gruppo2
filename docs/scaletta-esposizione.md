@@ -78,7 +78,7 @@ Chi ha appena parlato passa al computer e cambia pagina per chi parla dopo. Cos�
 - **Tre linguaggi:** HTML per la struttura, CSS per l'aspetto, JavaScript per le interazioni.
 - **Niente framework:** li avevamo provati, ma per spiegarli servivano concetti non ancora fatti in classe. Così il codice è tutto nostro e spiegabile.
 - **Le domande che si aprono:** usano il tag `<details>` dell'HTML, senza una riga di JavaScript.
-- **Il CSS:** colori scritti direttamente, flexbox per il menu, grid per le card. Il sito è pensato per il computer, quindi niente media query.
+- **Il CSS:** colori scritti direttamente, flexbox per il menu, grid per le card. Una sola media query adatta il sito al telefono: restringere la finestra del browser davanti alla classe per farlo vedere.
 
 **Passaggio:** "Vediamo se siete stati attenti: Mirko vi fa il quiz."
 

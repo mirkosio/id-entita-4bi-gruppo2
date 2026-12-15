@@ -14,6 +14,7 @@
 <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
 <img src="https://img.shields.io/badge/framework-nessuno-17475c?style=flat-square" alt="Nessun framework">
+<img src="https://img.shields.io/badge/responsive-computer_e_telefono-17475c?style=flat-square" alt="Funziona su computer e telefono">
 <img src="https://img.shields.io/badge/GitHub_Pages-pubblicato-222222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages">
 <br>
 <img src="https://img.shields.io/badge/Educazione_Civica_+_TPSIT-classe_4Bi-17475c?style=flat-square" alt="Educazione Civica e TPSIT, classe 4Bi">
@@ -119,7 +120,7 @@ Ci sono anche le **domande che si aprono** (`<details>` e `<summary>`, senza Jav
 
 ## Come è fatto
 
-HTML, CSS e JavaScript in file separati, senza framework né librerie. Non serve installare nulla: basta aprire `index.html` con un doppio clic. Funziona anche senza Internet: il carattere Atkinson Hyperlegible è salvato nella cartella `fonts/`.
+HTML, CSS e JavaScript in file separati, senza framework né librerie. Non serve installare nulla: basta aprire `index.html` con un doppio clic. Funziona anche senza Internet: il carattere Atkinson Hyperlegible è salvato nella cartella `fonts/`. Si legge bene anche sul telefono: una sola media query mette le griglie in una colonna sotto gli 800px.
 
 ```
 id-entita-4bi-gruppo2/
@@ -185,6 +186,7 @@ Prompt principali:
 6. Semplificare il codice togliendo i framework, così da poterlo spiegare con le competenze della classe.
 7. Semplificare ancora HTML, CSS e JavaScript basandoci sugli esercizi fatti in laboratorio con il prof Arcidiacono (if, else if, else, operatori, `Number()`, `console.log`).
 8. Rendere il README più chiaro, con badge, screenshot delle pagine e mappa del sito.
+9. Adattare il sito al telefono con una sola media query, senza JavaScript.
 
 ---
 

@@ -134,7 +134,7 @@ L'unica risorsa esterna è stata il carattere Atkinson Hyperlegible, ora salvato
 
 Cose da ricordare:
 - il nostro stile sta tutto in `css/style.css`;
-- niente variabili CSS: i colori sono scritti direttamente in ogni regola. Le uniche regole con la `@` sono i due `@font-face` del carattere: niente `@media`, perché il sito è pensato solo per il computer. Non aggiungerne senza chiedere;
+- niente variabili CSS: i colori sono scritti direttamente in ogni regola. Le regole con la `@` sono i due `@font-face` del carattere e una sola `@media (max-width: 800px)` in fondo al file, per il telefono. Non aggiungerne altre senza chiedere;
 - il JavaScript è diviso per funzione: `quiz.js`, `scenario.js`, `serrature.js`, `servizi.js`, `sicurezza.js`;
 - non aggiungere framework o librerie senza chiedere al gruppo.
 
@@ -222,7 +222,7 @@ Prese:
 - interattività: quiz, SMS truffa, porta con due serrature, cursore della password, messaggio cifrato, filtro dei servizi;
 - tecnologie: HTML, CSS e JavaScript puri, senza framework;
 - la pagina servizi resta separata da strumenti;
-- il sito è pensato solo per il computer: niente media query e niente pulsante "Menu" per il telefono (tolto `main.js`);
+- il sito si adatta al telefono con una sola media query in fondo a `style.css` (griglie in una colonna, menu che va a capo). Niente pulsante "Menu" e niente JavaScript per il telefono (tolto `main.js`);
 - il sito è pubblicato su GitHub Pages dal branch `main`: ogni push aggiorna anche https://mirkosio.github.io/id-entita-4bi-gruppo2/
 
 Aperte:

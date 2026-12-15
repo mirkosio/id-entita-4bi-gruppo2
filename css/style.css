@@ -813,3 +813,75 @@ section {
 .h3 {
   font-size: 1.3rem;
 }
+
+/* 21. TELEFONO
+   @media applica queste regole solo quando lo schermo è largo al massimo 800px.
+   Tutte le griglie diventano una colonna sola, i titoli si rimpiccioliscono
+   e il menu va a capo sotto il logo. */
+@media (max-width: 800px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .sezione {
+    padding: 3rem 0;
+  }
+
+  /* Il menu non resta fermo in alto: occuperebbe troppo spazio */
+  .intestazione {
+    position: static;
+  }
+
+  .barra,
+  .testata-interna {
+    flex-direction: column;
+  }
+
+  .navigazione,
+  .loghi-strumenti,
+  .fila-bottoni,
+  .filtri {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .griglia,
+  .griglia-2,
+  .griglia-4,
+  .due-colonne,
+  .griglia-card,
+  .gradini {
+    grid-template-columns: 1fr;
+  }
+
+  .testata-interna img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .logo-apertura img {
+    width: 200px;
+  }
+
+  .foto-larga {
+    height: 250px;
+  }
+
+  .gradino-2,
+  .gradino-3 {
+    min-height: 0;
+  }
+
+  .tabella {
+    font-size: 0.85rem;
+  }
+
+  .tabella th,
+  .tabella td {
+    padding: 0.5rem;
+  }
+}
