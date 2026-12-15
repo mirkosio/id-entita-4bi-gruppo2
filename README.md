@@ -86,7 +86,7 @@ Tutte le pagine consultate, con i link precisi, sono in [fonti.html](fonti.html)
 - Servizi: [inps.it](https://www.inps.it), [ioapp.it](https://ioapp.it), [agenziaentrate.gov.it](https://www.agenziaentrate.gov.it), [anagrafenazionale.interno.it](https://www.anagrafenazionale.interno.it), [fascicolosanitario.gov.it](https://www.fascicolosanitario.gov.it), [pagopa.gov.it](https://www.pagopa.gov.it)
 - Sicurezza: [garanteprivacy.it](https://www.garanteprivacy.it), [cert-agid.gov.it](https://cert-agid.gov.it), [commissariatodips.it](https://www.commissariatodips.it)
 
-Le foto vengono da Wikimedia Commons, con licenza Creative Commons. Il logo e l'illustrazione del quiz sono disegni nostri. Autori e licenze sono in `fonti.html`.
+Le foto vengono da Wikimedia Commons e da siti indicati in `fonti.html`, con le rispettive provenienze. Il logo, il lucchetto, la finestra dei servizi e l'illustrazione del quiz sono disegni nostri.
 
 ## Strumenti di IA
 

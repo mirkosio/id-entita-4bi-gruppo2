@@ -119,7 +119,7 @@ Il sito è completo e funzionante (14 dicembre 2026):
 - le 6 pagine HTML hanno testi, menu e footer. Menu e footer sono ripetuti in ogni pagina: una modifica va fatta in tutte e sei;
 - `css/style.css` contiene tutto il nostro stile, diviso in parti numerate;
 - `js/main.js` apre e chiude il menu, `js/quiz.js` gestisce il quiz, `js/scenario.js` la simulazione dell'SMS truffa, `js/serrature.js` la porta con due serrature, `js/servizi.js` il filtro dei servizi, `js/sicurezza.js` la password e il messaggio cifrato;
-- `img/` contiene otto foto con licenza Creative Commons (citate in `fonti.html`), il logo e un'illustrazione del quiz;
+- `img/` contiene foto da Wikimedia Commons e da siti ufficiali (provenienze in `fonti.html`), il logo ID-Entità (intero, icona per header e favicon) e illustrazioni SVG nostre (lucchetto, servizi, quiz);
 - `docs/traccia.md` è la consegna originale del docente;
 - `docs/guida-codice.md` spiega al gruppo funzioni e scelte. Va aggiornata insieme al codice;
 - `docs/scaletta-esposizione.md` divide l'esposizione tra i cinque componenti.
@@ -159,7 +159,7 @@ Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e m
 - Commenti brevi in italiano su ogni blocco JavaScript, così ogni componente può spiegarlo.
 - Niente separatori a pallino nei testi, nei titoli o nel footer.
 - Niente emoji nei contenuti del sito e nella documentazione.
-- Niente estetica "da AI": niente gradienti esagerati, vetro, testi generici da marketing. Stile leggibile e adatto a un pubblico ampio, ma non spoglio: foto, schede e piccole interazioni al posto di lunghe colonne di testo. La forma guida è il buco della serratura.
+- Niente estetica "da AI": niente gradienti esagerati, vetro, testi generici da marketing. Stile leggibile e adatto a un pubblico ampio, ma non spoglio: foto, schede e piccole interazioni al posto di lunghe colonne di testo. Il motivo guida è la chiave: il logo, la metafora della chiave di casa e le serrature spiegate nelle pagine.
 - Font di base grande (18px circa), buon contrasto, link chiari, `alt` per le immagini.
 - Nomi dei file in minuscolo, senza spazi.
 - Commit in italiano, brevi e descrittivi.
@@ -172,7 +172,7 @@ Regola: si possono usare anche cose non fatte, ma solo se facili da spiegare e m
 - Distingui i fatti dalle opinioni e dai consigli pratici.
 - Vantaggi e rischi dell'identità digitale devono essere entrambi presenti.
 - Non inserire form che chiedono password, credenziali o dati personali reali.
-- Usare solo immagini con licenza libera, salvate in `img/` e con autore e licenza in `fonti.html`.
+- Usare immagini libere o tratte dai siti ufficiali, salvate in `img/` e con provenienza (e licenza, se nota) in `fonti.html`.
 
 ## Divisione del lavoro e tempi
 
