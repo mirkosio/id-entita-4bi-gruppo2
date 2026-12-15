@@ -152,8 +152,12 @@ summary:focus-visible {
   transition: color 0.2s, border-color 0.2s;
 }
 
+.navigazione a:hover,
 .navigazione a.attivo {
   color: #f2b534;
+}
+
+.navigazione a.attivo {
   border-color: #f2b534;
 }
 
