@@ -95,11 +95,11 @@ flowchart LR
 
 <table>
   <tr>
-    <td align="center" width="110"><img src="img/quiz.svg" alt="" width="70"></td>
+    <td align="center" width="110"><img src="img/icona-quiz.svg" alt="" width="70"></td>
     <td><b>Quiz</b><br>Controlla che si sia risposto a tutto, spiega ogni domanda, calcola il punteggio e chiude con le tre regole da ricordare. <code>js/quiz.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/lucchetto.svg" alt="" width="70"></td>
+    <td align="center"><img src="img/icona-sicurezza.svg" alt="" width="70"></td>
     <td><b>SMS truffa</b><br>Il visitatore sceglie come reagire a un falso SMS dell'INPS, vede la conseguenza e scopre i tre segnali nel messaggio. <code>js/scenario.js</code></td>
   </tr>
   <tr>
@@ -107,7 +107,7 @@ flowchart LR
     <td><b>Porta con due serrature</b><br>Mostra perché la password da sola non basta a un ladro: la verifica in due passaggi. <code>js/serrature.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/lucchetto.svg" alt="" width="70"></td>
+    <td align="center"><img src="img/cifrario-cesare.png" alt="" width="70"></td>
     <td><b>Cursore della password e messaggio cifrato</b><br>Quanto deve essere lunga una password, senza scriverne una vera, e il cifrario di Cesare con un clic. <code>js/sicurezza.js</code></td>
   </tr>
   <tr>
