@@ -963,9 +963,13 @@ section {
 }
 
 
-/* I loghi non hanno mai angoli vivi */
-.logo-chip img,
-.servizio-logo img,
-.logo-strumento img {
+/* Le immagini quadrate dei loghi hanno gli angoli smussati;
+   gli SVG con lo sfondo trasparente restano come sono. */
+.logo-chip img[src$=".jpg"],
+.logo-chip img[src$=".png"],
+.servizio-logo img[src$=".jpg"],
+.servizio-logo img[src$=".png"],
+.logo-strumento img[src$=".jpg"],
+.logo-strumento img[src$=".png"] {
   border-radius: 8px;
 }
