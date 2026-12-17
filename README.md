@@ -77,7 +77,7 @@ flowchart LR
     <td width="50%"><img src="docs/img/servizi.png" alt="Pagina Servizi"><br><b>Servizi</b>: INPS, app IO, Agenzia delle Entrate e altri, con il filtro per strumento</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/img/sicurezza.png" alt="Pagina Sicurezza"><br><b>Sicurezza</b>: SMS truffa, password, verifica in due passaggi, crittografia, impronta digitale</td>
+    <td width="50%"><img src="docs/img/sicurezza.png" alt="Pagina Sicurezza"><br><b>Sicurezza</b>: SMS truffa, password, verifica in due passaggi, crittografia, digital footprint</td>
     <td width="50%"><img src="docs/img/quiz.png" alt="Pagina Quiz"><br><b>Quiz</b>: cinque domande con spiegazioni, punteggio e regole da ricordare</td>
   </tr>
 </table>
@@ -87,7 +87,7 @@ flowchart LR
 | `index.html` | Che cos'è l'identità digitale, vantaggi e rischi, da dove iniziare |
 | `strumenti.html` | SPID, CIE e CNS: come si ottengono, tabella di confronto, novità |
 | `servizi.html` | INPS, app IO, Fascicolo Sanitario e altri: che cosa fanno e come si entra |
-| `sicurezza.html` | Simulazione di un SMS truffa, password, due passaggi, crittografia, impronta digitale |
+| `sicurezza.html` | Simulazione di un SMS truffa, password, due passaggi, crittografia, digital footprint |
 | `quiz.html` | Cinque domande con spiegazioni, punteggio e regole finali |
 | `fonti.html` | Fonti consultate, crediti delle immagini, tecnologie usate |
 
