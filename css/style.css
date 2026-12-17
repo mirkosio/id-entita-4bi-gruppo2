@@ -766,7 +766,7 @@ section {
 }
 
 .logo-chip.scuro {
-  background-color: #0f3343;
+  background-color: #e4eef1;
 }
 
 .logo-chip img {
@@ -785,7 +785,7 @@ section {
   height: 64px;
   margin-bottom: 1rem;
   padding: 0.5rem;
-  background-color: #e4eef1;
+  background-color: #fff;
   border-radius: 12px;
 }
 
@@ -951,7 +951,7 @@ section {
   #griglia-servizi .servizio:nth-child(6n + 4) .servizio-logo,
   #griglia-servizi .servizio:nth-child(6n + 5) .servizio-logo,
   #griglia-servizi .servizio:nth-child(6n + 6) .servizio-logo {
-    background-color: #0f3343;
+    background-color: #e4eef1;
   }
 }
 
