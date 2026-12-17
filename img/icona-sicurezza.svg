@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Uno scudo con una spunta">
   <rect width="800" height="600" fill="#e4eef1"/>
-  <circle cx="400" cy="300" r="225" fill="#ffffff"/>
-  <path d="M400 120 L600 190 V320 C600 430 510 490 400 520 C290 490 200 430 200 320 V190 Z" fill="#0f3343"/>
-  <path d="M400 168 L566 224 V320 C566 410 493 460 400 485 C307 460 234 410 234 320 V224 Z" fill="#17475c"/>
-  <path d="M325 320 l52 52 l108 -118" fill="none" stroke="#f2b534" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 90 L540 150 V330 C540 450 470 505 400 535 C330 505 260 450 260 330 V150 Z" fill="#0f3343"/>
+  <path d="M400 132 L514 180 V330 C514 427 455 472 400 497 C345 472 286 427 286 330 V180 Z" fill="#17475c"/>
+  <path d="M330 320 l52 52 l108 -118" fill="none" stroke="#f2b534" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
