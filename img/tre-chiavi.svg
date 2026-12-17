@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Tre chiavi: SPID, CIE e CNS">
+  <rect width="800" height="600" fill="#e4eef1"/>
+
+  <g>
+    <rect x="90" y="60" width="620" height="130" rx="20" fill="#ffffff" stroke="#0f3343" stroke-width="5"/>
+    <circle cx="180" cy="125" r="42" fill="#0f3343"/>
+    <circle cx="180" cy="125" r="15" fill="#e4eef1"/>
+    <rect x="216" y="115" width="150" height="20" fill="#0f3343"/>
+    <rect x="320" y="115" width="20" height="42" fill="#0f3343"/>
+    <rect x="356" y="115" width="20" height="32" fill="#0f3343"/>
+    <text x="530" y="142" text-anchor="middle" font-family="Verdana, sans-serif" font-size="42" font-weight="bold" fill="#0f3343">SPID</text>
+  </g>
+
+  <g>
+    <rect x="90" y="235" width="620" height="130" rx="20" fill="#ffffff" stroke="#0f3343" stroke-width="5"/>
+    <circle cx="180" cy="300" r="42" fill="#0f3343"/>
+    <circle cx="180" cy="300" r="15" fill="#e4eef1"/>
+    <rect x="216" y="290" width="150" height="20" fill="#0f3343"/>
+    <rect x="320" y="290" width="20" height="42" fill="#0f3343"/>
+    <rect x="356" y="290" width="20" height="32" fill="#0f3343"/>
+    <text x="530" y="317" text-anchor="middle" font-family="Verdana, sans-serif" font-size="42" font-weight="bold" fill="#0f3343">CIE</text>
+  </g>
+
+  <g>
+    <rect x="90" y="410" width="620" height="130" rx="20" fill="#ffffff" stroke="#0f3343" stroke-width="5"/>
+    <circle cx="180" cy="475" r="42" fill="#0f3343"/>
+    <circle cx="180" cy="475" r="15" fill="#e4eef1"/>
+    <rect x="216" y="465" width="150" height="20" fill="#0f3343"/>
+    <rect x="320" y="465" width="20" height="42" fill="#0f3343"/>
+    <rect x="356" y="465" width="20" height="32" fill="#0f3343"/>
+    <text x="530" y="492" text-anchor="middle" font-family="Verdana, sans-serif" font-size="42" font-weight="bold" fill="#0f3343">CNS</text>
+  </g>
+</svg>
