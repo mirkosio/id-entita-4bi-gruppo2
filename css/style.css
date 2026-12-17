@@ -950,12 +950,12 @@ section {
 }
 
 
-/* Righe alternate nelle schede dei servizi:
-   la prima riga chiara, la seconda azzurra, poi di nuovo chiara... */
+/* Righe alternate nei riquadri dei loghi:
+   la prima riga chiara, la seconda scura, poi di nuovo chiara... */
 @media (min-width: 801px) {
-  #griglia-servizi .servizio:nth-child(6n + 4),
-  #griglia-servizi .servizio:nth-child(6n + 5),
-  #griglia-servizi .servizio:nth-child(6n + 6) {
-    background-color: #e4eef1;
+  #griglia-servizi .servizio:nth-child(6n + 4) .servizio-logo,
+  #griglia-servizi .servizio:nth-child(6n + 5) .servizio-logo,
+  #griglia-servizi .servizio:nth-child(6n + 6) .servizio-logo {
+    background-color: #0f3343;
   }
 }
