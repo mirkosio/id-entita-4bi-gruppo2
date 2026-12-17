@@ -962,3 +962,9 @@ section {
 .logo-strumento img[src$=".png"] {
   border-radius: 8px;
 }
+
+
+/* I loghi quadrati possono usare tutta l'altezza utile del riquadro */
+.servizio-logo img[src$="-senza-sfondo.png"] {
+  max-height: 48px;
+}
