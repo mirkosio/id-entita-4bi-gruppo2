@@ -107,7 +107,7 @@ flowchart LR
     <td><b>Porta con due serrature</b><br>Mostra perché la password da sola non basta a un ladro: la verifica in due passaggi. <code>js/serrature.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/cifrario-cesare.png" alt="" width="70"></td>
+    <td align="center"><img src="img/cifrario-cesare.png" alt="" width="130"></td>
     <td><b>Cursore della password e messaggio cifrato</b><br>Quanto deve essere lunga una password, senza scriverne una vera, e il cifrario di Cesare con un clic. <code>js/sicurezza.js</code></td>
   </tr>
   <tr>

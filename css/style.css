@@ -746,6 +746,7 @@ section {
 /* La card Strumenti mostra i tre loghi invece di una foto */
 .card-loghi {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 1.25rem;
