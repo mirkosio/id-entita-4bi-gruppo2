@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/logo.svg" alt="Logo ID-Entità" width="150">
+<img src="img/logo.svg?v=2" alt="Logo ID-Entità" width="150">
 
 # ID-Entità
 
@@ -24,7 +24,7 @@
 
 <br><br>
 
-<img src="docs/img/home.png" alt="La home del sito ID-Entità" width="850">
+<img src="docs/img/home.png?v=2" alt="La home del sito ID-Entità" width="850">
 
 </div>
 
@@ -73,12 +73,12 @@ flowchart LR
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/img/strumenti.png" alt="Pagina Strumenti"><br><b>Strumenti</b>: SPID, CIE e CNS a confronto, con i punti di forza e le attenzioni di ognuno</td>
-    <td width="50%"><img src="docs/img/servizi.png" alt="Pagina Servizi"><br><b>Servizi</b>: INPS, app IO, Agenzia delle Entrate e altri, con il filtro per strumento</td>
+    <td width="50%"><img src="docs/img/strumenti.png?v=2" alt="Pagina Strumenti"><br><b>Strumenti</b>: SPID, CIE e CNS a confronto, con i punti di forza e le attenzioni di ognuno</td>
+    <td width="50%"><img src="docs/img/servizi.png?v=2" alt="Pagina Servizi"><br><b>Servizi</b>: INPS, app IO, Agenzia delle Entrate e altri, con il filtro per strumento</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/img/sicurezza.png" alt="Pagina Sicurezza"><br><b>Sicurezza</b>: SMS truffa, password, verifica in due passaggi, crittografia, digital footprint</td>
-    <td width="50%"><img src="docs/img/quiz.png" alt="Pagina Quiz"><br><b>Quiz</b>: cinque domande con spiegazioni, punteggio e regole da ricordare</td>
+    <td width="50%"><img src="docs/img/sicurezza.png?v=2" alt="Pagina Sicurezza"><br><b>Sicurezza</b>: SMS truffa, password, verifica in due passaggi, crittografia, digital footprint</td>
+    <td width="50%"><img src="docs/img/quiz.png?v=2" alt="Pagina Quiz"><br><b>Quiz</b>: cinque domande con spiegazioni, punteggio e regole da ricordare</td>
   </tr>
 </table>
 
@@ -95,23 +95,23 @@ flowchart LR
 
 <table>
   <tr>
-    <td align="center" width="110"><img src="img/icona-quiz.svg" alt="" width="70"></td>
+    <td align="center" width="110"><img src="img/icona-quiz.svg?v=2" alt="" width="70"></td>
     <td><b>Quiz</b><br>Controlla che si sia risposto a tutto, spiega ogni domanda, calcola il punteggio e chiude con le tre regole da ricordare. <code>js/quiz.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/icona-sicurezza.svg" alt="" width="70"></td>
+    <td align="center"><img src="img/icona-sicurezza.svg?v=2" alt="" width="70"></td>
     <td><b>SMS truffa</b><br>Il visitatore sceglie come reagire a un falso SMS dell'INPS, vede la conseguenza e scopre i tre segnali nel messaggio. <code>js/scenario.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/logo-icona.svg" alt="" width="54"></td>
+    <td align="center"><img src="img/logo-icona.svg?v=2" alt="" width="54"></td>
     <td><b>Porta con due serrature</b><br>Mostra perché la password da sola non basta a un ladro: la verifica in due passaggi. <code>js/serrature.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/cifrario-cesare.png" alt="" width="130"></td>
+    <td align="center"><img src="img/cifrario-cesare.png?v=2" alt="" width="130"></td>
     <td><b>Cursore della password e messaggio cifrato</b><br>Quanto deve essere lunga una password, senza scriverne una vera, e il cifrario di Cesare con un clic. <code>js/sicurezza.js</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="img/servizi.svg" alt="" width="70"></td>
+    <td align="center"><img src="img/servizi.svg?v=2" alt="" width="70"></td>
     <td><b>Filtro dei servizi</b><br>Si sceglie SPID, CIE o CNS e restano in evidenza i servizi che li accettano. <code>js/servizi.js</code></td>
   </tr>
 </table>
