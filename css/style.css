@@ -304,7 +304,7 @@ section {
   width: 100%;
   object-fit: cover;
   border-radius: 18px;
-  box-shadow: 0 14px 34px rgba(15, 51, 67, 0.32);
+  box-shadow: 0 10px 24px rgba(15, 51, 67, 0.18);
 }
 
 .foto-piccola {
@@ -469,7 +469,7 @@ section {
   background-color: #fff;
   border: 1px solid #c3ced2;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(15, 51, 67, 0.08);
+  box-shadow: 0 8px 20px rgba(15, 51, 67, 0.14);
 }
 
 .faq summary {
@@ -664,7 +664,7 @@ section {
   background-color: #fff;
   border: 1px solid #c3ced2;
   border-radius: 18px;
-  box-shadow: 0 4px 12px rgba(15, 51, 67, 0.08);
+  box-shadow: 0 8px 20px rgba(15, 51, 67, 0.14);
 }
 
 .domanda legend {
