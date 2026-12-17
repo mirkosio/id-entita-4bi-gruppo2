@@ -972,3 +972,10 @@ section {
 .servizio-logo img[src$="-senza-sfondo.png"] {
   max-height: 48px;
 }
+
+
+/* Un'immagine larga ma non a tutta pagina */
+.foto-media {
+  max-width: 640px;
+  margin-inline: auto;
+}
