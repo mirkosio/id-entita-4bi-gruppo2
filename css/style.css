@@ -766,8 +766,9 @@ section {
   width: 84px;
   height: 60px;
   padding: 0.5rem;
+  overflow: hidden;
   background-color: #fff;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .logo-chip.scuro {
@@ -790,8 +791,9 @@ section {
   height: 64px;
   margin-bottom: 1rem;
   padding: 0.5rem;
+  overflow: hidden;
   background-color: #e4eef1;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .servizio-logo.scuro {
@@ -958,4 +960,12 @@ section {
   #griglia-servizi .servizio:nth-child(6n + 6) .servizio-logo {
     background-color: #0f3343;
   }
+}
+
+
+/* I loghi non hanno mai angoli vivi */
+.logo-chip img,
+.servizio-logo img,
+.logo-strumento img {
+  border-radius: 8px;
 }
