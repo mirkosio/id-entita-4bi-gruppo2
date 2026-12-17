@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Uno scudo con una spunta">
+  <rect width="800" height="600" fill="#e4eef1"/>
+  <path d="M400 110 L610 185 V330 C610 445 515 505 400 535 C285 505 190 445 190 330 V185 Z" fill="#0f3343"/>
+  <path d="M320 320 l52 52 l108 -118" fill="none" stroke="#e4eef1" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
