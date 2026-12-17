@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Un punto interrogativo con una spunta">
   <rect width="800" height="600" fill="#e4eef1"/>
-  <circle cx="400" cy="300" r="225" fill="#ffffff"/>
   <rect x="245" y="125" width="290" height="330" rx="26" fill="#17475c"/>
   <rect x="285" y="165" width="290" height="330" rx="26" fill="#0f3343"/>
   <text x="430" y="405" text-anchor="middle" font-family="Verdana, sans-serif" font-size="200" font-weight="bold" fill="#e4eef1">?</text>
