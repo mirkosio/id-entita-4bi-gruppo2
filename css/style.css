@@ -272,8 +272,12 @@ section {
   color: #0f3343;
   font-weight: 700;
   text-decoration: none;
-  background-color: #fff;
+  background-color: #e4eef1;
   border-radius: 12px;
+}
+
+.logo-strumento.scuro {
+  background-color: #0f3343;
 }
 
 .logo-strumento:hover {
@@ -757,7 +761,7 @@ section {
   width: 84px;
   height: 60px;
   padding: 0.5rem;
-  background-color: #fff;
+  background-color: #e4eef1;
   border-radius: 12px;
 }
 
