@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80" role="img" aria-label="Banca">
-  <circle cx="60" cy="40" r="32" fill="#17475c"/>
-  <circle cx="60" cy="40" r="24" fill="none" stroke="#e4eef1" stroke-width="3"/>
-  <text x="60" y="52" text-anchor="middle" font-family="Verdana, sans-serif" font-size="30" font-weight="bold" fill="#e4eef1">€</text>
-</svg>
