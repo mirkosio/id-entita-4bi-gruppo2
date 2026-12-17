@@ -750,15 +750,6 @@ section {
   background-color: #e4eef1;
 }
 
-.card-loghi img {
-  width: auto;
-  height: auto;
-  max-width: 28%;
-  max-height: 48px;
-  object-fit: contain;
-  background: none;
-}
-
 .logo-chip {
   display: flex;
   align-items: center;
@@ -766,7 +757,6 @@ section {
   width: 84px;
   height: 60px;
   padding: 0.5rem;
-  overflow: hidden;
   background-color: #fff;
   border-radius: 12px;
 }
@@ -791,7 +781,6 @@ section {
   height: 64px;
   margin-bottom: 1rem;
   padding: 0.5rem;
-  overflow: hidden;
   background-color: #e4eef1;
   border-radius: 12px;
 }
