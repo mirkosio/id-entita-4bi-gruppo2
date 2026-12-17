@@ -173,7 +173,7 @@ Argomento, target, messaggio, struttura delle pagine e tecnologie sono scelte de
 | Strumento | Per che cosa |
 | --- | --- |
 | Claude (Claude Code) | Codice e grafica delle pagine, testi, scelta delle immagini, ricerca sulle fonti ufficiali, README e guida al codice |
-| OpenCode con modello SubQ Savant | Prima struttura del sito e del README |
+| OpenCode con modello SubQ Savant | Prima struttura del sito e del README, organizzazione del da fare, modifiche e perfezionamenti |
 
 Prompt principali:
 
