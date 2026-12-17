@@ -979,3 +979,9 @@ section {
   max-width: 640px;
   margin-inline: auto;
 }
+
+
+/* Ombra morbida che segue la forma dell'icona */
+.ombra {
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
