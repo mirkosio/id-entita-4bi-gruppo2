@@ -759,6 +759,52 @@ section {
   background: none;
 }
 
+.logo-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 60px;
+  padding: 0.5rem;
+  background-color: #fff;
+  border-radius: 10px;
+}
+
+.logo-chip.scuro {
+  background-color: #0f3343;
+}
+
+.logo-chip img {
+  max-width: 100%;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+/* Logo del servizio in cima alla scheda */
+.servizio-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background-color: #e4eef1;
+  border-radius: 10px;
+}
+
+.servizio-logo.scuro {
+  background-color: #0f3343;
+}
+
+.servizio-logo img {
+  max-width: 100%;
+  max-height: 44px;
+  width: auto;
+  height: auto;
+}
+
 /* 17. STRUMENTI: i tre gradini della CIE
    Tre colonne allineate in basso: salgono come una scala */
 .gradini {
