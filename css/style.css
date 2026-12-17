@@ -723,11 +723,6 @@ section {
   background-color: #e4eef1;
 }
 
-/* La foto della CIE: un margine intorno, così sta al centro come i disegni */
-.card .card-foto {
-  padding: 1.5rem 1.25rem;
-}
-
 .card div {
   padding: 1.25rem;
 }
@@ -742,6 +737,26 @@ section {
 
 .card:hover h3 {
   color: #f2b534;
+}
+
+/* La card Strumenti mostra i tre loghi invece di una foto */
+.card-loghi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  height: 190px;
+  padding: 1rem;
+  background-color: #e4eef1;
+}
+
+.card-loghi img {
+  width: auto;
+  height: auto;
+  max-width: 28%;
+  max-height: 48px;
+  object-fit: contain;
+  background: none;
 }
 
 /* 17. STRUMENTI: i tre gradini della CIE
