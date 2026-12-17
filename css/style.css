@@ -785,7 +785,7 @@ section {
   height: 76px;
   margin-bottom: 1rem;
   padding: 0.6rem;
-  background-color: #fff;
+  background-color: #e4eef1;
   border-radius: 12px;
 }
 
@@ -951,7 +951,7 @@ section {
   #griglia-servizi .servizio:nth-child(6n + 4) .servizio-logo,
   #griglia-servizi .servizio:nth-child(6n + 5) .servizio-logo,
   #griglia-servizi .servizio:nth-child(6n + 6) .servizio-logo {
-    background-color: #e4eef1;
+    background-color: #0f3343;
   }
 }
 
